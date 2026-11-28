@@ -72,6 +72,7 @@ docs/
 ## Documentos relacionados
 
 - [Fuentes de datos](data-sources.md)
+- [Investigación de datos históricos (HI-02)](historico-data-sources.md)
 - [Modelo de datos](data-model.md)
 - [Sistema de diseño](design-system.md)
 - [ADR 0001: Framework](../adr/0001-framework.md)
