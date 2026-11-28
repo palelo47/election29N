@@ -80,8 +80,10 @@ const processBootMs = Date.now();
 export function isSimulationEnabled(
   env: Record<string, string | undefined> = process.env,
 ): boolean {
-  const raw = env.ELECTION_SIMULATION?.trim().toLowerCase();
-  return raw === "true" || raw === "1" || raw === "yes";
+  const explicit = env.ELECTION_SIMULATION?.trim().toLowerCase();
+  if (explicit === "true" || explicit === "1" || explicit === "yes") return true;
+  if (explicit === "false" || explicit === "0" || explicit === "no") return false;
+  return env.LIVE_SOURCE?.trim().toLowerCase() === "simulacion";
 }
 
 export function getSimulationConfig(

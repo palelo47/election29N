@@ -1,4 +1,5 @@
 import type { Eleccion } from "@/lib/electoral";
+import { logError, logWarn } from "@/lib/observability/logger";
 import { buildCatalogoPartidos, normalizeDetalleAmbito, normalizeResumen } from "./normalizer";
 import {
   fetchDetalleAmbitoOficial,
@@ -147,6 +148,7 @@ export async function getResumenEnDirecto(
     });
 
     if (cached) {
+      logWarn("live.resumen.stale_fallback", { eleccion, error: message });
       return {
         ...cached,
         stale: true,
@@ -154,6 +156,7 @@ export async function getResumenEnDirecto(
       };
     }
 
+    logError("live.resumen.failed_no_cache", { eleccion, error: message });
     throw err;
   }
 }
@@ -197,6 +200,7 @@ export async function getDetalleAmbito(
     const message = err instanceof Error ? err.message : String(err);
     const cached = await store.getDetalleAmbito(eleccion, scopeId);
     if (cached) {
+      logWarn("live.resumen.stale_fallback", { eleccion, error: message });
       return {
         ...cached,
         stale: true,
@@ -204,6 +208,7 @@ export async function getDetalleAmbito(
       };
     }
 
+    logError("live.resumen.failed_no_cache", { eleccion, error: message });
     throw err;
   }
 }
