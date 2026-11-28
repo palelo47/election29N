@@ -1,14 +1,151 @@
 # Election Night 29N
 
-Dashboard en directo para la noche electoral de las elecciones generales del **29 de noviembre de 2026** (pactómetro, históricos, mapa por circunscripción/municipio y porra).
+Dashboard en directo para la noche electoral de las elecciones generales del **29 de noviembre de 2026** (Congreso de los Diputados), centrado en los resultados a partir de las **21:00 (Europe/Madrid)**:
+
+- **`/`** — Pactómetro y seguimiento del escrutinio en directo
+- **`/historico`** — Comparativa con convocatorias generales anteriores
+- **`/mapa`** (`/mapa/[provincia]`) — Mapa por circunscripción con detalle municipal
+- **`/porra`** — Porra compartible entre amigos (cierre automático a las 20:00 en servidor)
+- **`/muestra`** — Catálogo de componentes del sistema de diseño (tema claro/oscuro)
+- **`/estado`** — Panel interno de observabilidad, salud de la ingesta y límites del plan gratuito
+
+---
+
+## Requisitos
+
+- **Node.js 22+** (incluye `npm`)
+- **Git**
+- *(Opcional)* **Python 3.8+** si quieres abrir el tablero Kanvas en local (`kanvas.py serve`)
+- *(Opcional)* **Vercel CLI** (`npm i -g vercel`) si vas a descargar variables de entorno con `vercel env pull`
+
+---
+
+## Arrancar en local (menos de 5 minutos)
+
+### 1. Clonar e instalar dependencias
+
+```bash
+git clone https://github.com/palelo47/election29N.git
+cd election29N
+npm install
+```
+
+*(La rama por defecto es `dev`.)*
+
+### 2. Configurar variables de entorno
+
+Elige una de estas dos opciones:
+
+- **Opción A — Rápida, sin credenciales (recomendada para empezar):** copia [`.env.example`](.env.example) a `.env.local`. Ya viene con el modo simulación activado y almacén en memoria (no requiere Redis):
+  - En PowerShell (Windows):
+    ```powershell
+    Copy-Item .env.example .env.local
+    ```
+  - En bash/zsh (macOS/Linux):
+    ```bash
+    cp .env.example .env.local
+    ```
+
+- **Opción B — Con las variables del entorno Preview de Vercel:**
+  ```bash
+  vercel link --project election29n --scope srmisco-s-projects
+  vercel env pull .env.local
+  ```
+
+### 3. Iniciar la aplicación
+
+```bash
+npm run dev
+```
+
+Abre <http://localhost:3000>. Verás la navegación entre las cuatro secciones y, si tienes el modo simulación activo, el escrutinio avanzando del `0 %` al `100 %` en la portada.
+
+---
+
+## Modo simulación (desarrollar sin elección en curso)
+
+El modo simulación reproduce el escrutinio real de las generales de 2023 desde las **21:00** (`0 %`) hasta el **100 %** con arranque escalonado por circunscripción y reparto D'Hondt en vivo (350 escaños).
+
+Se activa definiendo `LIVE_SOURCE=simulacion` (o `ELECTION_SIMULATION=true`) en `.env.local` o en la terminal:
+
+```powershell
+# PowerShell
+$env:LIVE_SOURCE = "simulacion"
+$env:SIMULATION_SPEED = "120"      # velocidad: 60 = 3,5 h en 3,5 min; 120 = 1 min 45 s
+$env:SIMULATION_POLL_MS = "2000"   # refresco del cliente en ms
+npm run dev
+```
+
+```bash
+# bash/zsh
+LIVE_SOURCE=simulacion SIMULATION_SPEED=120 SIMULATION_POLL_MS=2000 npm run dev
+```
+
+- **Saltar a un porcentaje exacto:** mientras la simulación está activa puedes consultar cualquier punto del escrutinio con `?simProgress=0`, `?simProgress=50` o `?simProgress=100` en `/api/live/estado`, `/api/live/resumen` o `/api/live/ambito/000000000000000000000082` (Álava con sus 51 municipios).
+- **Cambiar a fuente oficial en directo:** pon `LIVE_SOURCE=api` (y asegúrate de que `ELECTION_SIMULATION` no esté a `true`).
+
+### Variables de entorno
+
+| Variable | Por defecto | Descripción |
+|---|---|---|
+| `LIVE_SOURCE` | `api` (`simulacion` en `.env.example`) | `simulacion` para reproducir 2023 o `api` para leer la API oficial del 29N |
+| `ELECTION_SIMULATION` | *(sin definir)* | Override explícito (`true`/`false`) del modo simulación |
+| `SIMULATION_SPEED` | `60` | Multiplicador de velocidad de la simulación (3,5 h simuladas) |
+| `SIMULATION_POLL_MS` | `2000` | Intervalo de refresco en ms durante la simulación |
+| `SIMULATION_START_ISO` | *(arranque del servidor)* | Hora real ISO de inicio de la simulación (opcional) |
+| `LIVE_POLL_MS` | `30000` | Intervalo de polling en ms en modo directo (la clave Redis `config:pollMs` tiene prioridad) |
+| `KV_REST_API_URL` | *(vacío → memoria)* | URL REST de Upstash Redis (en local sin definir usa almacén en memoria) |
+| `KV_REST_API_TOKEN` | *(vacío → memoria)* | Token REST de Upstash Redis |
+
+---
+
+## Comandos habituales
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Arranca el servidor de desarrollo en <http://localhost:3000> |
+| `npm run build` | Compila el build de producción de Next.js |
+| `npm run start` | Sirve el build de producción compilado |
+| `npm test` | Ejecuta todos los tests unitarios (Vitest) |
+| `npm run test:watch` | Vitest en modo observación |
+| `npm run test:e2e` | Smoke tests end-to-end con Playwright (la primera vez ejecuta `npx playwright install chromium`) |
+| `npm run typecheck` | Genera tipos de rutas Next.js y ejecuta `tsc --noEmit` |
+| `npm run lint` | Ejecuta ESLint |
+| `npm run format` | Formatea el código con Prettier |
+| `npm run format:check` | Comprueba el formato sin modificar ficheros |
+| `npm run data:historico` | Genera un fichero histórico normalizado en `data/static/historico/` |
+| `npm run data:maps` | Sincroniza y valida los mapas TopoJSON en `data/static/maps/` |
+
+---
+
+## Estructura del proyecto
+
+```text
+src/
+  app/            Rutas Next.js App Router (/, /historico, /mapa, /porra, /muestra, /estado, /api/*)
+  components/     Navegación, tema claro/oscuro y sistema de diseño base
+  features/       Lógica y vistas de cada sección (pactometro, historico, mapa, porra, estado)
+  lib/
+    electoral/    Dominio puro: tipos, D'Hondt, mayorías y coaliciones
+    sources/      Cliente de la API oficial 29N, normalización, fallback y simulador
+    observability/ Logs estructurados y estado interno / umbrales free tier
+    partidos/     Colores centralizados con contraste WCAG
+data/
+  samples/29n/    Muestras reales de la API oficial (tests y modo simulación)
+  static/         Históricos y geometrías TopoJSON procesados
+docs/             Arquitectura, ADRs y guías operativas
+scripts/          Utilidades de worktrees, datos, release y ensayo general
+```
+
+---
 
 ## Documentación
 
 - [Arquitectura del proyecto](docs/architecture/README.md)
 - [Fuentes de datos](docs/architecture/data-sources.md) y [modelo de datos](docs/architecture/data-model.md)
-- [How-to: ramas, PRs y despliegues](docs/howto/git-y-despliegues.md)
-- [How-to: flujo de release y rollback](docs/howto/release-y-rollback.md)
-- [How-to: tablero Kanvas](docs/howto/kanvas.md)
-- [How-to: flujo multiagente con worktrees](docs/howto/flujo-multiagente.md)
-- [How-to: actualizar datos históricos y geometrías](docs/howto/datos-y-geometrias.md)
+- [Tablero Kanvas y convenciones de tickets](docs/howto/kanvas.md)
+- [Ramas, PRs y despliegues](docs/howto/git-y-despliegues.md)
+- [Flujo de release (`dev` → `prod`) y rollback](docs/howto/release-y-rollback.md)
+- [Flujo multiagente con worktrees](docs/howto/flujo-multiagente.md)
+- [Actualizar datos históricos, geometrías, colores y simulación](docs/howto/datos-y-geometrias.md)
 - [Runbook de la noche electoral (29N)](docs/howto/runbook-noche-electoral.md)
