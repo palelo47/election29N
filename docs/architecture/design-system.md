@@ -226,3 +226,12 @@ Hemiciclo: `src/lib/historico/hemiciclo.ts`.
 - **Nombre de la pestaña:** propuesta, «Resultados».
 - **`/mapa`:** propuesta, quitar la pestaña, porque el mapa ya está en la portada, y conservar la ruta para el detalle municipal (`/mapa/<provincia>`), enlazado desde el detalle de provincia.
 - **Orden ideológico**, en `src/lib/partidos/orden.ts`: Podemos · FA · Compromís · UPC · EH Bildu · ERC · BNG · PSOE · Teruel Existe · EAJ-PNV · CCa · Junts · UPN-PP · PP · VOX · SALF. Es una convención editorial.
+
+## Página 404 (G-01)
+
+`src/app/not-found.tsx`: la ven las rutas que no existen y cualquier `notFound()`. Responde con estado 404 y va dentro del layout, con la cabecera y el tema.
+
+- «404» grande en `ink-muted` (decorativo, `aria-hidden`), h1 «Esta página no existe» y una línea de explicación.
+- Un único primario, «Ir a <portada>», a ancho completo en móvil. La etiqueta sale de `NAV_ITEMS`, así que sigue al nombre de la pestaña.
+- Debajo, separadas por `line`, el resto de secciones de `NAV_ITEMS` como enlaces secundarios de 44 px.
+- Solo componente de servidor: Next la envía con todas las rutas.
