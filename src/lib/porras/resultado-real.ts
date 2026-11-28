@@ -7,7 +7,12 @@
  * - `catalunya`: la suma de Barcelona, Girona, Lleida y Tarragona.
  */
 
-import { getResumenEnDirecto, type LiveServiceDeps, type ResumenEnDirecto } from "@/lib/sources";
+import {
+  getResumenEnDirecto,
+  simulateResumen,
+  type LiveServiceDeps,
+  type ResumenEnDirecto,
+} from "@/lib/sources";
 import { resultadoPorOpcion, type TipoPorra } from "./types";
 
 /** Códigos INE de las circunscripciones de Cataluña. */
@@ -92,11 +97,39 @@ export function resultadoRealDesdeResumen(
   };
 }
 
+/**
+ * Interruptor para probar las porras con resultados simulados en `dev` y en local (PR-17),
+ * aunque el resto de la app lea la fuente oficial. Nunca tiene efecto en producción.
+ */
+export function porrasResultadoSimulado(
+  env: Record<string, string | undefined> = process.env,
+): boolean {
+  if (env.VERCEL_ENV?.trim().toLowerCase() === "production") return false;
+  const raw = env.PORRAS_RESULTADO_SIMULADO?.trim().toLowerCase();
+  return raw === "true" || raw === "1" || raw === "yes";
+}
+
+/**
+ * % de escrutinio de la simulación de las porras (`PORRAS_RESULTADO_SIMULADO_PCT`, 0–100).
+ * Por defecto 100: el resultado completo de la simulación, igual en todas las instancias.
+ */
+export function porcentajeSimuladoPorras(
+  env: Record<string, string | undefined> = process.env,
+): number {
+  const raw = Number(env.PORRAS_RESULTADO_SIMULADO_PCT);
+  return Number.isFinite(raw) && raw >= 0 && raw <= 100 ? raw : 100;
+}
+
 /** Lee el directo del Congreso (o la simulación) y devuelve el resultado real del tipo. */
 export async function getResultadoRealPorra(
   tipo: TipoPorra,
   deps: LiveServiceDeps = {},
 ): Promise<ResultadoRealPorra> {
+  const env = deps.env ?? process.env;
+  if (porrasResultadoSimulado(env)) {
+    const resumen = simulateResumen("congreso", { progressPct: porcentajeSimuladoPorras(env) });
+    return resultadoRealDesdeResumen(tipo, resumen);
+  }
   const resumen = await getResumenEnDirecto("congreso", deps);
   return resultadoRealDesdeResumen(tipo, resumen);
 }

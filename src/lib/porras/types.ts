@@ -299,6 +299,11 @@ export interface ClasificacionPorraAdmin {
   resultado: ResultadoRealPorra;
   /** null mientras no hay datos de escrutinio («Aún sin datos»). */
   clasificacion: Clasificacion | null;
+  /**
+   * Por qué no hay clasificación, cuando se sabe (PR-17). "sin_escrutinio_oficial": la fuente
+   * oficial aún no publica datos porque el escrutinio no ha empezado; no es un error.
+   */
+  motivoSinDatos: "sin_escrutinio_oficial" | null;
 }
 
 // ----------------------------------------------------------------------------- claves en Redis

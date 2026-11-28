@@ -88,6 +88,7 @@ async function simularApi(page: Page) {
       resultado: r,
       clasificacion:
         final?.clasificacion ?? calcularClasificacion("espana", SEED.participaciones, REAL),
+      motivoSinDatos: null,
     };
     return route.fulfill({ json: body });
   });

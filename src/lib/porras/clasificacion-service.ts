@@ -10,7 +10,9 @@ import { getPorrasKv, type PorrasKv } from "./redis";
 import { getResultadoRealPorra, type ResultadoRealPorra } from "./resultado-real";
 import { calcularClasificacion } from "./scoring";
 import {
+  CIERRE_POR_DEFECTO,
   CLAVES_PORRAS,
+  TIPOS_PORRA,
   type ClasificacionPorraAdmin,
   type FinalPorra,
   type TipoPorra,
@@ -45,6 +47,49 @@ export const obtenerResultadoConMemo: ObtenerResultadoReal = (tipo) => {
   return valor;
 };
 
+/**
+ * Hasta el cierre de los colegios (20:00 de Madrid del 29N) la API oficial no publica
+ * escrutinio: si falla antes de esa hora no es una caída, es que aún no hay elecciones.
+ */
+export const INICIO_ESCRUTINIO_MS = Date.parse(CIERRE_POR_DEFECTO);
+
+/** Resultado vacío para cuando la fuente oficial todavía no tiene datos. */
+export function resultadoSinEscrutinio(tipo: TipoPorra, nowMs: number): ResultadoRealPorra {
+  return {
+    tipo,
+    porOpcion: Object.fromEntries(TIPOS_PORRA[tipo].opciones.map((o) => [o.id, 0])),
+    porcEscrutado: 0,
+    hayDatos: false,
+    actualizadoEn: new Date(nowMs).toISOString(),
+    modo: "directo",
+    stale: false,
+  };
+}
+
+/**
+ * Lee el resultado real. Antes del inicio del escrutinio, un fallo de la fuente oficial se
+ * convierte en «sin escrutinio oficial»; después, es un error real y se propaga (503).
+ */
+async function leerResultado(
+  tipo: TipoPorra,
+  obtener: ObtenerResultadoReal,
+  nowMs: number,
+): Promise<{ resultado: ResultadoRealPorra; motivo: "sin_escrutinio_oficial" | null }> {
+  try {
+    const resultado = await obtener(tipo);
+    const antesDeLaNoche = nowMs < INICIO_ESCRUTINIO_MS && resultado.modo === "directo";
+    return {
+      resultado,
+      motivo: !resultado.hayDatos && antesDeLaNoche ? "sin_escrutinio_oficial" : null,
+    };
+  } catch (err) {
+    if (nowMs < INICIO_ESCRUTINIO_MS) {
+      return { resultado: resultadoSinEscrutinio(tipo, nowMs), motivo: "sin_escrutinio_oficial" };
+    }
+    throw err;
+  }
+}
+
 export async function readFinalPorra(kv: PorrasKv, id: string): Promise<FinalPorra | null> {
   const raw = await kv.get(CLAVES_PORRAS.final(id));
   if (!raw) return null;
@@ -78,10 +123,15 @@ export async function getClasificacionPorraAdmin(
       finalizadaEn: final.finalizadaEn,
       resultado: final.resultado,
       clasificacion: final.clasificacion,
+      motivoSinDatos: null,
     };
   }
 
-  const resultado = await (deps.obtenerResultado ?? obtenerResultadoConMemo)(porra.tipo);
+  const { resultado, motivo } = await leerResultado(
+    porra.tipo,
+    deps.obtenerResultado ?? obtenerResultadoConMemo,
+    (deps.nowMs ?? Date.now)(),
+  );
   return {
     ...cabecera,
     fuente: "directo",
@@ -90,6 +140,7 @@ export async function getClasificacionPorraAdmin(
     clasificacion: resultado.hayDatos
       ? calcularClasificacion(porra.tipo, detalle.participaciones, resultado.porOpcion)
       : null,
+    motivoSinDatos: motivo,
   };
 }
 
@@ -118,7 +169,11 @@ export async function finalizarPorraAdmin(
   if (existente) return { ok: false, status: 409, error: "ya_finalizada", final: existente };
 
   // Al finalizar se lee el directo sin la memoria, para congelar el dato más reciente.
-  const resultado = await (deps.obtenerResultado ?? getResultadoRealPorra)(detalle.porra.tipo);
+  const { resultado } = await leerResultado(
+    detalle.porra.tipo,
+    deps.obtenerResultado ?? getResultadoRealPorra,
+    nowMs,
+  );
   if (!resultado.hayDatos) return { ok: false, status: 409, error: "sin_datos" };
 
   const nowIso = new Date(nowMs).toISOString();

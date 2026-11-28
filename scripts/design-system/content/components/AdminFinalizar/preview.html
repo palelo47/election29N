@@ -70,6 +70,7 @@
             finalizadaEn: fuente === "final" ? "2026-11-29T23:58:40.000Z" : null,
             resultado: resultado,
             clasificacion: porc > 0 ? E.calcularClasificacion("espana", PARTS, REAL) : null,
+            motivoSinDatos: porc > 0 ? null : "sin_escrutinio_oficial",
           };
         }
         return { datos: datos };
