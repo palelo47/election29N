@@ -11,3 +11,4 @@ Dashboard en directo para la noche electoral de las elecciones generales del **2
 - [How-to: tablero Kanvas](docs/howto/kanvas.md)
 - [How-to: flujo multiagente con worktrees](docs/howto/flujo-multiagente.md)
 - [How-to: actualizar datos históricos y geometrías](docs/howto/datos-y-geometrias.md)
+- [Runbook de la noche electoral (29N)](docs/howto/runbook-noche-electoral.md)
