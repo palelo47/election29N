@@ -12,13 +12,19 @@ interface TablaPartidosProps {
   convocatoria: ResultadoConvocatoria;
   anterior: ResultadoConvocatoria | null;
   linajes: Readonly<Record<string, LinajePartido>>;
+  destacadoId?: string | null;
 }
 
 /**
  * Tabla accesible de candidaturas históricas (HI-01):
  * Partido (color ajustado al tema + sigla), Escaños, Var., Votos (escritorio), % voto y Hoy.
  */
-export function TablaPartidos({ convocatoria, anterior, linajes }: TablaPartidosProps) {
+export function TablaPartidos({
+  convocatoria,
+  anterior,
+  linajes,
+  destacadoId = null,
+}: TablaPartidosProps) {
   const tema = useTema();
   const [mostrarSinEscanos, setMostrarSinEscanos] = useState(false);
 
@@ -61,8 +67,9 @@ export function TablaPartidos({ convocatoria, anterior, linajes }: TablaPartidos
                 : fila.variacion === null
                   ? "nuevo"
                   : formatDelta(fila.variacion);
+              const esDestacado = destacadoId === fila.partidoId;
               return (
-                <tr key={fila.partidoId}>
+                <tr key={fila.partidoId} className={esDestacado ? "bg-surface-2" : undefined}>
                   <td className="py-2 pr-3">
                     <span
                       className="inline-flex items-center gap-2 font-medium"

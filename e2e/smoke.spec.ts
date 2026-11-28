@@ -41,6 +41,17 @@ test.describe("Smoke navigation", () => {
     await expect(page.getByRole("heading", { name: "Históricos", level: 1 })).toBeVisible();
     await expect(page.getByText("La convocatoria en cifras")).toBeVisible();
     await expect(page.getByText("PP 137 escaños")).toBeVisible();
+    await expect(page.getByRole("img", { name: /Hemiciclo de 350 escaños/ })).toBeVisible();
+
+    // Conmutar entre «Como en 2023» y «Agrupado como hoy»
+    await page.getByRole("button", { name: "Agrupado como hoy" }).click();
+    await expect(page.getByText(/Suma los escaños de 2023/)).toBeVisible();
+
+    // Alternar con la vista en tabla accesible
+    await page.getByRole("button", { name: "Ver tabla" }).click();
+    await expect(page.getByRole("table")).toBeVisible();
+    await page.getByRole("button", { name: "Ver hemiciclo" }).click();
+    await expect(page.getByRole("img", { name: /Hemiciclo de 350 escaños/ })).toBeVisible();
 
     const selector = page.getByRole("radiogroup", { name: "Convocatoria" });
     await selector.getByRole("radio", { name: /10N\s*2019/ }).click();
