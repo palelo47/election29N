@@ -1,0 +1,1410 @@
+{
+  "eleccion": "congreso",
+  "convocatoria": "07-23",
+  "fecha": "2023-07-23",
+  "titulo": "Generales 23J 2023",
+  "fuente": "Ministerio del Interior (API oficial 29N / Infoelectoral)",
+  "generadoEn": "2026-11-28T10:56:38.228Z",
+  "nacional": {
+    "porcEscrutado": 100,
+    "participacion": 66.59,
+    "votosValidos": 24688087,
+    "votosBlancos": 200673,
+    "votosNulos": 264360,
+    "abstencion": 12517011,
+    "partidos": [
+      {
+        "agrupacion": "5",
+        "codigo": "5",
+        "votos": 8160837,
+        "porcentaje": 33.06,
+        "escanos": 137
+      },
+      {
+        "agrupacion": "2",
+        "codigo": "2",
+        "votos": 7821718,
+        "porcentaje": 31.68,
+        "escanos": 121
+      },
+      {
+        "agrupacion": "6",
+        "codigo": "6",
+        "votos": 3057000,
+        "porcentaje": 12.38,
+        "escanos": 33
+      },
+      {
+        "agrupacion": "10",
+        "codigo": "10",
+        "votos": 3044996,
+        "porcentaje": 12.33,
+        "escanos": 31
+      },
+      {
+        "agrupacion": "50",
+        "codigo": "50",
+        "votos": 466020,
+        "porcentaje": 1.89,
+        "escanos": 7
+      },
+      {
+        "agrupacion": "57",
+        "codigo": "57",
+        "votos": 395429,
+        "porcentaje": 1.6,
+        "escanos": 7
+      },
+      {
+        "agrupacion": "71",
+        "codigo": "71",
+        "votos": 335129,
+        "porcentaje": 1.36,
+        "escanos": 6
+      },
+      {
+        "agrupacion": "75",
+        "codigo": "75",
+        "votos": 277289,
+        "porcentaje": 1.12,
+        "escanos": 5
+      },
+      {
+        "agrupacion": "65",
+        "codigo": "65",
+        "votos": 153995,
+        "porcentaje": 0.62,
+        "escanos": 1
+      },
+      {
+        "agrupacion": "31",
+        "codigo": "31",
+        "votos": 116363,
+        "porcentaje": 0.47,
+        "escanos": 1
+      },
+      {
+        "agrupacion": "74",
+        "codigo": "74",
+        "votos": 52188,
+        "porcentaje": 0.21,
+        "escanos": 1
+      },
+      {
+        "agrupacion": "7",
+        "codigo": "7",
+        "votos": 169237,
+        "porcentaje": 0.69,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "53",
+        "codigo": "53",
+        "votos": 99644,
+        "porcentaje": 0.4,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "1",
+        "codigo": "1",
+        "votos": 46274,
+        "porcentaje": 0.19,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "32",
+        "codigo": "32",
+        "votos": 45595,
+        "porcentaje": 0.18,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "55",
+        "codigo": "55",
+        "votos": 32016,
+        "porcentaje": 0.13,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "9",
+        "codigo": "9",
+        "votos": 23421,
+        "porcentaje": 0.09,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "3",
+        "codigo": "3",
+        "votos": 23290,
+        "porcentaje": 0.09,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "39",
+        "codigo": "39",
+        "votos": 23201,
+        "porcentaje": 0.09,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "23",
+        "codigo": "23",
+        "votos": 20440,
+        "porcentaje": 0.08,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "15",
+        "codigo": "15",
+        "votos": 18218,
+        "porcentaje": 0.07,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "73",
+        "codigo": "73",
+        "votos": 9938,
+        "porcentaje": 0.04,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "43",
+        "codigo": "43",
+        "votos": 9697,
+        "porcentaje": 0.04,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "12",
+        "codigo": "12",
+        "votos": 9191,
+        "porcentaje": 0.04,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "14",
+        "codigo": "14",
+        "votos": 8448,
+        "porcentaje": 0.03,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "18",
+        "codigo": "18",
+        "votos": 8293,
+        "porcentaje": 0.03,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "35",
+        "codigo": "35",
+        "votos": 7362,
+        "porcentaje": 0.03,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "62",
+        "codigo": "62",
+        "votos": 5807,
+        "porcentaje": 0.02,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "13",
+        "codigo": "13",
+        "votos": 5620,
+        "porcentaje": 0.02,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "19",
+        "codigo": "19",
+        "votos": 4683,
+        "porcentaje": 0.02,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "24",
+        "codigo": "24",
+        "votos": 4173,
+        "porcentaje": 0.02,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "27",
+        "codigo": "27",
+        "votos": 3158,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "70",
+        "codigo": "70",
+        "votos": 2902,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "28",
+        "codigo": "28",
+        "votos": 2314,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "17",
+        "codigo": "17",
+        "votos": 1931,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "40",
+        "codigo": "40",
+        "votos": 1917,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "46",
+        "codigo": "46",
+        "votos": 1843,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "36",
+        "codigo": "36",
+        "votos": 1774,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "80",
+        "codigo": "80",
+        "votos": 1698,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "34",
+        "codigo": "34",
+        "votos": 1674,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "81",
+        "codigo": "81",
+        "votos": 1446,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "83",
+        "codigo": "83",
+        "votos": 1442,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "84",
+        "codigo": "84",
+        "votos": 1298,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "16",
+        "codigo": "16",
+        "votos": 1218,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "37",
+        "codigo": "37",
+        "votos": 1184,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "38",
+        "codigo": "38",
+        "votos": 964,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "63",
+        "codigo": "63",
+        "votos": 963,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "4",
+        "codigo": "4",
+        "votos": 874,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "20",
+        "codigo": "20",
+        "votos": 506,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "42",
+        "codigo": "42",
+        "votos": 484,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "44",
+        "codigo": "44",
+        "votos": 463,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "41",
+        "codigo": "41",
+        "votos": 366,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "26",
+        "codigo": "26",
+        "votos": 269,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "60",
+        "codigo": "60",
+        "votos": 265,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "8",
+        "codigo": "8",
+        "votos": 263,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "61",
+        "codigo": "61",
+        "votos": 253,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "79",
+        "codigo": "79",
+        "votos": 165,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "69",
+        "codigo": "69",
+        "votos": 153,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "45",
+        "codigo": "45",
+        "votos": 115,
+        "porcentaje": 0,
+        "escanos": 0
+      }
+    ]
+  },
+  "circunscripciones": [
+    {
+      "ambitoId": "0000000000000000000005fa",
+      "codigo": "15",
+      "nombre": "A CORUÑA",
+      "votosValidos": 677702,
+      "participacion": 62.92,
+      "ganador": "5",
+      "escanos": {
+        "2": 2,
+        "5": 4,
+        "10": 1,
+        "65": 1
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000014a",
+      "codigo": "03",
+      "nombre": "ALACANT/ALICANTE",
+      "votosValidos": 899192,
+      "participacion": 69.57,
+      "ganador": "5",
+      "escanos": {
+        "2": 4,
+        "5": 5,
+        "6": 2,
+        "10": 1
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000000e6",
+      "codigo": "02",
+      "nombre": "ALBACETE",
+      "votosValidos": 221191,
+      "participacion": 72.7,
+      "ganador": "5",
+      "escanos": {
+        "2": 2,
+        "5": 2
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000001ae",
+      "codigo": "04",
+      "nombre": "ALMERÍA",
+      "votosValidos": 321242,
+      "participacion": 62.85,
+      "ganador": "5",
+      "escanos": {
+        "2": 2,
+        "5": 3,
+        "6": 1
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000082",
+      "codigo": "01",
+      "nombre": "ARABA/ÁLAVA",
+      "votosValidos": 169107,
+      "participacion": 65.53,
+      "ganador": "2",
+      "escanos": {
+        "2": 1,
+        "5": 1,
+        "71": 1,
+        "75": 1
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000d02",
+      "codigo": "33",
+      "nombre": "ASTURIAS",
+      "votosValidos": 597032,
+      "participacion": 62.89,
+      "ganador": "5",
+      "escanos": {
+        "2": 2,
+        "5": 3,
+        "6": 1,
+        "10": 1
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000212",
+      "codigo": "05",
+      "nombre": "ÁVILA",
+      "votosValidos": 97956,
+      "participacion": 72.52,
+      "ganador": "5",
+      "escanos": {
+        "2": 1,
+        "5": 2
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000276",
+      "codigo": "06",
+      "nombre": "BADAJOZ",
+      "votosValidos": 391461,
+      "participacion": 72.31,
+      "ganador": "2",
+      "escanos": {
+        "2": 2,
+        "5": 2,
+        "6": 1
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000033e",
+      "codigo": "08",
+      "nombre": "BARCELONA",
+      "votosValidos": 2667478,
+      "participacion": 63.36,
+      "ganador": "2",
+      "escanos": {
+        "2": 13,
+        "5": 5,
+        "6": 2,
+        "10": 5,
+        "50": 4,
+        "57": 3
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000012de",
+      "codigo": "48",
+      "nombre": "BIZKAIA",
+      "votosValidos": 609693,
+      "participacion": 65.21,
+      "ganador": "75",
+      "escanos": {
+        "2": 2,
+        "5": 1,
+        "10": 1,
+        "71": 2,
+        "75": 2
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000003a2",
+      "codigo": "09",
+      "nombre": "BURGOS",
+      "votosValidos": 202569,
+      "participacion": 69.12,
+      "ganador": "5",
+      "escanos": {
+        "2": 2,
+        "5": 2
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000406",
+      "codigo": "10",
+      "nombre": "CÁCERES",
+      "votosValidos": 235851,
+      "participacion": 70.61,
+      "ganador": "2",
+      "escanos": {
+        "2": 2,
+        "5": 2
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000046a",
+      "codigo": "11",
+      "nombre": "CÁDIZ",
+      "votosValidos": 637098,
+      "participacion": 63.34,
+      "ganador": "5",
+      "escanos": {
+        "2": 3,
+        "5": 4,
+        "6": 1,
+        "10": 1
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000f5a",
+      "codigo": "39",
+      "nombre": "CANTABRIA",
+      "votosValidos": 350150,
+      "participacion": 69.93,
+      "ganador": "5",
+      "escanos": {
+        "2": 2,
+        "5": 2,
+        "6": 1
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000004ce",
+      "codigo": "12",
+      "nombre": "CASTELLÓ/CASTELLÓN",
+      "votosValidos": 307930,
+      "participacion": 72.32,
+      "ganador": "5",
+      "escanos": {
+        "2": 2,
+        "5": 2,
+        "6": 1
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000140a",
+      "codigo": "51",
+      "nombre": "CEUTA",
+      "votosValidos": 33321,
+      "participacion": 53.18,
+      "ganador": "5",
+      "escanos": {
+        "5": 1
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000532",
+      "codigo": "13",
+      "nombre": "CIUDAD REAL",
+      "votosValidos": 282979,
+      "participacion": 73.28,
+      "ganador": "5",
+      "escanos": {
+        "2": 2,
+        "5": 2,
+        "6": 1
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000596",
+      "codigo": "14",
+      "nombre": "CÓRDOBA",
+      "votosValidos": 448602,
+      "participacion": 70.59,
+      "ganador": "5",
+      "escanos": {
+        "2": 2,
+        "5": 2,
+        "6": 1,
+        "10": 1
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000065e",
+      "codigo": "16",
+      "nombre": "CUENCA",
+      "votosValidos": 113808,
+      "participacion": 75.49,
+      "ganador": "5",
+      "escanos": {
+        "2": 1,
+        "5": 2
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000007ee",
+      "codigo": "20",
+      "nombre": "GIPUZKOA",
+      "votosValidos": 376621,
+      "participacion": 64.68,
+      "ganador": "71",
+      "escanos": {
+        "2": 2,
+        "71": 2,
+        "75": 2
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000006c2",
+      "codigo": "17",
+      "nombre": "GIRONA",
+      "votosValidos": 322988,
+      "participacion": 59.87,
+      "ganador": "2",
+      "escanos": {
+        "2": 2,
+        "10": 1,
+        "50": 1,
+        "57": 2
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000726",
+      "codigo": "18",
+      "nombre": "GRANADA",
+      "votosValidos": 502845,
+      "participacion": 66.55,
+      "ganador": "5",
+      "escanos": {
+        "2": 2,
+        "5": 3,
+        "6": 1,
+        "10": 1
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000078a",
+      "codigo": "19",
+      "nombre": "GUADALAJARA",
+      "votosValidos": 140913,
+      "participacion": 72.46,
+      "ganador": "5",
+      "escanos": {
+        "2": 1,
+        "5": 1,
+        "6": 1
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000852",
+      "codigo": "21",
+      "nombre": "HUELVA",
+      "votosValidos": 256804,
+      "participacion": 64.8,
+      "ganador": "5",
+      "escanos": {
+        "2": 2,
+        "5": 2,
+        "6": 1
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000008b6",
+      "codigo": "22",
+      "nombre": "HUESCA",
+      "votosValidos": 119895,
+      "participacion": 69.86,
+      "ganador": "5",
+      "escanos": {
+        "2": 1,
+        "5": 2
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000002da",
+      "codigo": "07",
+      "nombre": "ILLES BALEARS",
+      "votosValidos": 503280,
+      "participacion": 61.32,
+      "ganador": "5",
+      "escanos": {
+        "2": 3,
+        "5": 3,
+        "6": 1,
+        "10": 1
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000091a",
+      "codigo": "23",
+      "nombre": "JAÉN",
+      "votosValidos": 368731,
+      "participacion": 72.08,
+      "ganador": "5",
+      "escanos": {
+        "2": 2,
+        "5": 2,
+        "6": 1
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000a46",
+      "codigo": "26",
+      "nombre": "LA RIOJA",
+      "votosValidos": 174663,
+      "participacion": 70.19,
+      "ganador": "5",
+      "escanos": {
+        "2": 2,
+        "5": 2
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000dca",
+      "codigo": "35",
+      "nombre": "LAS PALMAS",
+      "votosValidos": 529337,
+      "participacion": 59.5,
+      "ganador": "2",
+      "escanos": {
+        "2": 3,
+        "5": 3,
+        "6": 1,
+        "10": 1
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000097e",
+      "codigo": "24",
+      "nombre": "LEÓN",
+      "votosValidos": 275240,
+      "participacion": 65.66,
+      "ganador": "5",
+      "escanos": {
+        "2": 2,
+        "5": 2
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000009e2",
+      "codigo": "25",
+      "nombre": "LLEIDA",
+      "votosValidos": 184539,
+      "participacion": 58.92,
+      "ganador": "2",
+      "escanos": {
+        "2": 2,
+        "50": 1,
+        "57": 1
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000aaa",
+      "codigo": "27",
+      "nombre": "LUGO",
+      "votosValidos": 198566,
+      "participacion": 59.42,
+      "ganador": "5",
+      "escanos": {
+        "2": 1,
+        "5": 3
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000b0e",
+      "codigo": "28",
+      "nombre": "MADRID",
+      "votosValidos": 3608673,
+      "participacion": 69.66,
+      "ganador": "5",
+      "escanos": {
+        "2": 10,
+        "5": 16,
+        "6": 5,
+        "10": 6
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000b72",
+      "codigo": "29",
+      "nombre": "MÁLAGA",
+      "votosValidos": 788338,
+      "participacion": 64.4,
+      "ganador": "5",
+      "escanos": {
+        "2": 3,
+        "5": 5,
+        "6": 2,
+        "10": 1
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000146e",
+      "codigo": "52",
+      "nombre": "MELILLA",
+      "votosValidos": 27349,
+      "participacion": 45.23,
+      "ganador": "5",
+      "escanos": {
+        "5": 1
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000bd6",
+      "codigo": "30",
+      "nombre": "MURCIA",
+      "votosValidos": 747797,
+      "participacion": 68.67,
+      "ganador": "5",
+      "escanos": {
+        "2": 3,
+        "5": 4,
+        "6": 2,
+        "10": 1
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000c3a",
+      "codigo": "31",
+      "nombre": "NAVARRA",
+      "votosValidos": 341844,
+      "participacion": 66.37,
+      "ganador": "2",
+      "escanos": {
+        "2": 2,
+        "5": 1,
+        "71": 1,
+        "74": 1
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000c9e",
+      "codigo": "32",
+      "nombre": "OURENSE",
+      "votosValidos": 186271,
+      "participacion": 52.86,
+      "ganador": "5",
+      "escanos": {
+        "2": 1,
+        "5": 3
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000d66",
+      "codigo": "34",
+      "nombre": "PALENCIA",
+      "votosValidos": 96962,
+      "participacion": 71.25,
+      "ganador": "5",
+      "escanos": {
+        "2": 1,
+        "5": 2
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000e2e",
+      "codigo": "36",
+      "nombre": "PONTEVEDRA",
+      "votosValidos": 573124,
+      "participacion": 63.67,
+      "ganador": "5",
+      "escanos": {
+        "2": 3,
+        "5": 3,
+        "10": 1
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000e92",
+      "codigo": "37",
+      "nombre": "SALAMANCA",
+      "votosValidos": 199110,
+      "participacion": 67.02,
+      "ganador": "5",
+      "escanos": {
+        "2": 1,
+        "5": 3
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000ef6",
+      "codigo": "38",
+      "nombre": "SANTA CRUZ DE TENERIFE",
+      "votosValidos": 494373,
+      "participacion": 56.82,
+      "ganador": "5",
+      "escanos": {
+        "2": 3,
+        "5": 3,
+        "31": 1
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000fbe",
+      "codigo": "40",
+      "nombre": "SEGOVIA",
+      "votosValidos": 88613,
+      "participacion": 75.29,
+      "ganador": "5",
+      "escanos": {
+        "2": 1,
+        "5": 2
+      }
+    },
+    {
+      "ambitoId": "000000000000000000001022",
+      "codigo": "41",
+      "nombre": "SEVILLA",
+      "votosValidos": 1059358,
+      "participacion": 68.73,
+      "ganador": "2",
+      "escanos": {
+        "2": 5,
+        "5": 4,
+        "6": 1,
+        "10": 2
+      }
+    },
+    {
+      "ambitoId": "000000000000000000001086",
+      "codigo": "42",
+      "nombre": "SORIA",
+      "votosValidos": 50769,
+      "participacion": 67.51,
+      "ganador": "5",
+      "escanos": {
+        "2": 1,
+        "5": 1
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000010ea",
+      "codigo": "43",
+      "nombre": "TARRAGONA",
+      "votosValidos": 368024,
+      "participacion": 62.41,
+      "ganador": "2",
+      "escanos": {
+        "2": 2,
+        "5": 1,
+        "10": 1,
+        "50": 1,
+        "57": 1
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000114e",
+      "codigo": "44",
+      "nombre": "TERUEL",
+      "votosValidos": 75913,
+      "participacion": 71.98,
+      "ganador": "5",
+      "escanos": {
+        "2": 1,
+        "5": 2
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000011b2",
+      "codigo": "45",
+      "nombre": "TOLEDO",
+      "votosValidos": 387200,
+      "participacion": 72.43,
+      "ganador": "5",
+      "escanos": {
+        "2": 2,
+        "5": 3,
+        "6": 1
+      }
+    },
+    {
+      "ambitoId": "000000000000000000001216",
+      "codigo": "46",
+      "nombre": "VALÈNCIA/VALENCIA",
+      "votosValidos": 1437161,
+      "participacion": 72.58,
+      "ganador": "5",
+      "escanos": {
+        "2": 5,
+        "5": 6,
+        "6": 2,
+        "10": 3
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000127a",
+      "codigo": "47",
+      "nombre": "VALLADOLID",
+      "votosValidos": 316309,
+      "participacion": 74.02,
+      "ganador": "5",
+      "escanos": {
+        "2": 2,
+        "5": 2,
+        "6": 1
+      }
+    },
+    {
+      "ambitoId": "000000000000000000001342",
+      "codigo": "49",
+      "nombre": "ZAMORA",
+      "votosValidos": 103410,
+      "participacion": 64.21,
+      "ganador": "5",
+      "escanos": {
+        "2": 1,
+        "5": 2
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000013a6",
+      "codigo": "50",
+      "nombre": "ZARAGOZA",
+      "votosValidos": 518705,
+      "participacion": 70.72,
+      "ganador": "5",
+      "escanos": {
+        "2": 2,
+        "5": 3,
+        "6": 1,
+        "10": 1
+      }
+    }
+  ],
+  "partidos": {
+    "1": {
+      "siglas": "FO",
+      "nombre": "FRENTE OBRERO",
+      "color": "#4D0C0F"
+    },
+    "2": {
+      "siglas": "PSOE",
+      "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+      "color": "#E11318"
+    },
+    "3": {
+      "siglas": "PUM+J",
+      "nombre": "POR UN MUNDO MÁS JUSTO",
+      "color": "#FFC392"
+    },
+    "4": {
+      "siglas": "ALM",
+      "nombre": "ALMERIENSES - REGIONALISTAS PRO ALMERÍA",
+      "color": "#FF9400"
+    },
+    "5": {
+      "siglas": "PP",
+      "nombre": "PARTIDO POPULAR",
+      "color": "#0556A1"
+    },
+    "6": {
+      "siglas": "VOX",
+      "nombre": "VOX",
+      "color": "#1EC118"
+    },
+    "7": {
+      "siglas": "PACMA",
+      "nombre": "PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE",
+      "color": "#00D752"
+    },
+    "8": {
+      "siglas": "LB",
+      "nombre": "LIBRES",
+      "color": "#011637"
+    },
+    "9": {
+      "siglas": "RECORTES CERO",
+      "nombre": "RECORTES CERO",
+      "color": "#005000"
+    },
+    "10": {
+      "siglas": "SUMAR",
+      "nombre": "SUMAR",
+      "color": "#FF0B57"
+    },
+    "12": {
+      "siglas": "ADELANTE ANDALUCÍA",
+      "nombre": "ADELANTE ANDALUCÍA",
+      "color": "#28CA7E"
+    },
+    "13": {
+      "siglas": "CJ",
+      "nombre": "CAMINANDO JUNTOS",
+      "color": "#0A3372"
+    },
+    "14": {
+      "siglas": "ESCAÑOS EN BLANCO",
+      "nombre": "ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS",
+      "color": "#BE823C"
+    },
+    "15": {
+      "siglas": "PCTE",
+      "nombre": "PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA",
+      "color": "#820505"
+    },
+    "16": {
+      "siglas": "JxG",
+      "nombre": "JUNTOS POR GRANADA",
+      "color": "#FDFD00"
+    },
+    "17": {
+      "siglas": "XH",
+      "nombre": "POR HUELVA",
+      "color": "#0090F0"
+    },
+    "18": {
+      "siglas": "JM+",
+      "nombre": "JAÉN MERECE MÁS",
+      "color": "#C0A833"
+    },
+    "19": {
+      "siglas": "FE de las JONS",
+      "nombre": "FALANGE ESPAÑOLA DE LAS J.O.N.S.",
+      "color": "#666633"
+    },
+    "20": {
+      "siglas": "F.I.A.",
+      "nombre": "FEDERACIÓN DE LOS INDEPENDIENTES DE ARAGÓN",
+      "color": "#96465A"
+    },
+    "23": {
+      "siglas": "EXISTE",
+      "nombre": "ARAGÓN EXISTE - COALICIÓN EXISTE",
+      "color": "#008050"
+    },
+    "24": {
+      "siglas": "PAR",
+      "nombre": "PARTIDO ARAGONÉS",
+      "color": "#FEA000"
+    },
+    "26": {
+      "siglas": "PUEDE",
+      "nombre": "PARTIDO UNIONISTA ESTADO DE ESPAÑA",
+      "color": "#B4BB00"
+    },
+    "27": {
+      "siglas": "ESPAÑA VACIADA",
+      "nombre": "ESPAÑA VACIADA",
+      "color": "#D53500"
+    },
+    "28": {
+      "siglas": "ASTURIAS EXISTE EV",
+      "nombre": "ASTURIAS EXISTE-ESPAÑA VACIADA",
+      "color": "#719AB3"
+    },
+    "31": {
+      "siglas": "CCa",
+      "nombre": "COALICIÓN CANARIA",
+      "color": "#FEEC75"
+    },
+    "32": {
+      "siglas": "NC-bc",
+      "nombre": "NUEVA CANARIAS - BLOQUE CANARISTA",
+      "color": "#81C03B"
+    },
+    "34": {
+      "siglas": "AHORA CANARIAS-PCPC",
+      "nombre": "AHORA CANARIAS-PARTIDO COMUNISTA DEL PUEBLO CANARIO",
+      "color": "#008100"
+    },
+    "35": {
+      "siglas": "XAV",
+      "nombre": "POR ÁVILA",
+      "color": "#FFD800"
+    },
+    "36": {
+      "siglas": "VB",
+      "nombre": "VÍA BURGALESA",
+      "color": "#8E684E"
+    },
+    "37": {
+      "siglas": "EV-PCAS-TC",
+      "nombre": "ESPAÑA VACIADA-PARTIDO CASTELLANO-TIERRA COMUNERA",
+      "color": "#863C96"
+    },
+    "38": {
+      "siglas": "PREPAL",
+      "nombre": "PARTIDO REGIONALISTA DEL PAÍS LEONÉS",
+      "color": "#B450A0"
+    },
+    "39": {
+      "siglas": "U.P.L.",
+      "nombre": "UNIÓN DEL PUEBLO LEONÉS",
+      "color": "#B81967"
+    },
+    "40": {
+      "siglas": "VP",
+      "nombre": "VAMOS PALENCIA",
+      "color": "#6667AE"
+    },
+    "41": {
+      "siglas": "GITV",
+      "nombre": "GRUPO INDEPENDIENTE PALENCIA TIERRA VIVA",
+      "color": "#FFA300"
+    },
+    "42": {
+      "siglas": "3e",
+      "nombre": "TERCERA EDAD EN ACCIÓN",
+      "color": "#6ECF68"
+    },
+    "43": {
+      "siglas": "SY",
+      "nombre": "SORIA ¡YA!",
+      "color": "#B09481"
+    },
+    "44": {
+      "siglas": "Ud.Ca",
+      "nombre": "UNIDAD CASTELLANA",
+      "color": "#72DCFF"
+    },
+    "45": {
+      "siglas": "FUERZA CÍVICA",
+      "nombre": "FUERZA CÍVICA",
+      "color": "#FFBA00"
+    },
+    "46": {
+      "siglas": "Zsi",
+      "nombre": "ZAMORA SÍ",
+      "color": "#FE8A98"
+    },
+    "50": {
+      "siglas": "ERC",
+      "nombre": "ESQUERRA REPUBLICANA DE CATALUNYA",
+      "color": "#FF4D5A"
+    },
+    "53": {
+      "siglas": "CUP-PR",
+      "nombre": "CANDIDATURA D'UNITAT POPULAR-PER LA RUPTURA",
+      "color": "#E0C900"
+    },
+    "55": {
+      "siglas": "PDeCAT-E-CiU",
+      "nombre": "PARTIT DEMÒCRATA EUROPEU CATALÀ-ESPAI CIU",
+      "color": "#E3B000"
+    },
+    "57": {
+      "siglas": "JxCAT - JUNTS",
+      "nombre": "JUNTS PER CATALUNYA - JUNTS",
+      "color": "#00C5B3"
+    },
+    "60": {
+      "siglas": "EVC",
+      "nombre": "ENTRE VEÏNS CATALUNYA",
+      "color": "#FCE4D6"
+    },
+    "61": {
+      "siglas": "UNIDOS SI",
+      "nombre": "UNIDOS POR LA SOLIDARIDAD INTERNACIONAL",
+      "color": "#951F59"
+    },
+    "62": {
+      "siglas": "BQEX",
+      "nombre": "BLOQUE EXTREMEÑO",
+      "color": "#214F48"
+    },
+    "63": {
+      "siglas": "Somos Cc",
+      "nombre": "SOMOS CÁCERES",
+      "color": "#00210B"
+    },
+    "65": {
+      "siglas": "B.N.G.",
+      "nombre": "BLOQUE NACIONALISTA GALEGO",
+      "color": "#76B2E1"
+    },
+    "69": {
+      "siglas": "CCD",
+      "nombre": "COALICIÓN DE CENTRO DEMOCRÁTICO",
+      "color": "#BFF88D"
+    },
+    "70": {
+      "siglas": "PH",
+      "nombre": "PARTIDO HUMANISTA",
+      "color": "#FAB482"
+    },
+    "71": {
+      "siglas": "EH Bildu",
+      "nombre": "EUSKAL HERRIA BILDU",
+      "color": "#B1C30E"
+    },
+    "73": {
+      "siglas": "GBAI",
+      "nombre": "GEROA BAI",
+      "color": "#FA8278"
+    },
+    "74": {
+      "siglas": "U.P.N.",
+      "nombre": "UNION DEL PUEBLO NAVARRO",
+      "color": "#0C007C"
+    },
+    "75": {
+      "siglas": "EAJ-PNV",
+      "nombre": "EUZKO ALDERDI JELTZALEA-PARTIDO NACIONALISTA VASCO",
+      "color": "#288A59"
+    },
+    "79": {
+      "siglas": "+RDS+",
+      "nombre": "REFERÉNDUM SISTEMA DINERO",
+      "color": "#996600"
+    },
+    "80": {
+      "siglas": "POR MI REGIÓN",
+      "nombre": "POR MI REGIÓN",
+      "color": "#B40021"
+    },
+    "81": {
+      "siglas": "PARTIDO AUTÓNOMOS",
+      "nombre": "PARTIDO AUTÓNOMOS",
+      "color": "#E2EFDA"
+    },
+    "83": {
+      "siglas": "EVB",
+      "nombre": "ESTAT VALENCIÀ DEL BENESTAR",
+      "color": "#00C2D5"
+    },
+    "84": {
+      "siglas": "CpM",
+      "nombre": "COALICIÓN POR MELILLA",
+      "color": "#6E9696"
+    }
+  }
+}
