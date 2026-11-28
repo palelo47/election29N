@@ -163,3 +163,23 @@ export declare function asignarEscanos(
   posiciones: { x: number; y: number }[],
   partidos: { id: string; escanos: number }[],
 ): (string | null)[];
+
+/** Opacidad (0,4 · 0,6 · 0,8 · 1) según el % de voto del partido que lidera una provincia. */
+export declare function opacidadPorVoto(porcentaje: number): number;
+export declare const ESCALA_OPACIDAD: readonly {
+  desde: number;
+  hasta: number;
+  opacidad: number;
+  etiqueta: string;
+}[];
+/** Líder de una provincia: más escaños; empate → más votos; sin votos → null. */
+export declare function liderProvincia(
+  escanos: Record<string, number>,
+  porcentajes: Record<string, number>,
+): { agrupacion: string; escanos: number; porcentaje: number; empateEnEscanos: boolean } | null;
+/** Ordena de izquierda a derecha según ORDEN_IDEOLOGICO_29N (agrupaciones 11-26). */
+export declare function ordenarIdeologicamente<T>(
+  items: readonly T[],
+  agrupacionDe: (item: T) => string,
+): T[];
+export declare const ORDEN_IDEOLOGICO_29N: readonly { agrupacion: string; siglas: string }[];

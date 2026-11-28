@@ -83,6 +83,7 @@ const USO = {
   "warning-ink": "Texto de aviso: «Sin actualizar desde 21:30:00».",
   critical: "Error (icono). Reservado.",
   "critical-ink": "Texto de error: «No se han podido cargar los datos».",
+  scrim: "Fondo semitransparente tras un modal o una hoja inferior. Oscurece en los dos temas.",
 };
 
 const coloresBase = [...claro.keys()].map((nombre) => ({
@@ -328,6 +329,11 @@ escribir("components/bundle.js", `/* @ds-bundle: ${JSON.stringify(cabecera)} */\
 // ---------------------------------------------------------------- contenido (README, guías, vistas previas)
 const CONTENIDO = join(AQUI, "content");
 cpSync(CONTENIDO, PROYECTO, { recursive: true });
+// Geometría de provincias para las maquetas del mapa (se lee con fetch("../../assets/Mapas/…")).
+escribir(
+  "assets/Mapas/espana-provincias.json",
+  readFileSync(join(RAIZ, "data/static/maps/espana-provincias.topojson"), "utf8"),
+);
 
 // ---------------------------------------------------------------- bundle.css (Tailwind de los componentes reales)
 const themeInline = /@custom-variant[^\n]+\n|@theme inline \{[\s\S]*?\n\}/g;
