@@ -22,6 +22,18 @@ Dashboard en directo para la noche electoral de las elecciones generales del **2
 
 ## Arrancar en local (menos de 5 minutos)
 
+### Opción rápida: un solo comando con datos mock/históricos
+
+Si quieres levantar toda la aplicación en local al instante con datos de simulación (escrutinio de 2023) y almacenamiento en memoria, sin copiar `.env.example` ni configurar credenciales:
+
+```bash
+npm run dev:mock
+```
+
+Abre <http://localhost:3000>. También puedes probar el build de producción en modo mock con `npm run start:mock` (acepta `--port <puerto>`, `--speed <factor>`, `--poll-ms <ms>` y `--skip-build`).
+
+### Paso a paso (configuración manual)
+
 ### 1. Clonar e instalar dependencias
 
 ```bash
@@ -104,8 +116,10 @@ LIVE_SOURCE=simulacion SIMULATION_SPEED=120 SIMULATION_POLL_MS=2000 npm run dev
 | Comando | Qué hace |
 |---|---|
 | `npm run dev` | Arranca el servidor de desarrollo en <http://localhost:3000> |
+| `npm run dev:mock` | Arranca en local con datos mock/simulación de 2023 y almacén en memoria (sin `.env.local`) |
 | `npm run build` | Compila el build de producción de Next.js |
 | `npm run start` | Sirve el build de producción compilado |
+| `npm run start:mock` | Compila y sirve el build de producción en modo mock local |
 | `npm test` | Ejecuta todos los tests unitarios (Vitest) |
 | `npm run test:watch` | Vitest en modo observación |
 | `npm run test:e2e` | Smoke tests end-to-end con Playwright (la primera vez ejecuta `npx playwright install chromium`) |
