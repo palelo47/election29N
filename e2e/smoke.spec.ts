@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const SECTIONS = [
-  { path: "/", heading: "Pactómetro" },
+  { path: "/", heading: "Resultados" },
   { path: "/pactometro", heading: "Pactómetro" },
   { path: "/historico", heading: "Históricos" },
   { path: "/mapa", heading: "Mapa" },
