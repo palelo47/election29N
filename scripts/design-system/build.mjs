@@ -347,6 +347,7 @@ const entradaCss = `@import "tailwindcss" source(none);
 ${piezas}
 body { background-color: var(--plane); color: var(--ink); font-family: var(--font-sans); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+[tabindex="-1"]:focus-visible { outline: none; }
 `;
 const resultado = await postcss([tailwind()]).process(entradaCss, {
   from: join(AQUI, "entrada.css"),

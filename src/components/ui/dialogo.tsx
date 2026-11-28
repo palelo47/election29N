@@ -19,6 +19,7 @@ interface DialogoProps {
  */
 export function Dialogo({ abierto, onCerrar, titulo, subtitulo, children }: DialogoProps) {
   const ref = useRef<HTMLDialogElement | null>(null);
+  const contenidoRef = useRef<HTMLDivElement | null>(null);
   const idTitulo = useId();
   const onCerrarRef = useRef(onCerrar);
   useEffect(() => {
@@ -28,7 +29,11 @@ export function Dialogo({ abierto, onCerrar, titulo, subtitulo, children }: Dial
   useEffect(() => {
     const dlg = ref.current;
     if (!dlg) return;
-    if (abierto && !dlg.open) dlg.showModal();
+    if (abierto && !dlg.open) {
+      dlg.showModal();
+      // showModal() enfoca el primer control (el botón de cerrar); llevamos el foco al contenido.
+      contenidoRef.current?.focus();
+    }
     if (!abierto && dlg.open) dlg.close();
   }, [abierto]);
 
@@ -84,11 +89,11 @@ export function Dialogo({ abierto, onCerrar, titulo, subtitulo, children }: Dial
             </svg>
           </button>
         </header>
-        {/* autoFocus: al abrir, el foco va al contenido (no al botón de cerrar), que se puede
-            leer y desplazar con el teclado. */}
+        {/* Al abrir, el foco va al contenido (no al botón de cerrar): se lee y se desplaza con
+            el teclado, y Tab llega al botón. */}
         <div
+          ref={contenidoRef}
           tabIndex={-1}
-          autoFocus
           className="min-h-0 overflow-y-auto px-4 pt-3 pb-6 outline-none sm:px-5 sm:pb-5"
         >
           {children}
