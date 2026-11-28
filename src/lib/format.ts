@@ -42,3 +42,27 @@ export function formatDelta(n: number, { pct = false }: { pct?: boolean } = {}):
 export function formatHora(fecha: Date | string): string {
   return hora.format(typeof fecha === "string" ? new Date(fecha) : fecha);
 }
+
+const MINUSCULAS_NOMBRE = new Set(["de", "del", "la", "las", "los", "el", "y", "e", "i"]);
+
+/**
+ * Nombre de un ámbito oficial (en mayúsculas en la API: «SANTA CRUZ DE TENERIFE»,
+ * «ARABA/ÁLAVA») escrito como en las maquetas: «Santa Cruz de Tenerife», «Araba/Álava».
+ * La primera palabra de cada lado de «/» va siempre en mayúscula («Las Palmas», «La Rioja»).
+ */
+export function formatNombreAmbito(nombre: string): string {
+  return nombre
+    .split("/")
+    .map((parte) =>
+      parte
+        .toLocaleLowerCase("es")
+        .split(" ")
+        .map((palabra, i) =>
+          i > 0 && MINUSCULAS_NOMBRE.has(palabra)
+            ? palabra
+            : palabra.charAt(0).toLocaleUpperCase("es") + palabra.slice(1),
+        )
+        .join(" "),
+    )
+    .join("/");
+}

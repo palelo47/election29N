@@ -7,7 +7,7 @@ import type { GeometryCollection, Topology } from "topojson-specification";
 import { useTema } from "@/components/theme/tema";
 import { Boton, Cargando, EstadoError, Tarjeta } from "@/components/ui";
 import { ESCALA_OPACIDAD } from "@/lib/dashboard/types";
-import { formatPorcentaje } from "@/lib/format";
+import { formatNombreAmbito, formatPorcentaje } from "@/lib/format";
 import type { Tema } from "@/lib/partidos/colores";
 import type { MetaPartido, ResumenCircunscripcion } from "@/lib/sources/types";
 import {
@@ -181,7 +181,7 @@ function TablaProvincias({
                   seleccionada ? "bg-surface-2" : ""
                 }`}
               >
-                <td className="py-2 pr-3 font-medium">{p.nombre}</td>
+                <td className="py-2 pr-3 font-medium">{formatNombreAmbito(p.nombre)}</td>
                 <td className="py-2 pr-3">
                   {lider ? (
                     <span className="inline-flex items-center gap-1.5">

@@ -58,7 +58,7 @@ describe("mapa-utils (DS-05)", () => {
 
     const badajoz = r100.circunscripciones.find((c) => c.codigo === "06")!;
     const ttEmpate = formatearTooltipProvincia(badajoz, r100.partidos);
-    expect(ttEmpate).toContain("BADAJOZ");
+    expect(ttEmpate).toContain("Badajoz");
     expect(ttEmpate).toContain("Empate en escaños: desempata por votos");
 
     const ceuta = r100.circunscripciones.find((c) => c.codigo === "51")!;
