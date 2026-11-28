@@ -10,6 +10,9 @@ export interface PorrasKv {
   sadd(key: string, ...members: string[]): Promise<number>;
   srem(key: string, ...members: string[]): Promise<number>;
   smembers(key: string): Promise<string[]>;
+  zadd(key: string, score: number, member: string): Promise<number>;
+  zrem(key: string, ...members: string[]): Promise<number>;
+  zrevrange(key: string, start: number, stop: number): Promise<string[]>;
   /** Incrementa un contador y asegura TTL (en segundos) para rate limiting. */
   incrWithTtl(key: string, ttlSeconds: number): Promise<{ count: number; ttlSeconds: number }>;
 }
@@ -26,6 +29,7 @@ export class MemoryPorrasKv implements PorrasKv {
   private readonly strings = new Map<string, MemoryEntry>();
   private readonly hashes = new Map<string, Map<string, string>>();
   private readonly sets = new Map<string, Set<string>>();
+  private readonly zsets = new Map<string, Map<string, number>>();
   private readonly nowFn: () => number;
 
   constructor(nowFn: () => number = () => Date.now()) {
@@ -55,7 +59,11 @@ export class MemoryPorrasKv implements PorrasKv {
   async del(...keys: string[]): Promise<number> {
     let deleted = 0;
     for (const key of keys) {
-      const removed = this.strings.delete(key) || this.hashes.delete(key) || this.sets.delete(key);
+      const removed =
+        this.strings.delete(key) ||
+        this.hashes.delete(key) ||
+        this.sets.delete(key) ||
+        this.zsets.delete(key);
       if (removed) deleted += 1;
     }
     return deleted;
@@ -124,6 +132,40 @@ export class MemoryPorrasKv implements PorrasKv {
 
   async smembers(key: string): Promise<string[]> {
     return Array.from(this.sets.get(key) ?? []);
+  }
+
+  async zadd(key: string, score: number, member: string): Promise<number> {
+    let zset = this.zsets.get(key);
+    if (!zset) {
+      zset = new Map<string, number>();
+      this.zsets.set(key, zset);
+    }
+    const isNew = !zset.has(member);
+    zset.set(member, score);
+    return isNew ? 1 : 0;
+  }
+
+  async zrem(key: string, ...members: string[]): Promise<number> {
+    const zset = this.zsets.get(key);
+    if (!zset) return 0;
+    let removed = 0;
+    for (const m of members) {
+      if (zset.delete(m)) removed += 1;
+    }
+    return removed;
+  }
+
+  async zrevrange(key: string, start: number, stop: number): Promise<string[]> {
+    const zset = this.zsets.get(key);
+    if (!zset || zset.size === 0) return [];
+    const sorted = Array.from(zset.entries())
+      .sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))
+      .map(([member]) => member);
+    const len = sorted.length;
+    const s = start < 0 ? Math.max(0, len + start) : start;
+    const e = stop < 0 ? len + stop : Math.min(len - 1, stop);
+    if (s > e || s >= len) return [];
+    return sorted.slice(s, e + 1);
   }
 
   async incrWithTtl(
@@ -257,6 +299,19 @@ export class UpstashPorrasKv implements PorrasKv {
 
   async smembers(key: string): Promise<string[]> {
     return (await this.command<string[] | null>(["SMEMBERS", key])) ?? [];
+  }
+
+  async zadd(key: string, score: number, member: string): Promise<number> {
+    return (await this.command<number>(["ZADD", key, score, member])) ?? 0;
+  }
+
+  async zrem(key: string, ...members: string[]): Promise<number> {
+    if (members.length === 0) return 0;
+    return (await this.command<number>(["ZREM", key, ...members])) ?? 0;
+  }
+
+  async zrevrange(key: string, start: number, stop: number): Promise<string[]> {
+    return (await this.command<string[] | null>(["ZREVRANGE", key, start, stop])) ?? [];
   }
 
   async incrWithTtl(
