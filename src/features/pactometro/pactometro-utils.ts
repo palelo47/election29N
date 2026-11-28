@@ -104,7 +104,7 @@ export function construirPorcionesMedidor(
 }
 
 export interface DescripcionDesenlace {
-  tono: "bien" | "aviso" | "neutro";
+  tono: "bien" | "aviso" | "error" | "neutro";
   insignia: string;
   titular: string;
   detalle: string;
@@ -123,13 +123,11 @@ export function describirDesenlace(
   const mayoria = mayoriaAbsoluta(totalEscanos);
 
   if (resultado.si === 0 && resultado.no === 0 && resultado.abstencion === 0) {
-    const detalle =
-      "Pulsa Sí, Abst. o No en cada partido o elige un pacto rápido para simular la investidura.";
     return {
       tono: "neutro",
       insignia: "Sin selección",
-      titular: "Selecciona partidos para empezar",
-      detalle,
+      titular: "Elige qué vota cada partido o prueba un pacto rápido.",
+      detalle: "",
       textoAccesible: `Sin selección: 0 síes, 0 noes, 0 abstenciones, ${pluralEscanos(resultado.sinDecidir)} sin decidir. Mayoría absoluta en ${formatNumero(mayoria)}.`,
     };
   }
@@ -165,8 +163,8 @@ export function describirDesenlace(
   const titular = "No sale adelante";
   const detalle = `Los síes (${formatNumero(resultado.si)}) no superan a los noes (${formatNumero(resultado.no)}). Faltan ${pluralEscanos(resultado.faltanParaMayoria)} para la mayoría absoluta (${formatNumero(mayoria)}).`;
   return {
-    tono: "neutro",
-    insignia: "Sin mayoría",
+    tono: "error",
+    insignia: "No sale",
     titular,
     detalle,
     textoAccesible: `${titular}. ${detalle}`,

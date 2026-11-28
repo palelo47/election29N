@@ -93,7 +93,7 @@ test.describe("Pactómetro (/pactometro)", () => {
 
     // Cambiamos al resultado oficial de 2023 para comprobar sumas deterministas (350 escaños)
     const origenGroup = page.getByRole("radiogroup", { name: "Origen de los escaños" });
-    await origenGroup.getByRole("radio", { name: "Resultado 2023" }).click();
+    await origenGroup.getByRole("radio", { name: "Resultado de 2023" }).click();
     await expect(page).toHaveURL(/origen=2023/);
     await expect(page.getByText("Resultado oficial · 2023")).toBeVisible();
 
@@ -130,7 +130,7 @@ test.describe("Pactómetro (/pactometro)", () => {
 
     // Reiniciar limpia toda la selección
     await page.getByRole("button", { name: "Reiniciar" }).click();
-    await expect(page.getByRole("status")).toContainText("Selecciona partidos para empezar");
+    await expect(page.getByRole("status")).toContainText("Elige qué vota cada partido");
     await expect(page).not.toHaveURL(/si=/);
   });
 

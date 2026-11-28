@@ -11,7 +11,7 @@ import {
   UltimaActualizacion,
 } from "@/components/ui";
 import { useTema } from "@/components/theme/tema";
-import { formatDelta, formatNumero, formatPorcentaje } from "@/lib/format";
+import { formatDelta, formatNombreAmbito, formatNumero, formatPorcentaje } from "@/lib/format";
 import { colorPartido } from "@/lib/partidos/colores";
 import type { DetalleAmbito } from "@/lib/sources/types";
 
@@ -98,7 +98,9 @@ export function DetalleProvincia({ provincia, pollMs, onCerrar }: DetalleProvinc
           </div>
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-sm tabular-nums">
-              <caption className="sr-only">Resultado por partido en {provincia.nombre}</caption>
+              <caption className="sr-only">
+                Resultado por partido en {formatNombreAmbito(provincia.nombre)}
+              </caption>
               <thead>
                 <tr className="border-b border-line text-xs text-ink-muted">
                   <th className="py-2 pr-2 text-left font-medium">Partido</th>
@@ -152,7 +154,7 @@ export function DetalleProvincia({ provincia, pollMs, onCerrar }: DetalleProvinc
     <Dialogo
       abierto={abierto}
       onCerrar={onCerrar}
-      titulo={provincia?.nombre ?? ""}
+      titulo={provincia ? formatNombreAmbito(provincia.nombre) : ""}
       subtitulo={
         provincia ? (
           <Insignia>

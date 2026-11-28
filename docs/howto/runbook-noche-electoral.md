@@ -26,8 +26,8 @@ Enlaces clave para tener abiertos en pestañas fijas:
   - `/api/live/resumen?simProgress=0` muestra `0 %` escrutado y `0` escaños.
   - `/api/live/resumen?simProgress=50` muestra escrutinio intermedio con reparto D'Hondt activo.
   - `/api/live/resumen?simProgress=100` converge a `100 %` y `350` escaños exactos (PP 137, PSOE 121, VOX 33, SUMAR 31…).
-  - Las cuatro secciones (`/`, `/historico`, `/mapa`, `/porra`) y `/estado` cargan bien en móvil y en tema claro/oscuro.
-- [ ] Verificar el acceso real desde Vercel a la API oficial (`resultados.29neleccionesgenerales.es`) para confirmar que CloudFront no devuelve `403` a las IPs de Vercel. Si devuelve `403`, preparar de inmediato el **Plan B (ingesta desde PC a Redis)**.
+  - Las secciones públicas (`/`, `/pactometro`, `/historico`, `/mapa`), una porra (`/porras/<id>`), `/porras/admin` y `/estado` cargan bien en móvil y en tema claro/oscuro. En local lo comprueba `npx playwright test e2e/recorrido.spec.ts`.
+- [ ] Verificar el acceso real desde Vercel a la API oficial (`resultados.29neleccionesgenerales.es`): `/estado` en `directo` con `stale: false` y sin `error`. Comprobado el 28/11 desde la preview de `dev` (región `iad1`). El CloudFront oficial filtra por **User-Agent**: da `403` al de Node y a curl; la app manda uno de navegador y reintenta con el de Chrome (G-02). Si vuelve a dar `403`, ver la tabla de incidencias.
 
 ### 18:00 · Congelación suave de cambios (ver [release-y-rollback.md](release-y-rollback.md))
 
@@ -79,7 +79,7 @@ Enlaces clave para tener abiertos en pestañas fijas:
 |---|---|---|
 | **La fuente oficial se retrasa** | Son > 21:05 y `porcEscrutado` sigue en `0 %`, sin errores HTTP | No tocar `prod`. Verificar directamente `resultados.29neleccionesgenerales.es/backend-difu/web/getConfig` en el navegador. El dashboard mostrará la espera con normalidad hasta que Interior publique el primer envío. |
 | **La fuente oficial cae (5xx / timeout) o cambia de formato** | `/estado` pasa a `degradado`, `stale: true` y aparecen logs `live.resumen.stale_fallback` | La app sirve automáticamente el **último dato bueno** guardado en Redis con aviso "Sin actualizar desde HH:MM". Revisar el mensaje de error en `/estado` y Vercel Logs; si es un corte temporal de Interior, esperar a que recupere sola. |
-| **CloudFront bloquea Vercel (HTTP 403)** | `error` contiene `HTTP 403` en todos los intentos desde Vercel | Activar **Plan B**: ejecutar la ingesta desde un PC local (IP residencial) escribiendo los snapshots normalizados en las claves `live:congreso:*` y `live:meta` de Upstash Redis; los Route Handlers servirán los datos desde Redis. |
+| **CloudFront bloquea Vercel (HTTP 403)** | `error` contiene `HTTP 403` en todos los intentos desde Vercel | 1) Comprobar en el navegador que la web oficial funciona. 2) Probar otro User-Agent: variable `OFFICIAL_API_USER_AGENT` en Vercel (p. ej. el de tu navegador) y redesplegar. 3) Si sigue, **Plan B**: ejecutar la ingesta desde un PC local (IP residencial) escribiendo los snapshots normalizados en las claves `live:congreso:*` y `live:meta` de Upstash Redis; los Route Handlers servirán los datos desde Redis. |
 | **Edge Requests > 60 % del límite mensual** | Panel Vercel Usage supera ~600 k Edge Requests | **En caliente, sin redesplegar:** en Upstash Redis fijar `SET config:pollMs 60000`. Los navegadores adoptan el nuevo intervalo de 60 s en el siguiente ciclo de `/api/live/estado` (duplica la capacidad a ~6.000 sesiones). |
 | **Edge Requests > 80 % del límite mensual** | Panel Vercel Usage supera ~800 k Edge Requests | En Upstash Redis fijar `SET config:pollMs 120000` (polling cada 2 min). Revisar que las respuestas de `/api/live/resumen` siguen siendo `HIT` en la CDN (`s-maxage=30`). |
 | **Fallo grave tras un cambio en `prod`** | Errores 500 generalizados o UI rota | Ejecutar **Instant Rollback** en Vercel (< 30 s): `election29n → Deployments → ⋯ → Instant Rollback` (o `vercel rollback --scope srmisco-s-projects`). Después aplicar `git revert -m 1` si hace falta (ver [release-y-rollback.md](release-y-rollback.md)). |
@@ -91,8 +91,8 @@ Enlaces clave para tener abiertos en pestañas fijas:
 Cuando el escrutinio supere el **99,5 % – 100 %** y los escaños queden estabilizados:
 
 - [ ] **Ranking final de la porra:**
-  - Confirmar en la sección `/porra` que la clasificación final refleja el resultado cerrado (`porcEscrutado` final).
-  - Exportar una copia de respaldo de las claves `porra:*` desde Upstash Redis (para conservar el histórico de apuestas y ganadores).
+  - En `/porras/admin`, en cada porra: «Seguir» → «Finalizar porra» → «Sí, finalizar». Congela el resultado y la clasificación («Resultados finales») y no se puede deshacer, así que hazlo con el escrutinio estabilizado.
+  - Exportar una copia de respaldo de las claves `porras:*` desde Upstash Redis (para conservar el histórico de apuestas y ganadores).
 - [ ] **Ralentizar / apagar la ingesta en directo:**
   - En Upstash Redis subir `SET config:pollMs 300000` (5 min) o desactivar el polling activo al día siguiente para evitar consumo innecesario de Edge Requests residuales.
 - [ ] **Foto final de los resultados (conservar 29N en el histórico):**

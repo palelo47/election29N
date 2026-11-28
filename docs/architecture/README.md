@@ -1,6 +1,6 @@
 # Arquitectura: Election Night 29N
 
-Dashboard para la noche electoral de las generales del **29/11/2026**, centrado en los resultados de las **21:00 en adelante**. Tiene cuatro secciones: **pactómetro**, **histórico**, **mapa** con detalle por circunscripción y municipio, y **porra**, que se cierra a las **20:00**.
+Dashboard para la noche electoral de las generales del **29/11/2026**, centrado en los resultados de las **21:00 en adelante**. Tiene cuatro secciones públicas: **resultados** (portada con hemiciclo, cifras y mapa con el detalle de cada provincia), **pactómetro**, **históricos** y **mapa**. Aparte, las **porras**: un formulario por enlace que se cierra a las **20:00** y un panel de administración para seguirlas y finalizarlas.
 
 ## Componentes
 
@@ -15,14 +15,14 @@ flowchart LR
         direction TB
         ING["Route Handlers de ingesta<br/>/api/live/*<br/>normaliza + valida"]
         CDN[("CDN de Vercel<br/>s-maxage 30 s")]
-        PORRA["Route Handlers porra<br/>/api/porra/*<br/>cierre 20:00 en servidor"]
+        PORRA["Route Handlers porras<br/>/api/porras/*<br/>cierre 20:00 en servidor"]
         STATIC["Páginas Next.js<br/>+ datos estáticos<br/>(histórico, mapas, partidos)"]
     end
 
     DB[("Almacenamiento free tier<br/>(porra + último dato bueno)<br/>Upstash Redis, ADR 0005")]
 
     subgraph Navegador
-        UI["App React<br/>pactómetro · histórico · mapa · porra<br/>polling cada 30 s"]
+        UI["App React<br/>resultados · pactómetro · históricos · mapa · porras<br/>polling cada 30 s"]
     end
 
     API -->|1 lectura por intervalo| ING
@@ -35,12 +35,12 @@ flowchart LR
 
 | Pieza | Qué hace | Dónde |
 |---|---|---|
-| **App web** | Interfaz de las cuatro secciones, pensada primero para móvil, con tema claro y oscuro | Next.js (App Router), React y TypeScript: [ADR 0001](../adr/0001-framework.md) |
+| **App web** | Interfaz de las cuatro secciones y de las porras, pensada primero para móvil, con tema claro y oscuro | Next.js (App Router), React y TypeScript: [ADR 0001](../adr/0001-framework.md) |
 | **Ingesta en directo** | Lee la API oficial, valida el esquema, lo convierte a nuestro modelo y lo sirve cacheado. Si la fuente falla, sirve el último dato bueno | Route Handlers en `/api/live/*`. Estrategia de caché y consumo: [ADR 0004](../adr/0004-datos-en-directo.md) |
 | **Caché** | Hace que todos los visitantes compartan una sola lectura de la fuente por intervalo | CDN de Vercel (`Cache-Control: s-maxage`, `stale-while-revalidate`) |
 | **Datos estáticos** | Histórico (2023 desde la API; anteriores desde Infoelectoral), mapas TopoJSON y catálogo de partidos | Ficheros en el repo, generados por scripts y servidos como estáticos |
 | **Gráficos y mapa** | Hemiciclo, barras de bloques, histórico y mapa coroplético con detalle | Apache ECharts: [ADR 0002](../adr/0002-graficos.md) y [ADR 0003](../adr/0003-mapa.md) |
-| **Porra** | Crear, compartir y comparar apuestas; cierre a las 20:00 aplicado en el servidor; ranking al final | Route Handlers en `/api/porra/*` y Upstash Redis: [ADR 0005](../adr/0005-almacenamiento.md) |
+| **Porras** | Crear y compartir porras (admin con código), apostar por enlace, cierre a las 20:00 aplicado en el servidor, clasificación en directo y finalización | Route Handlers en `/api/porras/*` y Upstash Redis: [ADR 0005](../adr/0005-almacenamiento.md); scoring en `data-model.md` |
 | **Lógica electoral** | D'Hondt con umbral del 3 %, mayorías y bloques | Librería pura en TypeScript, compartida por cliente y servidor (DG-03) |
 
 ## Flujo de la noche
@@ -50,13 +50,14 @@ flowchart LR
 3. **Desde las 21:00:** el navegador consulta `/api/live/*` cada 30 s. La CDN responde casi siempre sin llamar a la fuente, y solo un acceso por intervalo llega a la API oficial.
 4. **Al final del escrutinio:** ranking final de la porra y foto final de los resultados.
 
-## Estructura de carpetas (propuesta para DG-01)
+## Estructura de carpetas
 
 ```
 src/
-  app/                  rutas: / (pactómetro), /historico, /mapa/[[...ambito]], /porra, /api/*
-  components/           UI compartida (sistema de diseño, DG-02)
-  features/             pactometro/, historico/, mapa/, porra/
+  app/                  rutas: / (resultados), /pactometro, /historico, /mapa/[[...ambito]],
+                        /porras/[id], /porras/admin, /estado, /muestra, /api/*
+  components/           UI compartida (sistema de diseño, DG-02) y gráficos
+  features/             portada/, pactometro/, historico/, mapa/, porra/ (formulario), porras/ (admin), estado/
   lib/
     electoral/          dominio puro: tipos, D'Hondt, mayorías (DG-03)
     sources/            cliente de la API oficial y normalización (DG-04)

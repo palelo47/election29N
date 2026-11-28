@@ -133,7 +133,7 @@ describe("describirDesenlace", () => {
     };
     const r = evaluarPactometro(PARTIDOS_EMPATE_175, sel);
     const desc = describirDesenlace(r);
-    expect(desc.tono).toBe("neutro");
+    expect(desc.tono).toBe("error");
     expect(desc.titular).toContain("No sale");
     expect(desc.detalle).toContain("1 escaño");
   });

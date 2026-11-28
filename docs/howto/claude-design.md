@@ -30,7 +30,7 @@ Cuando cambie el diseño en el código, desde un worktree con dependencias insta
 
 ```bash
 # 1. Capturas (opcional): arranca la app en simulación y captura
-#    PowerShell: $env:LIVE_SOURCE="simulacion"; $env:SIMULATION_SPEED="60"; npm run build; npx next start --port 3220
+#    (con dev:mock para que existan las porras de ejemplo): npm run start:mock -- --port 3220
 node scripts/design-system/capturas.mjs .design-system-export/capturas --url http://localhost:3220
 
 # 2. Ficheros del sistema (tokens, bundle, CSS, guías) en .design-system-export/project/

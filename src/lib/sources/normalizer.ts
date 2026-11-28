@@ -5,6 +5,7 @@ import {
   detalleProvinciaDesdeAmbito,
 } from "./dashboard";
 import { agrupaciones2023De } from "@/lib/partidos/equivalencias";
+import { siglasVisibles } from "@/lib/partidos/siglas";
 import type { RawEscrutinio, RawPartidosColorAgrup, RawScopeDataResponse } from "./schemas";
 import {
   ELECCION_A_CODIGO,
@@ -66,7 +67,7 @@ export function buildCatalogoPartidos(
     const existing = porAgrupacion[info.agrupacion];
     if (!existing || codigo === info.agrupacion) {
       porAgrupacion[info.agrupacion] = {
-        siglas: partido.siglas,
+        siglas: siglasVisibles(convocatoria, info.agrupacion, partido.siglas),
         nombre: partido.nombre,
         color: partido.color,
       };

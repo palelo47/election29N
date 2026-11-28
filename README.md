@@ -2,12 +2,14 @@
 
 Dashboard en directo para la noche electoral de las elecciones generales del **29 de noviembre de 2026** (Congreso de los Diputados), centrado en los resultados a partir de las **21:00 (Europe/Madrid)**:
 
-- **`/`** — Pactómetro y seguimiento del escrutinio en directo
-- **`/historico`** — Comparativa con convocatorias generales anteriores
-- **`/mapa`** (`/mapa/[provincia]`) — Mapa por circunscripción con detalle municipal
-- **`/porra`** — Porra compartible entre amigos (cierre automático a las 20:00 en servidor)
-- **`/muestra`** — Catálogo de componentes del sistema de diseño (tema claro/oscuro)
-- **`/estado`** — Panel interno de observabilidad, salud de la ingesta y límites del plan gratuito
+- **`/`** — Resultados: hemiciclo en directo, cifras del escrutinio y mapa de provincias con el detalle de cada una (`?provincia=28`)
+- **`/pactometro`** — ¿Quién suma 176? Sí / Abst. / No por partido, pactos rápidos, enlace compartible y pantalla grande
+- **`/historico`** — Generales de 2011 a 2023: hemiciclo, cifras y escaños según el voto escrutado (`?eleccion=11-19`)
+- **`/mapa`** — Mapa de las 52 circunscripciones con el mismo detalle de provincia (`/mapa/28` abre Madrid)
+- **`/porras/[id]`** — Formulario de una porra (enlace que comparte quien la organiza; se cierra a las 20:00 en servidor)
+- **`/porras/admin`** — Administración de porras: crear, compartir, seguir la clasificación en directo y finalizar
+- **`/muestra`** — Catálogo de componentes del sistema de diseño (tema claro/oscuro), sin enlace en la navegación
+- **`/estado`** — Panel interno de observabilidad, salud de la ingesta y límites del plan gratuito, sin enlace en la navegación
 
 ---
 
@@ -70,7 +72,7 @@ Elige una de estas dos opciones:
 npm run dev
 ```
 
-Abre <http://localhost:3000>. Verás la navegación entre las cuatro secciones y, si tienes el modo simulación activo, el escrutinio avanzando del `0 %` al `100 %` en la portada.
+Abre <http://localhost:3000>. Verás la navegación entre las cuatro secciones (Resultados, Pactómetro, Históricos y Mapa) y, si tienes el modo simulación activo, el escrutinio avanzando del `0 %` al `100 %` en la portada.
 
 ---
 
@@ -108,6 +110,9 @@ LIVE_SOURCE=simulacion SIMULATION_SPEED=120 SIMULATION_POLL_MS=2000 npm run dev
 | `LIVE_POLL_MS` | `30000` | Intervalo de polling en ms en modo directo (la clave Redis `config:pollMs` tiene prioridad) |
 | `KV_REST_API_URL` | *(vacío → memoria)* | URL REST de Upstash Redis (en local sin definir usa almacén en memoria) |
 | `KV_REST_API_TOKEN` | *(vacío → memoria)* | Token REST de Upstash Redis |
+| `OFFICIAL_API_USER_AGENT` | *(uno de navegador)* | User-Agent para la API oficial: su CloudFront da `403` al de Node. Solo hace falta si vuelve el `403` |
+| `PORRAS_ADMIN_CODE` | *(vacío; `mock-admin-29n` con `dev:mock`)* | Código de acceso a `/porras/admin` |
+| `PORRAS_RESULTADO_SIMULADO` | *(sin definir)* | `true`: las porras usan resultados simulados aunque `LIVE_SOURCE=api` (nunca en producción) |
 
 ---
 
@@ -122,7 +127,7 @@ LIVE_SOURCE=simulacion SIMULATION_SPEED=120 SIMULATION_POLL_MS=2000 npm run dev
 | `npm run start:mock` | Compila y sirve el build de producción en modo mock local |
 | `npm test` | Ejecuta todos los tests unitarios (Vitest) |
 | `npm run test:watch` | Vitest en modo observación |
-| `npm run test:e2e` | Smoke tests end-to-end con Playwright (la primera vez ejecuta `npx playwright install chromium`) |
+| `npm run test:e2e` | Tests end-to-end con Playwright sobre `dev:mock`, incluido el recorrido completo `e2e/recorrido.spec.ts` (la primera vez ejecuta `npx playwright install chromium`) |
 | `npm run typecheck` | Genera tipos de rutas Next.js y ejecuta `tsc --noEmit` |
 | `npm run lint` | Ejecuta ESLint |
 | `npm run format` | Formatea el código con Prettier |
@@ -136,9 +141,9 @@ LIVE_SOURCE=simulacion SIMULATION_SPEED=120 SIMULATION_POLL_MS=2000 npm run dev
 
 ```text
 src/
-  app/            Rutas Next.js App Router (/, /historico, /mapa, /porra, /muestra, /estado, /api/*)
+  app/            Rutas Next.js App Router (/, /pactometro, /historico, /mapa, /porras/*, /muestra, /estado, /api/*)
   components/     Navegación, tema claro/oscuro y sistema de diseño base
-  features/       Lógica y vistas de cada sección (pactometro, historico, mapa, porra, estado)
+  features/       Lógica y vistas de cada sección (portada, pactometro, historico, mapa, porra, porras, estado)
   lib/
     electoral/    Dominio puro: tipos, D'Hondt, mayorías y coaliciones
     sources/      Cliente de la API oficial 29N, normalización, fallback y simulador

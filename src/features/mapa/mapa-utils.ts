@@ -1,5 +1,5 @@
 import { opacidadPorVoto } from "@/lib/dashboard/types";
-import { formatPorcentaje } from "@/lib/format";
+import { formatNombreAmbito, formatPorcentaje } from "@/lib/format";
 import { COLOR_OTROS, colorPartido, normalizarHex, type Tema } from "@/lib/partidos/colores";
 import type { MetaPartido, ResumenCircunscripcion } from "@/lib/sources/types";
 
@@ -119,7 +119,7 @@ export function formatearTooltipProvincia(
   provincia: ResumenCircunscripcion,
   partidos: Readonly<Record<string, MetaPartido>>,
 ): string {
-  const nombre = escapeHtml(provincia.nombre);
+  const nombre = escapeHtml(formatNombreAmbito(provincia.nombre));
   if (!provincia.lider || provincia.porcEscrutado <= 0) {
     return `<strong>${nombre}</strong><br/>Sin datos todavía`;
   }
