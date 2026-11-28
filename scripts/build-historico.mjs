@@ -1275,9 +1275,14 @@ async function buildFromInfoelectoral(meta, provinceDir, offline) {
       throw new Error(`${meta.id}: falta provincia ${codigo} (${dirInfo.nombre}) en 07/08.`);
     }
 
+    const provVotosValidos = info07.votosCandidaturas + info07.votosBlancos;
+    const provVotantes = provVotosValidos + info07.votosNulos;
+    const provParticipacion = info07.censo > 0 ? round2((provVotantes / info07.censo) * 100) : 0;
+
     const escanos = {};
     let ganador = "";
     let maxVotos = -1;
+    const provPartidosAll = [];
     for (const [pid, data] of votosMap.entries()) {
       if (data.escanos > 0) {
         escanos[pid] = data.escanos;
@@ -1287,15 +1292,33 @@ async function buildFromInfoelectoral(meta, provinceDir, offline) {
         maxVotos = data.votos;
         ganador = pid;
       }
+      provPartidosAll.push({
+        partidoId: pid,
+        votos: data.votos,
+        porcentaje: provVotosValidos > 0 ? round2((data.votos / provVotosValidos) * 100) : 0,
+        escanos: data.escanos,
+      });
     }
+
+    const provPartidos = provPartidosAll
+      .sort((a, b) => b.escanos - a.escanos || b.votos - a.votos)
+      .filter(
+        (p) =>
+          p.escanos > 0 ||
+          p.partidoId === ganador ||
+          (p.porcentaje >= 1 && Boolean(LINAJES_BASE[p.partidoId])),
+      );
 
     circunscripciones.push({
       ambitoId: dirInfo.ambitoId,
       codigo,
       nombre: dirInfo.nombre,
       escanosEnJuego: info07.escanos,
+      participacion: provParticipacion,
+      votosValidos: provVotosValidos,
       escanos,
       ganador,
+      partidos: provPartidos,
     });
   }
 
@@ -1444,13 +1467,23 @@ function build0723(meta) {
       cur.votos > best.votos ? cur : best,
     ).partidoId;
 
+    const provPartidos = norm.partidos.filter(
+      (p) =>
+        p.escanos > 0 ||
+        p.partidoId === ganador ||
+        (p.porcentaje >= 1 && Boolean(LINAJES_BASE[p.partidoId])),
+    );
+
     circunscripciones.push({
       ambitoId: item.id.scopeId,
       codigo: String(item.codigo ?? "").padStart(2, "0"),
       nombre: item.nombre,
       escanosEnJuego,
+      participacion: norm.totales.participacion,
+      votosValidos: norm.totales.votosValidos,
       escanos,
       ganador,
+      partidos: provPartidos,
     });
   }
 
@@ -1531,6 +1564,9 @@ async function main() {
       if (!LINAJES_BASE[c.ganador]) missingLinajes.add(`${meta.id}:ganador:${c.ganador}`);
       for (const pid of Object.keys(c.escanos)) {
         if (!LINAJES_BASE[pid]) missingLinajes.add(`${meta.id}:circ:${pid}`);
+      }
+      for (const p of c.partidos) {
+        if (!LINAJES_BASE[p.partidoId]) missingLinajes.add(`${meta.id}:circPartido:${p.partidoId}`);
       }
     }
 

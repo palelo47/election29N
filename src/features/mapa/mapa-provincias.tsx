@@ -83,15 +83,26 @@ function leerTokensCss(tema: Tema): TokensMapa {
 export interface MapaProvinciasProps {
   circunscripciones: readonly ResumenCircunscripcion[];
   partidos: Readonly<Record<string, MetaPartido>>;
-  /** Callback al pulsar una provincia en el mapa o en la tabla (lo consume DS-06 y /mapa). */
+  /** Callback al pulsar una provincia en el mapa o en la tabla (lo consume DS-06, /mapa e /historico). */
   onSeleccionarProvincia?: (provincia: ResumenCircunscripcion) => void;
   /** scopeId o código INE de la provincia seleccionada actualmente. */
   provinciaSeleccionadaId?: string | null;
   /** Permite abrir en vista tabla o mapa. Por defecto "mapa". */
   vistaInicial?: "mapa" | "tabla";
+  /** Título de la tarjeta. Por defecto "Provincias". */
+  titulo?: string;
+  /** Etiquetas accesibles opcionales para el botón Ver tabla / Ver mapa (útil con varias tablas en la página). */
+  ariaLabelVerTabla?: string;
+  ariaLabelVerMapa?: string;
+  /** Dato de la última columna de la tabla: "escrutado" (directo, por defecto) o "participacion" (históricos). */
+  columnaFinalTabla?: "escrutado" | "participacion";
+  /** Si se muestra la muestra "Sin datos" en la leyenda de opacidad. Por defecto true. */
+  mostrarSinDatosEnLeyenda?: boolean;
+  /** Texto del pie explicativo. */
+  pie?: string;
 }
 
-function LeyendaOpacidad() {
+function LeyendaOpacidad({ mostrarSinDatos = true }: { mostrarSinDatos?: boolean }) {
   return (
     <div
       className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-muted"
@@ -108,13 +119,15 @@ function LeyendaOpacidad() {
           {tramo.etiqueta}
         </span>
       ))}
-      <span className="inline-flex items-center gap-1.5">
-        <span
-          aria-hidden="true"
-          className="inline-block h-3 w-5 rounded-sm bg-surface-2 ring-1 ring-line"
-        />
-        Sin datos
-      </span>
+      {mostrarSinDatos && (
+        <span className="inline-flex items-center gap-1.5">
+          <span
+            aria-hidden="true"
+            className="inline-block h-3 w-5 rounded-sm bg-surface-2 ring-1 ring-line"
+          />
+          Sin datos
+        </span>
+      )}
     </div>
   );
 }
@@ -125,12 +138,14 @@ function TablaProvincias({
   tema,
   provinciaSeleccionadaId,
   onSeleccionarProvincia,
+  columnaFinal = "escrutado",
 }: {
   circunscripciones: readonly ResumenCircunscripcion[];
   partidos: Readonly<Record<string, MetaPartido>>;
   tema: Tema;
   provinciaSeleccionadaId?: string | null;
   onSeleccionarProvincia?: (provincia: ResumenCircunscripcion) => void;
+  columnaFinal?: "escrutado" | "participacion";
 }) {
   const filas = useMemo(() => ordenarProvinciasTabla(circunscripciones), [circunscripciones]);
   const interactiva = Boolean(onSeleccionarProvincia);
@@ -150,7 +165,7 @@ function TablaProvincias({
               Escaños
             </th>
             <th scope="col" className="py-2 text-right font-medium">
-              Escrutado
+              {columnaFinal === "participacion" ? "Participación" : "Escrutado"}
             </th>
           </tr>
         </thead>
@@ -209,7 +224,9 @@ function TablaProvincias({
                   {lider ? lider.escanos : 0}/{p.escanosEnJuego}
                 </td>
                 <td className="py-2 text-right text-ink-muted">
-                  {formatPorcentaje(p.porcEscrutado)}
+                  {formatPorcentaje(
+                    columnaFinal === "participacion" ? p.participacion : p.porcEscrutado,
+                  )}
                 </td>
               </tr>
             );
@@ -222,7 +239,7 @@ function TablaProvincias({
 
 /**
  * Mapa coroplético de las 52 circunscripciones de España con alternativa accesible en tabla
- * (DS-01 / DS-05, ADR 0003). Reutilizable en la portada (`/`) y en `/mapa`.
+ * (DS-01 / DS-05 / HI-07, ADR 0003). Reutilizable en portada (`/`), `/mapa` e `/historico`.
  */
 export function MapaProvincias({
   circunscripciones,
@@ -230,6 +247,12 @@ export function MapaProvincias({
   onSeleccionarProvincia,
   provinciaSeleccionadaId = null,
   vistaInicial = "mapa",
+  titulo = "Provincias",
+  ariaLabelVerTabla,
+  ariaLabelVerMapa,
+  columnaFinalTabla = "escrutado",
+  mostrarSinDatosEnLeyenda = true,
+  pie = "Color: partido con más escaños en la provincia (si empatan, el más votado). Pulsa una provincia para ver su detalle. Fuente: Ministerio del Interior.",
 }: MapaProvinciasProps) {
   const tema = useTema();
   const [vista, setVista] = useState<"mapa" | "tabla">(vistaInicial);
@@ -282,6 +305,7 @@ export function MapaProvincias({
         });
 
         ro = new ResizeObserver(() => {
+          if (!activo || chart.isDisposed() || !contenedorRef.current?.clientWidth) return;
           chart.resize();
         });
         ro.observe(contenedorRef.current);
@@ -353,11 +377,13 @@ export function MapaProvincias({
 
   return (
     <Tarjeta
-      titulo="Provincias"
+      titulo={titulo}
       extra={
         <Boton
           tamano="sm"
           variante="fantasma"
+          aria-label={vista === "mapa" ? ariaLabelVerTabla : ariaLabelVerMapa}
+          aria-pressed={vista === "tabla"}
           onClick={() => {
             setVista((prev) => {
               const siguiente = prev === "mapa" ? "tabla" : "mapa";
@@ -378,6 +404,7 @@ export function MapaProvincias({
             tema={tema}
             provinciaSeleccionadaId={provinciaSeleccionadaId}
             onSeleccionarProvincia={onSeleccionarProvincia}
+            columnaFinal={columnaFinalTabla}
           />
         ) : (
           <>
@@ -407,13 +434,10 @@ export function MapaProvincias({
                 />
               </div>
             )}
-            <LeyendaOpacidad />
+            <LeyendaOpacidad mostrarSinDatos={mostrarSinDatosEnLeyenda} />
           </>
         )}
-        <p className="text-xs text-ink-muted">
-          Color: partido con más escaños en la provincia (si empatan, el más votado). Pulsa una
-          provincia para ver su detalle. Fuente: Ministerio del Interior.
-        </p>
+        <p className="text-xs text-ink-muted">{pie}</p>
       </div>
     </Tarjeta>
   );
