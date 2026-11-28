@@ -1,4 +1,5 @@
 import type { Eleccion, Escanos, Partido, Resultado } from "@/lib/electoral";
+import type { CabeceraDashboard, ProvinciaDashboard } from "@/lib/dashboard/types";
 
 export const ESPANA_SCOPE_ID = "00000000000000000000000b";
 
@@ -17,15 +18,17 @@ export interface CatalogoPartidos {
   readonly porAgrupacion: Record<string, MetaPartido>;
 }
 
-export interface ResumenCircunscripcion {
-  ambitoId: string;
-  codigo: string;
-  nombre: string;
-  porcEscrutado: number;
-  /** Agrupación ganadora en votos, o null si aún no hay votos escrutados. */
+/**
+ * Una circunscripción del resumen: lo que necesita la portada (ProvinciaDashboard, DS-01) más
+ * el más votado y los porcentajes por agrupación.
+ */
+export interface ResumenCircunscripcion extends ProvinciaDashboard {
+  /** Agrupación más votada, o null si aún no hay votos escrutados. */
   ganador: string | null;
   /** Escaños por agrupación (omite partidos con 0 escaños). */
   escanos: Escanos;
+  /** % sobre votos válidos por agrupación (solo las que tienen votos). */
+  porcentajes: Record<string, number>;
 }
 
 /** Respuesta normalizada de GET /api/live/resumen (ver docs/architecture/data-model.md). */
@@ -33,6 +36,8 @@ export interface ResumenEnDirecto {
   nacional: Resultado;
   anterior: Resultado | null;
   circunscripciones: ResumenCircunscripcion[];
+  /** Cabecera de la portada (DS-01): % escrutado, circunscripciones con datos, participación y escaños. */
+  cabecera: CabeceraDashboard;
   partidos: Record<string, MetaPartido>;
   /** true si se sirve el último dato bueno por fallo de la fuente oficial. */
   stale: boolean;

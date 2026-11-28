@@ -160,3 +160,13 @@ Contrato de vista en **`src/lib/dashboard/types.ts`** (DS-01). Lo rellenan `/api
 - `DetalleProvinciaDashboard`: resultado por partido con su comparación con 2023.
 
 Orden ideológico de las agrupaciones del 29N, compartido con el pactómetro: `src/lib/partidos/orden.ts`.
+
+### Qué entrega `/api/live/resumen` para la portada (DS-02)
+
+- Cada elemento de `circunscripciones` cumple `ProvinciaDashboard`, más `ganador` (el más votado) y `porcentajes` (agrupación → % de voto). Incluye:
+  - `escanosEnJuego`: el reparto de **2026**, de `escrutinio.cargos` de la API (Madrid 38 y Valencia 16, distintos de 2023);
+  - `participacion` (0 mientras no hay votos);
+  - `lider`, calculado con `liderProvincia()`: más escaños, y si empatan, más votos.
+- `cabecera` (`CabeceraDashboard`): % escrutado, circunscripciones con datos sobre 52, participación con la de 2023 para la variación, y escaños nacionales por agrupación.
+- Los dos orígenes, la API oficial (`normalizeResumen`) y la simulación (`simulateResumen`), construyen estos campos con las mismas funciones (`src/lib/sources/dashboard.ts`).
+- Peso medido a mitad de noche: el resumen pasa de 4,5 KB a 7,1 KB con gzip (de 21,8 a 34,5 KB sin comprimir). Sigue dentro del objetivo de la ADR 0004 (≤ 15 KB gzip).

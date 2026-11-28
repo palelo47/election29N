@@ -1,11 +1,5 @@
-import type {
-  Convocatoria,
-  Eleccion,
-  Escanos,
-  Partido,
-  Resultado,
-  ResultadoPartido,
-} from "@/lib/electoral";
+import type { Convocatoria, Eleccion, Partido, Resultado, ResultadoPartido } from "@/lib/electoral";
+import { cabeceraDesdeResumen, circunscripcionDesdeResultado } from "./dashboard";
 import type { RawEscrutinio, RawPartidosColorAgrup, RawScopeDataResponse } from "./schemas";
 import {
   ELECCION_A_CODIGO,
@@ -202,6 +196,19 @@ export function normalizeEscrutinio(
   };
 }
 
+/**
+ * Escaños en juego de una circunscripción: `escrutinio.cargos` de la API (reparto de 2026, p. ej.
+ * Madrid 38). Si faltara, se usa la suma de escaños de la convocatoria anterior.
+ */
+function escanosEnJuegoDe(
+  item: RawScopeDataResponse["mapa"] extends (infer T)[] | null | undefined ? T : never,
+): number {
+  const cargos = item.escrutinio?.cargos;
+  if (typeof cargos === "number" && cargos > 0) return cargos;
+  const ant = item.escrutinioAnt?.[0];
+  return (ant?.partidos ?? []).reduce((s, p) => s + (p.cargos?.def ?? 0), 0);
+}
+
 export interface NormalizeResumenOptions {
   eleccion: Eleccion;
   source?: "pro" | "def";
@@ -258,31 +265,26 @@ export function normalizeResumen(
       actualizadoEn,
     });
 
-    const escanos: Escanos = {};
     for (const p of res.partidos) {
-      if (p.escanos > 0) {
-        escanos[p.agrupacion] = p.escanos;
-      }
       ensurePartidoMeta(partidosMeta, p.agrupacion, catalogoActual);
     }
 
-    const ganador =
-      res.partidos[0] && res.partidos[0].votos > 0 ? res.partidos[0].agrupacion : null;
-
-    return {
-      ambitoId: item.id.scopeId,
-      codigo: item.codigo,
-      nombre: item.nombre,
-      porcEscrutado: res.porcEscrutado,
-      ganador,
-      escanos,
-    };
+    return circunscripcionDesdeResultado(
+      {
+        ambitoId: item.id.scopeId,
+        codigo: item.codigo,
+        nombre: item.nombre,
+        escanosEnJuego: escanosEnJuegoDe(item),
+      },
+      res,
+    );
   });
 
   return {
     nacional,
     anterior,
     circunscripciones,
+    cabecera: cabeceraDesdeResumen(nacional, anterior, circunscripciones),
     partidos: partidosMeta,
     stale: false,
     modo: options.modo ?? "directo",
