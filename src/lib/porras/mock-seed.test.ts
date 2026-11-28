@@ -48,7 +48,7 @@ describe("seed automático de datos mock para Porras (PR-06)", () => {
     const catalunya = list.find((p) => p.id === MOCK_PORRA_IDS.catalunyaAbierta);
     const cerrada = list.find((p) => p.id === MOCK_PORRA_IDS.espanaCerrada);
 
-    expect(espana).toMatchObject({ tipo: "espana", abierta: true, participantes: 3 });
+    expect(espana).toMatchObject({ tipo: "espana", abierta: true, participantes: 6 });
     expect(catalunya).toMatchObject({ tipo: "catalunya", abierta: true, participantes: 3 });
     expect(cerrada).toMatchObject({ tipo: "espana", abierta: false, participantes: 2 });
 
@@ -116,5 +116,26 @@ describe("seed automático de datos mock para Porras (PR-06)", () => {
     const kvUpstash = getPorrasKv(envConRedis);
     expect(kvUpstash).toBeInstanceOf(UpstashPorrasKv);
     expect(await seedMockPorras(kvUpstash, envConRedis)).toBe(false);
+  });
+});
+
+describe("seed de porras: escenario de scoring con la simulación (PR-15)", () => {
+  it("al 100 % Nuria clava el bloque e Iker y Sara comparten puesto", async () => {
+    const { calcularClasificacion } = await import("./scoring");
+    const { resultadoRealDesdeResumen } = await import("./resultado-real");
+    const { simulateResumen } = await import("@/lib/sources");
+    const real = resultadoRealDesdeResumen(
+      "espana",
+      simulateResumen("congreso", { progressPct: 100 }),
+    );
+    const espana = MOCK_PORRAS_SEED.find((s) => s.porra.id === MOCK_PORRA_IDS.espanaAbierta)!;
+    const c = calcularClasificacion("espana", espana.participaciones, real.porOpcion);
+
+    expect(c.derechaReal).toBe(169);
+    expect(c.filas.find((f) => f.nombre === "Nuria")!.errorBloque).toBe(0);
+    const iker = c.filas.find((f) => f.nombre === "Iker")!;
+    const sara = c.filas.find((f) => f.nombre === "Sara")!;
+    expect(iker.puesto).toBe(sara.puesto);
+    expect(c.filas).toHaveLength(6);
   });
 });

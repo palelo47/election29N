@@ -55,6 +55,35 @@ export const MOCK_PORRAS_SEED: readonly MockPorraSeedItem[] = [
         respuestas: {},
         creadaEn: "2026-11-28T11:05:00.000Z",
       },
+      // PR-15: con la simulación al 100 % (PP+VOX = 169), Nuria clava el bloque de la derecha
+      // e Iker y Sara empatan en todo (misma apuesta y misma hora), así que comparten puesto.
+      {
+        id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa4",
+        porraId: MOCK_PORRA_IDS.espanaAbierta,
+        nombre: "Nuria",
+        nota: "La derecha se queda en 169.",
+        escanos: { pp: 140, psoe: 118, vox: 29, fa: 30, regionalistas: 33 },
+        respuestas: {},
+        creadaEn: "2026-11-28T11:30:00.000Z",
+      },
+      {
+        id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa5",
+        porraId: MOCK_PORRA_IDS.espanaAbierta,
+        nombre: "Iker",
+        nota: "Lo mismo que Sara.",
+        escanos: { pp: 130, psoe: 125, vox: 40, fa: 25, regionalistas: 30 },
+        respuestas: {},
+        creadaEn: "2026-11-28T12:00:00.000Z",
+      },
+      {
+        id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa6",
+        porraId: MOCK_PORRA_IDS.espanaAbierta,
+        nombre: "Sara",
+        nota: "Lo mismo que Iker.",
+        escanos: { pp: 130, psoe: 125, vox: 40, fa: 25, regionalistas: 30 },
+        respuestas: {},
+        creadaEn: "2026-11-28T12:00:00.000Z",
+      },
     ],
   },
   {
