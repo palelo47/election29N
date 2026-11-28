@@ -1,0 +1,237 @@
+{
+  "ambito": {
+    "id": "00000000000000000000140a",
+    "codigo": "51",
+    "nombre": "CEUTA"
+  },
+  "actual": {
+    "eleccion": "congreso",
+    "convocatoria": "11-26-sim",
+    "ambitoId": "00000000000000000000140a",
+    "tipo": "provisional",
+    "porcEscrutado": 100,
+    "participacion": 53.18,
+    "votosValidos": 33321,
+    "votosBlancos": 328,
+    "votosNulos": 353,
+    "abstencion": 29636,
+    "partidos": [
+      {
+        "agrupacion": "5",
+        "codigo": "5",
+        "votos": 12918,
+        "porcentaje": 38.76,
+        "escanos": 1
+      },
+      {
+        "agrupacion": "2",
+        "codigo": "2",
+        "votos": 11332,
+        "porcentaje": 34,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "6",
+        "codigo": "6",
+        "votos": 7752,
+        "porcentaje": 23.26,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "10",
+        "codigo": "10",
+        "votos": 821,
+        "porcentaje": 2.46,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "1",
+        "codigo": "1",
+        "votos": 53,
+        "porcentaje": 0.15,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "8",
+        "codigo": "8",
+        "votos": 53,
+        "porcentaje": 0.15,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "9",
+        "codigo": "9",
+        "votos": 33,
+        "porcentaje": 0.09,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "3",
+        "codigo": "3",
+        "votos": 31,
+        "porcentaje": 0.09,
+        "escanos": 0
+      }
+    ],
+    "actualizadoEn": "2026-11-29T23:30:00.000Z"
+  },
+  "anterior": {
+    "eleccion": "congreso",
+    "convocatoria": "07-23",
+    "ambitoId": "00000000000000000000140a",
+    "tipo": "definitivo",
+    "porcEscrutado": 100,
+    "participacion": 53.18,
+    "votosValidos": 33321,
+    "votosBlancos": 328,
+    "votosNulos": 353,
+    "abstencion": 29636,
+    "partidos": [
+      {
+        "agrupacion": "5",
+        "codigo": "5",
+        "votos": 12918,
+        "porcentaje": 38.76,
+        "escanos": 1
+      },
+      {
+        "agrupacion": "2",
+        "codigo": "2",
+        "votos": 11332,
+        "porcentaje": 34,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "6",
+        "codigo": "6",
+        "votos": 7752,
+        "porcentaje": 23.26,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "10",
+        "codigo": "10",
+        "votos": 821,
+        "porcentaje": 2.46,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "1",
+        "codigo": "1",
+        "votos": 53,
+        "porcentaje": 0.15,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "8",
+        "codigo": "8",
+        "votos": 53,
+        "porcentaje": 0.15,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "9",
+        "codigo": "9",
+        "votos": 33,
+        "porcentaje": 0.09,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "3",
+        "codigo": "3",
+        "votos": 31,
+        "porcentaje": 0.09,
+        "escanos": 0
+      }
+    ],
+    "actualizadoEn": "2026-11-29T23:30:00.000Z"
+  },
+  "detalleProvincia": {
+    "ambitoId": "00000000000000000000140a",
+    "nombre": "CEUTA",
+    "escanosEnJuego": 1,
+    "porcEscrutado": 100,
+    "participacion": 53.18,
+    "participacion2023": 53.18,
+    "partidos": [
+      {
+        "agrupacion": "5",
+        "votos": 12918,
+        "porcentaje": 38.76,
+        "escanos": 1,
+        "porcentaje2023": 38.76,
+        "escanos2023": 1
+      },
+      {
+        "agrupacion": "2",
+        "votos": 11332,
+        "porcentaje": 34,
+        "escanos": 0,
+        "porcentaje2023": 34,
+        "escanos2023": 0
+      },
+      {
+        "agrupacion": "6",
+        "votos": 7752,
+        "porcentaje": 23.26,
+        "escanos": 0,
+        "porcentaje2023": 23.26,
+        "escanos2023": 0
+      },
+      {
+        "agrupacion": "10",
+        "votos": 821,
+        "porcentaje": 2.46,
+        "escanos": 0,
+        "porcentaje2023": 2.46,
+        "escanos2023": 0
+      }
+    ],
+    "actualizadoEn": "2026-11-29T23:30:00.000Z"
+  },
+  "municipios": [],
+  "partidos": {
+    "1": {
+      "siglas": "FO",
+      "nombre": "FRENTE OBRERO",
+      "color": "#4D0C0F"
+    },
+    "2": {
+      "siglas": "PSOE",
+      "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+      "color": "#E11318"
+    },
+    "3": {
+      "siglas": "PUM+J",
+      "nombre": "POR UN MUNDO MÁS JUSTO",
+      "color": "#FFC392"
+    },
+    "5": {
+      "siglas": "PP",
+      "nombre": "PARTIDO POPULAR",
+      "color": "#0556A1"
+    },
+    "6": {
+      "siglas": "VOX",
+      "nombre": "VOX",
+      "color": "#1EC118"
+    },
+    "8": {
+      "siglas": "LB",
+      "nombre": "LIBRES",
+      "color": "#011637"
+    },
+    "9": {
+      "siglas": "RECORTES CERO",
+      "nombre": "RECORTES CERO",
+      "color": "#005000"
+    },
+    "10": {
+      "siglas": "SUMAR",
+      "nombre": "SUMAR",
+      "color": "#FF0B57"
+    }
+  },
+  "stale": false,
+  "modo": "simulacion"
+}

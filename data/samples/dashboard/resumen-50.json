@@ -1,0 +1,2877 @@
+{
+  "nacional": {
+    "eleccion": "congreso",
+    "convocatoria": "11-26-sim",
+    "ambitoId": "00000000000000000000000b",
+    "tipo": "provisional",
+    "porcEscrutado": 44.49,
+    "participacion": 66.83,
+    "votosValidos": 10978043,
+    "votosBlancos": 89441,
+    "votosNulos": 120148,
+    "abstencion": 5507334,
+    "partidos": [
+      {
+        "agrupacion": "5",
+        "codigo": "5",
+        "votos": 3701589,
+        "porcentaje": 33.72,
+        "escanos": 136
+      },
+      {
+        "agrupacion": "2",
+        "codigo": "64",
+        "votos": 3459414,
+        "porcentaje": 31.51,
+        "escanos": 123
+      },
+      {
+        "agrupacion": "6",
+        "codigo": "6",
+        "votos": 1393403,
+        "porcentaje": 12.69,
+        "escanos": 33
+      },
+      {
+        "agrupacion": "10",
+        "codigo": "66",
+        "votos": 1333095,
+        "porcentaje": 12.14,
+        "escanos": 31
+      },
+      {
+        "agrupacion": "50",
+        "codigo": "50",
+        "votos": 167340,
+        "porcentaje": 1.52,
+        "escanos": 7
+      },
+      {
+        "agrupacion": "71",
+        "codigo": "71",
+        "votos": 167157,
+        "porcentaje": 1.52,
+        "escanos": 6
+      },
+      {
+        "agrupacion": "57",
+        "codigo": "57",
+        "votos": 145958,
+        "porcentaje": 1.33,
+        "escanos": 6
+      },
+      {
+        "agrupacion": "75",
+        "codigo": "75",
+        "votos": 134742,
+        "porcentaje": 1.23,
+        "escanos": 5
+      },
+      {
+        "agrupacion": "65",
+        "codigo": "65",
+        "votos": 76040,
+        "porcentaje": 0.69,
+        "escanos": 1
+      },
+      {
+        "agrupacion": "31",
+        "codigo": "31",
+        "votos": 26834,
+        "porcentaje": 0.24,
+        "escanos": 1
+      },
+      {
+        "agrupacion": "74",
+        "codigo": "74",
+        "votos": 26474,
+        "porcentaje": 0.24,
+        "escanos": 1
+      },
+      {
+        "agrupacion": "7",
+        "codigo": "7",
+        "votos": 72647,
+        "porcentaje": 0.66,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "53",
+        "codigo": "53",
+        "votos": 36443,
+        "porcentaje": 0.33,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "1",
+        "codigo": "1",
+        "votos": 20109,
+        "porcentaje": 0.18,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "39",
+        "codigo": "39",
+        "votos": 12266,
+        "porcentaje": 0.11,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "32",
+        "codigo": "32",
+        "votos": 11743,
+        "porcentaje": 0.11,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "55",
+        "codigo": "55",
+        "votos": 11225,
+        "porcentaje": 0.1,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "23",
+        "codigo": "23",
+        "votos": 10557,
+        "porcentaje": 0.1,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "3",
+        "codigo": "3",
+        "votos": 10377,
+        "porcentaje": 0.09,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "9",
+        "codigo": "9",
+        "votos": 10177,
+        "porcentaje": 0.09,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "15",
+        "codigo": "98",
+        "votos": 8062,
+        "porcentaje": 0.07,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "43",
+        "codigo": "43",
+        "votos": 5297,
+        "porcentaje": 0.05,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "73",
+        "codigo": "73",
+        "votos": 5043,
+        "porcentaje": 0.05,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "12",
+        "codigo": "12",
+        "votos": 4830,
+        "porcentaje": 0.04,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "18",
+        "codigo": "18",
+        "votos": 4408,
+        "porcentaje": 0.04,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "14",
+        "codigo": "14",
+        "votos": 4271,
+        "porcentaje": 0.04,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "35",
+        "codigo": "35",
+        "votos": 3600,
+        "porcentaje": 0.03,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "62",
+        "codigo": "62",
+        "votos": 3104,
+        "porcentaje": 0.03,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "13",
+        "codigo": "13",
+        "votos": 2746,
+        "porcentaje": 0.03,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "24",
+        "codigo": "24",
+        "votos": 2134,
+        "porcentaje": 0.02,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "19",
+        "codigo": "19",
+        "votos": 2072,
+        "porcentaje": 0.02,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "27",
+        "codigo": "27",
+        "votos": 1603,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "28",
+        "codigo": "28",
+        "votos": 1139,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "40",
+        "codigo": "40",
+        "votos": 1017,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "70",
+        "codigo": "70",
+        "votos": 1000,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "36",
+        "codigo": "36",
+        "votos": 993,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "17",
+        "codigo": "17",
+        "votos": 991,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "46",
+        "codigo": "46",
+        "votos": 964,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "80",
+        "codigo": "80",
+        "votos": 888,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "83",
+        "codigo": "83",
+        "votos": 716,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "84",
+        "codigo": "84",
+        "votos": 715,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "37",
+        "codigo": "37",
+        "votos": 663,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "81",
+        "codigo": "81",
+        "votos": 657,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "16",
+        "codigo": "16",
+        "votos": 582,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "63",
+        "codigo": "63",
+        "votos": 538,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "38",
+        "codigo": "38",
+        "votos": 490,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "4",
+        "codigo": "4",
+        "votos": 436,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "34",
+        "codigo": "34",
+        "votos": 404,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "20",
+        "codigo": "20",
+        "votos": 258,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "42",
+        "codigo": "42",
+        "votos": 235,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "44",
+        "codigo": "44",
+        "votos": 228,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "41",
+        "codigo": "41",
+        "votos": 194,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "8",
+        "codigo": "8",
+        "votos": 135,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "26",
+        "codigo": "26",
+        "votos": 133,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "60",
+        "codigo": "60",
+        "votos": 128,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "61",
+        "codigo": "61",
+        "votos": 122,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "79",
+        "codigo": "79",
+        "votos": 84,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "69",
+        "codigo": "69",
+        "votos": 75,
+        "porcentaje": 0,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "45",
+        "codigo": "45",
+        "votos": 57,
+        "porcentaje": 0,
+        "escanos": 0
+      }
+    ],
+    "actualizadoEn": "2026-11-29T21:45:00.000Z"
+  },
+  "anterior": {
+    "eleccion": "congreso",
+    "convocatoria": "07-23",
+    "ambitoId": "00000000000000000000000b",
+    "tipo": "definitivo",
+    "porcEscrutado": 100,
+    "participacion": 66.59,
+    "votosValidos": 24688087,
+    "votosBlancos": 200673,
+    "votosNulos": 264360,
+    "abstencion": 12517011,
+    "partidos": [
+      {
+        "agrupacion": "5",
+        "codigo": "5",
+        "votos": 8160837,
+        "porcentaje": 33.05,
+        "escanos": 137
+      },
+      {
+        "agrupacion": "2",
+        "codigo": "2",
+        "votos": 7821718,
+        "porcentaje": 31.68,
+        "escanos": 121
+      },
+      {
+        "agrupacion": "6",
+        "codigo": "6",
+        "votos": 3057000,
+        "porcentaje": 12.38,
+        "escanos": 33
+      },
+      {
+        "agrupacion": "10",
+        "codigo": "10",
+        "votos": 3044996,
+        "porcentaje": 12.33,
+        "escanos": 31
+      },
+      {
+        "agrupacion": "50",
+        "codigo": "50",
+        "votos": 466020,
+        "porcentaje": 1.88,
+        "escanos": 7
+      },
+      {
+        "agrupacion": "57",
+        "codigo": "57",
+        "votos": 395429,
+        "porcentaje": 1.6,
+        "escanos": 7
+      },
+      {
+        "agrupacion": "71",
+        "codigo": "71",
+        "votos": 335129,
+        "porcentaje": 1.35,
+        "escanos": 6
+      },
+      {
+        "agrupacion": "75",
+        "codigo": "75",
+        "votos": 277289,
+        "porcentaje": 1.12,
+        "escanos": 5
+      },
+      {
+        "agrupacion": "7",
+        "codigo": "7",
+        "votos": 169237,
+        "porcentaje": 0.68,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "65",
+        "codigo": "65",
+        "votos": 153995,
+        "porcentaje": 0.62,
+        "escanos": 1
+      },
+      {
+        "agrupacion": "31",
+        "codigo": "31",
+        "votos": 116363,
+        "porcentaje": 0.47,
+        "escanos": 1
+      },
+      {
+        "agrupacion": "53",
+        "codigo": "53",
+        "votos": 99644,
+        "porcentaje": 0.4,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "74",
+        "codigo": "74",
+        "votos": 52188,
+        "porcentaje": 0.21,
+        "escanos": 1
+      },
+      {
+        "agrupacion": "1",
+        "codigo": "1",
+        "votos": 46274,
+        "porcentaje": 0.18,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "32",
+        "codigo": "32",
+        "votos": 45595,
+        "porcentaje": 0.18,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "55",
+        "codigo": "55",
+        "votos": 32016,
+        "porcentaje": 0.12,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "9",
+        "codigo": "9",
+        "votos": 23421,
+        "porcentaje": 0.09,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "3",
+        "codigo": "3",
+        "votos": 23290,
+        "porcentaje": 0.09,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "39",
+        "codigo": "39",
+        "votos": 23201,
+        "porcentaje": 0.09,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "23",
+        "codigo": "23",
+        "votos": 20440,
+        "porcentaje": 0.08,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "15",
+        "codigo": "15",
+        "votos": 18218,
+        "porcentaje": 0.07,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "73",
+        "codigo": "73",
+        "votos": 9938,
+        "porcentaje": 0.04,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "43",
+        "codigo": "43",
+        "votos": 9697,
+        "porcentaje": 0.03,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "12",
+        "codigo": "12",
+        "votos": 9191,
+        "porcentaje": 0.03,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "14",
+        "codigo": "14",
+        "votos": 8448,
+        "porcentaje": 0.03,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "18",
+        "codigo": "18",
+        "votos": 8293,
+        "porcentaje": 0.03,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "35",
+        "codigo": "35",
+        "votos": 7362,
+        "porcentaje": 0.02,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "62",
+        "codigo": "62",
+        "votos": 5807,
+        "porcentaje": 0.02,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "13",
+        "codigo": "13",
+        "votos": 5620,
+        "porcentaje": 0.02,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "19",
+        "codigo": "19",
+        "votos": 4683,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "24",
+        "codigo": "24",
+        "votos": 4173,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "27",
+        "codigo": "27",
+        "votos": 3158,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "70",
+        "codigo": "70",
+        "votos": 2902,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "28",
+        "codigo": "28",
+        "votos": 2314,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "17",
+        "codigo": "17",
+        "votos": 1931,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "40",
+        "codigo": "40",
+        "votos": 1917,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "46",
+        "codigo": "46",
+        "votos": 1843,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "36",
+        "codigo": "36",
+        "votos": 1774,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "80",
+        "codigo": "80",
+        "votos": 1698,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "34",
+        "codigo": "34",
+        "votos": 1674,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "81",
+        "codigo": "81",
+        "votos": 1446,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "83",
+        "codigo": "83",
+        "votos": 1442,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "84",
+        "codigo": "84",
+        "votos": 1298,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "16",
+        "codigo": "16",
+        "votos": 1218,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "37",
+        "codigo": "37",
+        "votos": 1184,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "38",
+        "codigo": "38",
+        "votos": 964,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "63",
+        "codigo": "63",
+        "votos": 963,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "4",
+        "codigo": "4",
+        "votos": 874,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "20",
+        "codigo": "20",
+        "votos": 506,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "42",
+        "codigo": "42",
+        "votos": 484,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "44",
+        "codigo": "44",
+        "votos": 463,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "41",
+        "codigo": "41",
+        "votos": 366,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "26",
+        "codigo": "26",
+        "votos": 269,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "60",
+        "codigo": "60",
+        "votos": 265,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "8",
+        "codigo": "8",
+        "votos": 263,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "61",
+        "codigo": "61",
+        "votos": 253,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "79",
+        "codigo": "79",
+        "votos": 165,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "69",
+        "codigo": "69",
+        "votos": 153,
+        "porcentaje": 0.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "45",
+        "codigo": "45",
+        "votos": 115,
+        "porcentaje": 0.01,
+        "escanos": 0
+      }
+    ],
+    "actualizadoEn": "2026-11-29T23:30:00.000Z"
+  },
+  "circunscripciones": [
+    {
+      "ambitoId": "0000000000000000000005fa",
+      "codigo": "15",
+      "nombre": "A CORUÑA",
+      "escanosEnJuego": 8,
+      "porcEscrutado": 46.01,
+      "participacion": 60.88,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 4,
+        "porcentaje": 43.34,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 2,
+        "5": 4,
+        "10": 1,
+        "65": 1
+      },
+      "porcentajes": {
+        "1": 0.15,
+        "2": 28.26,
+        "5": 43.34,
+        "6": 5.1,
+        "7": 0.46,
+        "9": 0.08,
+        "10": 12.2,
+        "65": 9.66
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000014a",
+      "codigo": "03",
+      "nombre": "ALACANT/ALICANTE",
+      "escanosEnJuego": 12,
+      "porcEscrutado": 44.95,
+      "participacion": 67.27,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 5,
+        "porcentaje": 36.81,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 4,
+        "5": 5,
+        "6": 2,
+        "10": 1
+      },
+      "porcentajes": {
+        "1": 0.19,
+        "2": 32.06,
+        "5": 36.81,
+        "6": 16.3,
+        "7": 0.82,
+        "9": 0.13,
+        "10": 12.7,
+        "13": 0.11,
+        "81": 0.16
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000000e6",
+      "codigo": "02",
+      "nombre": "ALBACETE",
+      "escanosEnJuego": 4,
+      "porcEscrutado": 53.2,
+      "participacion": 70.66,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 2,
+        "porcentaje": 39.93,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 2,
+        "5": 2
+      },
+      "porcentajes": {
+        "1": 0.17,
+        "2": 34.49,
+        "3": 0.15,
+        "5": 39.93,
+        "6": 16.63,
+        "7": 0.57,
+        "9": 0.08,
+        "10": 7.13
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000001ae",
+      "codigo": "04",
+      "nombre": "ALMERÍA",
+      "escanosEnJuego": 6,
+      "porcEscrutado": 49.26,
+      "participacion": 60.94,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 3,
+        "porcentaje": 41.02,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 2,
+        "5": 3,
+        "6": 1
+      },
+      "porcentajes": {
+        "1": 0.16,
+        "2": 29.03,
+        "3": 0.12,
+        "4": 0.27,
+        "5": 41.02,
+        "6": 21.3,
+        "7": 0.61,
+        "8": 0.07,
+        "9": 0.06,
+        "10": 6.6
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000082",
+      "codigo": "01",
+      "nombre": "ARABA/ÁLAVA",
+      "escanosEnJuego": 4,
+      "porcEscrutado": 48.7,
+      "participacion": 63.51,
+      "ganador": "2",
+      "lider": {
+        "agrupacion": "2",
+        "escanos": 1,
+        "porcentaje": 27.69,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 1,
+        "5": 1,
+        "71": 1,
+        "75": 1
+      },
+      "porcentajes": {
+        "1": 0.21,
+        "2": 27.69,
+        "3": 0.06,
+        "5": 17.87,
+        "6": 3.89,
+        "7": 0.46,
+        "9": 0.11,
+        "10": 12.4,
+        "14": 0.36,
+        "15": 0.1,
+        "71": 19.67,
+        "75": 16.76
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000d02",
+      "codigo": "33",
+      "nombre": "ASTURIAS",
+      "escanosEnJuego": 7,
+      "porcEscrutado": 49.16,
+      "participacion": 60.97,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 3,
+        "porcentaje": 35.43,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 2,
+        "5": 3,
+        "6": 1,
+        "10": 1
+      },
+      "porcentajes": {
+        "1": 0.2,
+        "2": 34.09,
+        "3": 0.13,
+        "5": 35.43,
+        "6": 12.41,
+        "7": 0.53,
+        "9": 0.11,
+        "10": 15.34,
+        "15": 0.28,
+        "26": 0.05,
+        "28": 0.4
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000212",
+      "codigo": "05",
+      "nombre": "ÁVILA",
+      "escanosEnJuego": 3,
+      "porcEscrutado": 48.94,
+      "participacion": 70.3,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 2,
+        "porcentaje": 43.13,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 1,
+        "5": 2
+      },
+      "porcentajes": {
+        "1": 0.1,
+        "2": 27.32,
+        "3": 0.09,
+        "5": 43.13,
+        "6": 15.33,
+        "7": 0.28,
+        "9": 0.04,
+        "10": 5.24,
+        "15": 0.09,
+        "19": 0.08,
+        "35": 7.64
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000276",
+      "codigo": "06",
+      "nombre": "BADAJOZ",
+      "escanosEnJuego": 5,
+      "porcEscrutado": 51.92,
+      "participacion": 70.22,
+      "ganador": "2",
+      "lider": {
+        "agrupacion": "2",
+        "escanos": 2,
+        "porcentaje": 39.16,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 2,
+        "5": 2,
+        "6": 1
+      },
+      "porcentajes": {
+        "1": 0.12,
+        "2": 39.16,
+        "3": 0.12,
+        "5": 37.81,
+        "6": 13.66,
+        "7": 0.36,
+        "9": 0.05,
+        "10": 6.85,
+        "62": 1.03
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000033e",
+      "codigo": "08",
+      "nombre": "BARCELONA",
+      "escanosEnJuego": 32,
+      "porcEscrutado": 31.97,
+      "participacion": 60.77,
+      "ganador": "2",
+      "lider": {
+        "agrupacion": "2",
+        "escanos": 13,
+        "porcentaje": 35.14,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 13,
+        "5": 5,
+        "6": 2,
+        "10": 5,
+        "50": 4,
+        "57": 3
+      },
+      "porcentajes": {
+        "1": 0.22,
+        "2": 35.14,
+        "5": 13.56,
+        "6": 7.43,
+        "7": 1.04,
+        "9": 0.11,
+        "10": 16.11,
+        "15": 0.11,
+        "50": 12.32,
+        "53": 2.52,
+        "55": 0.92,
+        "57": 9.7
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000012de",
+      "codigo": "48",
+      "nombre": "BIZKAIA",
+      "escanosEnJuego": 8,
+      "porcEscrutado": 45.85,
+      "participacion": 63.09,
+      "ganador": "75",
+      "lider": {
+        "agrupacion": "75",
+        "escanos": 2,
+        "porcentaje": 27.07,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 2,
+        "5": 1,
+        "10": 1,
+        "71": 2,
+        "75": 2
+      },
+      "porcentajes": {
+        "1": 0.15,
+        "2": 25.59,
+        "3": 0.13,
+        "5": 11.44,
+        "6": 2.61,
+        "7": 0.44,
+        "9": 0.09,
+        "10": 11.03,
+        "15": 0.1,
+        "71": 20.78,
+        "75": 27.07
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000003a2",
+      "codigo": "09",
+      "nombre": "BURGOS",
+      "escanosEnJuego": 4,
+      "porcEscrutado": 55.19,
+      "participacion": 67.26,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 2,
+        "porcentaje": 40.78,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 2,
+        "5": 2
+      },
+      "porcentajes": {
+        "1": 0.24,
+        "2": 34.59,
+        "3": 0.18,
+        "5": 40.78,
+        "6": 12.81,
+        "7": 0.47,
+        "9": 0.08,
+        "10": 8.33,
+        "15": 0.17,
+        "36": 0.88,
+        "37": 0.58
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000406",
+      "codigo": "10",
+      "nombre": "CÁCERES",
+      "escanosEnJuego": 4,
+      "porcEscrutado": 55.19,
+      "participacion": 68.71,
+      "ganador": "2",
+      "lider": {
+        "agrupacion": "2",
+        "escanos": 2,
+        "porcentaje": 38.94,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 2,
+        "5": 2
+      },
+      "porcentajes": {
+        "1": 0.13,
+        "2": 38.94,
+        "3": 0.11,
+        "5": 38.04,
+        "6": 13.61,
+        "7": 0.34,
+        "9": 0.05,
+        "10": 6.85,
+        "62": 0.81,
+        "63": 0.4
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000046a",
+      "codigo": "11",
+      "nombre": "CÁDIZ",
+      "escanosEnJuego": 8,
+      "porcEscrutado": 51.24,
+      "participacion": 61.49,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 3,
+        "porcentaje": 34.68,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 3,
+        "5": 3,
+        "6": 1,
+        "10": 1
+      },
+      "porcentajes": {
+        "1": 0.19,
+        "2": 32.98,
+        "3": 0.1,
+        "5": 34.68,
+        "6": 15.12,
+        "7": 0.93,
+        "9": 0.08,
+        "10": 13.2,
+        "12": 1.48,
+        "13": 0.12
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000f5a",
+      "codigo": "39",
+      "nombre": "CANTABRIA",
+      "escanosEnJuego": 5,
+      "porcEscrutado": 51.23,
+      "participacion": 67.88,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 2,
+        "porcentaje": 41.91,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 2,
+        "5": 2,
+        "6": 1
+      },
+      "porcentajes": {
+        "1": 0.22,
+        "2": 33.16,
+        "5": 41.91,
+        "6": 14.02,
+        "7": 0.59,
+        "9": 0.15,
+        "10": 8.83,
+        "15": 0.17
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000004ce",
+      "codigo": "12",
+      "nombre": "CASTELLÓ/CASTELLÓN",
+      "escanosEnJuego": 5,
+      "porcEscrutado": 52.12,
+      "participacion": 70.24,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 2,
+        "porcentaje": 35.35,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 2,
+        "5": 2,
+        "6": 1
+      },
+      "porcentajes": {
+        "1": 0.23,
+        "2": 32.8,
+        "5": 35.35,
+        "6": 15.98,
+        "7": 0.64,
+        "9": 0.16,
+        "10": 13.92,
+        "19": 0.05
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000140a",
+      "codigo": "51",
+      "nombre": "CEUTA",
+      "escanosEnJuego": 1,
+      "porcEscrutado": 56.19,
+      "participacion": 51.78,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 1,
+        "porcentaje": 38.78,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "5": 1
+      },
+      "porcentajes": {
+        "1": 0.16,
+        "2": 33.97,
+        "3": 0.09,
+        "5": 38.78,
+        "6": 23.26,
+        "8": 0.16,
+        "9": 0.1,
+        "10": 2.49
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000532",
+      "codigo": "13",
+      "nombre": "CIUDAD REAL",
+      "escanosEnJuego": 5,
+      "porcEscrutado": 53.9,
+      "participacion": 71.25,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 2,
+        "porcentaje": 40.48,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 2,
+        "5": 2,
+        "6": 1
+      },
+      "porcentajes": {
+        "1": 0.16,
+        "2": 35.36,
+        "3": 0.13,
+        "5": 40.48,
+        "6": 16.25,
+        "7": 0.47,
+        "9": 0.08,
+        "10": 6.24
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000596",
+      "codigo": "14",
+      "nombre": "CÓRDOBA",
+      "escanosEnJuego": 6,
+      "porcEscrutado": 49.34,
+      "participacion": 68.44,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 2,
+        "porcentaje": 37.88,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 2,
+        "5": 2,
+        "6": 1,
+        "10": 1
+      },
+      "porcentajes": {
+        "1": 0.16,
+        "2": 32.1,
+        "3": 0.13,
+        "5": 37.88,
+        "6": 13.95,
+        "7": 0.6,
+        "9": 0.09,
+        "10": 13.76,
+        "14": 0.21,
+        "15": 0.17
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000065e",
+      "codigo": "16",
+      "nombre": "CUENCA",
+      "escanosEnJuego": 3,
+      "porcEscrutado": 51.6,
+      "participacion": 73.3,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 2,
+        "porcentaje": 39.64,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 1,
+        "5": 2
+      },
+      "porcentajes": {
+        "1": 0.18,
+        "2": 37.32,
+        "3": 0.1,
+        "5": 39.64,
+        "6": 15.51,
+        "7": 0.34,
+        "9": 0.05,
+        "10": 5.75,
+        "14": 0.15,
+        "15": 0.09
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000007ee",
+      "codigo": "20",
+      "nombre": "GIPUZKOA",
+      "escanosEnJuego": 6,
+      "porcEscrutado": 54.55,
+      "participacion": 62.92,
+      "ganador": "71",
+      "lider": {
+        "agrupacion": "71",
+        "escanos": 2,
+        "porcentaje": 31.29,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 2,
+        "71": 2,
+        "75": 2
+      },
+      "porcentajes": {
+        "1": 0.14,
+        "2": 22.83,
+        "3": 0.04,
+        "5": 8.51,
+        "6": 2.05,
+        "7": 0.41,
+        "9": 0.12,
+        "10": 11.07,
+        "14": 0.26,
+        "15": 0.07,
+        "71": 31.29,
+        "75": 22.7
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000006c2",
+      "codigo": "17",
+      "nombre": "GIRONA",
+      "escanosEnJuego": 6,
+      "porcEscrutado": 48.3,
+      "participacion": 58.01,
+      "ganador": "2",
+      "lider": {
+        "agrupacion": "2",
+        "escanos": 2,
+        "porcentaje": 28.63,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 2,
+        "10": 1,
+        "50": 1,
+        "57": 2
+      },
+      "porcentajes": {
+        "1": 0.17,
+        "2": 28.63,
+        "5": 9.59,
+        "6": 6.95,
+        "7": 1.08,
+        "9": 0.08,
+        "10": 10.72,
+        "15": 0.13,
+        "50": 14.98,
+        "53": 5.74,
+        "55": 1.07,
+        "57": 19.94
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000726",
+      "codigo": "18",
+      "nombre": "GRANADA",
+      "escanosEnJuego": 7,
+      "porcEscrutado": 46.85,
+      "participacion": 64.43,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 3,
+        "porcentaje": 36.97,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 2,
+        "5": 3,
+        "6": 1,
+        "10": 1
+      },
+      "porcentajes": {
+        "1": 0.13,
+        "2": 32.98,
+        "3": 0.15,
+        "5": 36.97,
+        "6": 16.1,
+        "7": 0.62,
+        "9": 0.07,
+        "10": 11.71,
+        "13": 0.09,
+        "15": 0.14,
+        "16": 0.24
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000078a",
+      "codigo": "19",
+      "nombre": "GUADALAJARA",
+      "escanosEnJuego": 3,
+      "porcEscrutado": 48.39,
+      "participacion": 70.22,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 1,
+        "porcentaje": 36.33,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 1,
+        "5": 1,
+        "6": 1
+      },
+      "porcentajes": {
+        "1": 0.22,
+        "2": 32.94,
+        "3": 0.18,
+        "5": 36.33,
+        "6": 19.25,
+        "7": 0.74,
+        "9": 0.11,
+        "10": 9.2,
+        "15": 0.14,
+        "19": 0.08
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000852",
+      "codigo": "21",
+      "nombre": "HUELVA",
+      "escanosEnJuego": 5,
+      "porcEscrutado": 52.39,
+      "participacion": 62.95,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 2,
+        "porcentaje": 36.38,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 2,
+        "5": 2,
+        "6": 1
+      },
+      "porcentajes": {
+        "2": 35.94,
+        "3": 0.14,
+        "5": 36.38,
+        "6": 14.61,
+        "7": 0.65,
+        "9": 0.08,
+        "10": 10.48,
+        "17": 0.75
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000008b6",
+      "codigo": "22",
+      "nombre": "HUESCA",
+      "escanosEnJuego": 3,
+      "porcEscrutado": 53.47,
+      "participacion": 67.91,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 2,
+        "porcentaje": 38.27,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 1,
+        "5": 2
+      },
+      "porcentajes": {
+        "1": 0.22,
+        "2": 33.69,
+        "3": 0.09,
+        "5": 38.27,
+        "6": 12.68,
+        "7": 0.42,
+        "9": 0.05,
+        "10": 11.27,
+        "14": 0.39,
+        "15": 0.11,
+        "20": 0.07,
+        "23": 1.11,
+        "24": 0.6
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000002da",
+      "codigo": "07",
+      "nombre": "ILLES BALEARS",
+      "escanosEnJuego": 8,
+      "porcEscrutado": 52.22,
+      "participacion": 59.56,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 3,
+        "porcentaje": 35.82,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 3,
+        "5": 3,
+        "6": 1,
+        "10": 1
+      },
+      "porcentajes": {
+        "1": 0.21,
+        "2": 30.33,
+        "5": 35.82,
+        "6": 15.28,
+        "7": 0.99,
+        "9": 0.15,
+        "10": 16.15,
+        "15": 0.14
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000091a",
+      "codigo": "23",
+      "nombre": "JAÉN",
+      "escanosEnJuego": 5,
+      "porcEscrutado": 52.86,
+      "participacion": 70.04,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 2,
+        "porcentaje": 37.34,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 2,
+        "5": 2,
+        "6": 1
+      },
+      "porcentajes": {
+        "1": 0.11,
+        "2": 36.32,
+        "3": 0.1,
+        "5": 37.34,
+        "6": 14.75,
+        "7": 0.45,
+        "9": 0.06,
+        "10": 7.96,
+        "18": 2.25
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000a46",
+      "codigo": "26",
+      "nombre": "LA RIOJA",
+      "escanosEnJuego": 4,
+      "porcEscrutado": 48.01,
+      "participacion": 68,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 2,
+        "porcentaje": 45.67,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 2,
+        "5": 2
+      },
+      "porcentajes": {
+        "1": 0.17,
+        "2": 35.64,
+        "3": 0.13,
+        "5": 45.67,
+        "6": 9.76,
+        "7": 0.41,
+        "9": 0.07,
+        "10": 6.58,
+        "14": 0.35,
+        "15": 0.13,
+        "42": 0.16
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000dca",
+      "codigo": "35",
+      "nombre": "LAS PALMAS",
+      "escanosEnJuego": 8,
+      "porcEscrutado": 25.16,
+      "participacion": 56.83,
+      "ganador": "2",
+      "lider": {
+        "agrupacion": "2",
+        "escanos": 3,
+        "porcentaje": 31.78,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 3,
+        "5": 3,
+        "6": 1,
+        "10": 1
+      },
+      "porcentajes": {
+        "1": 0.12,
+        "2": 31.78,
+        "3": 0.1,
+        "5": 27.42,
+        "6": 13.97,
+        "7": 0.64,
+        "9": 0.08,
+        "10": 10.14,
+        "31": 6.63,
+        "32": 8.37,
+        "34": 0.17
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000097e",
+      "codigo": "24",
+      "nombre": "LEÓN",
+      "escanosEnJuego": 4,
+      "porcEscrutado": 53.26,
+      "participacion": 63.82,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 2,
+        "porcentaje": 36.78,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 2,
+        "5": 2
+      },
+      "porcentajes": {
+        "1": 0.2,
+        "2": 33.56,
+        "3": 0.06,
+        "5": 36.78,
+        "6": 12.84,
+        "7": 0.32,
+        "9": 0.03,
+        "10": 6.85,
+        "15": 0.12,
+        "27": 0.18,
+        "38": 0.11,
+        "39": 8.37
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000009e2",
+      "codigo": "25",
+      "nombre": "LLEIDA",
+      "escanosEnJuego": 4,
+      "porcEscrutado": 47.77,
+      "participacion": 57.07,
+      "ganador": "2",
+      "lider": {
+        "agrupacion": "2",
+        "escanos": 2,
+        "porcentaje": 30.16,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 2,
+        "50": 1,
+        "57": 1
+      },
+      "porcentajes": {
+        "1": 0.14,
+        "2": 30.16,
+        "5": 13.11,
+        "6": 6.95,
+        "7": 0.75,
+        "9": 0.07,
+        "10": 7.93,
+        "14": 0.25,
+        "15": 0.1,
+        "50": 18.06,
+        "53": 2.87,
+        "55": 0.98,
+        "57": 17.52
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000aaa",
+      "codigo": "27",
+      "nombre": "LUGO",
+      "escanosEnJuego": 4,
+      "porcEscrutado": 51.49,
+      "participacion": 57.69,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 3,
+        "porcentaje": 50.19,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 1,
+        "5": 3
+      },
+      "porcentajes": {
+        "1": 0.12,
+        "2": 30.28,
+        "3": 0.07,
+        "5": 50.19,
+        "6": 4.35,
+        "7": 0.32,
+        "9": 0.06,
+        "10": 5.21,
+        "15": 0.06,
+        "65": 8.7
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000b0e",
+      "codigo": "28",
+      "nombre": "MADRID",
+      "escanosEnJuego": 38,
+      "porcEscrutado": 33.47,
+      "participacion": 66.88,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 16,
+        "porcentaje": 40.34,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 11,
+        "5": 16,
+        "6": 5,
+        "10": 6
+      },
+      "porcentajes": {
+        "1": 0.21,
+        "2": 27.7,
+        "3": 0.19,
+        "5": 40.34,
+        "6": 13.94,
+        "7": 0.6,
+        "9": 0.1,
+        "10": 15.89,
+        "15": 0.1,
+        "19": 0.05,
+        "70": 0.08
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000b72",
+      "codigo": "29",
+      "nombre": "MÁLAGA",
+      "escanosEnJuego": 11,
+      "porcEscrutado": 48.02,
+      "participacion": 62.39,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 5,
+        "porcentaje": 38.26,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 3,
+        "5": 5,
+        "6": 2,
+        "10": 1
+      },
+      "porcentajes": {
+        "1": 0.21,
+        "2": 30.35,
+        "3": 0.19,
+        "5": 38.26,
+        "6": 16.44,
+        "7": 1.08,
+        "9": 0.11,
+        "10": 12.29,
+        "13": 0.09
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000146e",
+      "codigo": "52",
+      "nombre": "MELILLA",
+      "escanosEnJuego": 1,
+      "porcEscrutado": 54.96,
+      "participacion": 44.01,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 1,
+        "porcentaje": 49.03,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "5": 1
+      },
+      "porcentajes": {
+        "2": 25.36,
+        "3": 0.15,
+        "5": 49.03,
+        "6": 15.91,
+        "7": 0.58,
+        "9": 0.08,
+        "10": 3.1,
+        "84": 4.85
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000bd6",
+      "codigo": "30",
+      "nombre": "MURCIA",
+      "escanosEnJuego": 10,
+      "porcEscrutado": 51.97,
+      "participacion": 66.69,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 4,
+        "porcentaje": 41.38,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 3,
+        "5": 4,
+        "6": 2,
+        "10": 1
+      },
+      "porcentajes": {
+        "1": 0.16,
+        "2": 25.47,
+        "5": 41.38,
+        "6": 21.93,
+        "7": 0.68,
+        "9": 0.07,
+        "10": 9.12,
+        "13": 0.06,
+        "14": 0.18,
+        "19": 0.05,
+        "79": 0.02,
+        "80": 0.22
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000c3a",
+      "codigo": "31",
+      "nombre": "NAVARRA",
+      "escanosEnJuego": 5,
+      "porcEscrutado": 49.29,
+      "participacion": 64.35,
+      "ganador": "2",
+      "lider": {
+        "agrupacion": "2",
+        "escanos": 2,
+        "porcentaje": 27.31,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 2,
+        "5": 1,
+        "71": 1,
+        "74": 1
+      },
+      "porcentajes": {
+        "1": 0.2,
+        "2": 27.31,
+        "3": 0.29,
+        "5": 16.71,
+        "6": 5.7,
+        "7": 0.45,
+        "9": 0.07,
+        "10": 12.85,
+        "15": 0.09,
+        "71": 17.3,
+        "73": 2.91,
+        "74": 15.3
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000c9e",
+      "codigo": "32",
+      "nombre": "OURENSE",
+      "escanosEnJuego": 4,
+      "porcEscrutado": 48.78,
+      "participacion": 51.24,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 3,
+        "porcentaje": 50.16,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 1,
+        "5": 3
+      },
+      "porcentajes": {
+        "1": 0.1,
+        "2": 30.21,
+        "3": 0.08,
+        "5": 50.16,
+        "6": 4.89,
+        "7": 0.38,
+        "9": 0.05,
+        "10": 5.26,
+        "15": 0.05,
+        "65": 8.16,
+        "69": 0.08
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000d66",
+      "codigo": "34",
+      "nombre": "PALENCIA",
+      "escanosEnJuego": 3,
+      "porcEscrutado": 51.53,
+      "participacion": 69.18,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 2,
+        "porcentaje": 41.88,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 1,
+        "5": 2
+      },
+      "porcentajes": {
+        "1": 0.14,
+        "2": 34.57,
+        "3": 0.1,
+        "5": 41.88,
+        "6": 12.87,
+        "7": 0.3,
+        "9": 0.04,
+        "10": 6.23,
+        "13": 0.04,
+        "15": 0.09,
+        "19": 0.08,
+        "27": 0.39,
+        "40": 2.03,
+        "41": 0.39
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000e2e",
+      "codigo": "36",
+      "nombre": "PONTEVEDRA",
+      "escanosEnJuego": 7,
+      "porcEscrutado": 54.01,
+      "participacion": 61.91,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 3,
+        "porcentaje": 39.6,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 3,
+        "5": 3,
+        "10": 1
+      },
+      "porcentajes": {
+        "1": 0.15,
+        "2": 31.22,
+        "5": 39.6,
+        "6": 4.79,
+        "7": 0.52,
+        "9": 0.09,
+        "10": 13.19,
+        "15": 0.08,
+        "65": 9.66
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000e92",
+      "codigo": "37",
+      "nombre": "SALAMANCA",
+      "escanosEnJuego": 4,
+      "porcEscrutado": 50.12,
+      "participacion": 65.01,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 3,
+        "porcentaje": 46.85,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 1,
+        "5": 3
+      },
+      "porcentajes": {
+        "1": 0.14,
+        "2": 30.54,
+        "3": 0.1,
+        "5": 46.85,
+        "6": 14.67,
+        "7": 0.32,
+        "9": 0.04,
+        "10": 5.48,
+        "13": 0.07,
+        "15": 0.16,
+        "27": 0.55,
+        "38": 0.24
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000ef6",
+      "codigo": "38",
+      "nombre": "SANTA CRUZ DE TENERIFE",
+      "escanosEnJuego": 7,
+      "porcEscrutado": 20.74,
+      "participacion": 54.12,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 3,
+        "porcentaje": 35.24,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 3,
+        "5": 3,
+        "31": 1
+      },
+      "porcentajes": {
+        "1": 0.33,
+        "2": 33.35,
+        "5": 35.24,
+        "7": 1.24,
+        "9": 0.15,
+        "10": 10.93,
+        "31": 16.95,
+        "32": 0.65,
+        "34": 0.16
+      }
+    },
+    {
+      "ambitoId": "000000000000000000000fbe",
+      "codigo": "40",
+      "nombre": "SEGOVIA",
+      "escanosEnJuego": 3,
+      "porcEscrutado": 51.25,
+      "participacion": 73.09,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 2,
+        "porcentaje": 44.83,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 1,
+        "5": 2
+      },
+      "porcentajes": {
+        "1": 0.21,
+        "2": 30.44,
+        "3": 0.15,
+        "5": 44.83,
+        "6": 14.06,
+        "7": 0.34,
+        "9": 0.07,
+        "10": 8.44,
+        "13": 0.12,
+        "15": 0.11,
+        "42": 0.23
+      }
+    },
+    {
+      "ambitoId": "000000000000000000001022",
+      "codigo": "41",
+      "nombre": "SEVILLA",
+      "escanosEnJuego": 12,
+      "porcEscrutado": 49.77,
+      "participacion": 66.66,
+      "ganador": "2",
+      "lider": {
+        "agrupacion": "2",
+        "escanos": 5,
+        "porcentaje": 36.67,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 5,
+        "5": 4,
+        "6": 1,
+        "10": 2
+      },
+      "porcentajes": {
+        "1": 0.18,
+        "2": 36.67,
+        "3": 0.17,
+        "5": 33.44,
+        "6": 13.33,
+        "7": 0.88,
+        "9": 0.1,
+        "10": 13.92,
+        "13": 0.09,
+        "15": 0.14,
+        "19": 0.06
+      }
+    },
+    {
+      "ambitoId": "000000000000000000001086",
+      "codigo": "42",
+      "nombre": "SORIA",
+      "escanosEnJuego": 2,
+      "porcEscrutado": 55.84,
+      "participacion": 65.72,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 1,
+        "porcentaje": 37.62,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 1,
+        "5": 1
+      },
+      "porcentajes": {
+        "1": 0.14,
+        "2": 29.83,
+        "3": 0.05,
+        "5": 37.62,
+        "6": 9.91,
+        "7": 0.19,
+        "9": 0.02,
+        "10": 3.26,
+        "15": 0.08,
+        "43": 18.36
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000010ea",
+      "codigo": "43",
+      "nombre": "TARRAGONA",
+      "escanosEnJuego": 6,
+      "porcEscrutado": 47.54,
+      "participacion": 60.45,
+      "ganador": "2",
+      "lider": {
+        "agrupacion": "2",
+        "escanos": 3,
+        "porcentaje": 32.93,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 3,
+        "5": 1,
+        "10": 1,
+        "50": 1
+      },
+      "porcentajes": {
+        "1": 0.18,
+        "2": 32.93,
+        "5": 13.86,
+        "6": 10.33,
+        "7": 1.03,
+        "9": 0.07,
+        "10": 11.69,
+        "15": 0.11,
+        "50": 14.88,
+        "53": 2.33,
+        "55": 0.62,
+        "57": 10.95,
+        "60": 0.07,
+        "61": 0.07
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000114e",
+      "codigo": "44",
+      "nombre": "TERUEL",
+      "escanosEnJuego": 3,
+      "porcEscrutado": 53.87,
+      "participacion": 69.99,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 2,
+        "porcentaje": 35.22,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 1,
+        "5": 2
+      },
+      "porcentajes": {
+        "1": 0.12,
+        "2": 29.39,
+        "3": 0.05,
+        "5": 35.22,
+        "6": 13.14,
+        "7": 0.23,
+        "9": 0.06,
+        "10": 5.46,
+        "14": 0.18,
+        "15": 0.08,
+        "20": 0.04,
+        "23": 14.58,
+        "24": 0.91
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000011b2",
+      "codigo": "45",
+      "nombre": "TOLEDO",
+      "escanosEnJuego": 6,
+      "porcEscrutado": 53.23,
+      "participacion": 70.4,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 3,
+        "porcentaje": 37.83,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 2,
+        "5": 3,
+        "6": 1
+      },
+      "porcentajes": {
+        "1": 0.25,
+        "2": 32.58,
+        "3": 0.13,
+        "5": 37.83,
+        "6": 19.63,
+        "7": 0.52,
+        "9": 0.07,
+        "10": 8.26,
+        "19": 0.07
+      }
+    },
+    {
+      "ambitoId": "000000000000000000001216",
+      "codigo": "46",
+      "nombre": "VALÈNCIA/VALENCIA",
+      "escanosEnJuego": 16,
+      "porcEscrutado": 48.36,
+      "participacion": 70.33,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 6,
+        "porcentaje": 34.47,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 5,
+        "5": 6,
+        "6": 2,
+        "10": 3
+      },
+      "porcentajes": {
+        "1": 0.21,
+        "2": 30.66,
+        "3": 0.13,
+        "5": 34.47,
+        "6": 15.6,
+        "7": 0.74,
+        "9": 0.13,
+        "10": 17.09,
+        "13": 0.07,
+        "19": 0.05,
+        "83": 0.1
+      }
+    },
+    {
+      "ambitoId": "00000000000000000000127a",
+      "codigo": "47",
+      "nombre": "VALLADOLID",
+      "escanosEnJuego": 5,
+      "porcEscrutado": 48.16,
+      "participacion": 71.72,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 2,
+        "porcentaje": 40.96,
+        "empateEnEscanos": true
+      },
+      "escanos": {
+        "2": 2,
+        "5": 2,
+        "6": 1
+      },
+      "porcentajes": {
+        "1": 0.19,
+        "2": 32.83,
+        "3": 0.12,
+        "5": 40.96,
+        "6": 15.21,
+        "7": 0.35,
+        "9": 0.05,
+        "10": 8.63,
+        "14": 0.18,
+        "15": 0.1,
+        "19": 0.05,
+        "27": 0.39,
+        "44": 0.15,
+        "45": 0.04
+      }
+    },
+    {
+      "ambitoId": "000000000000000000001342",
+      "codigo": "49",
+      "nombre": "ZAMORA",
+      "escanosEnJuego": 3,
+      "porcEscrutado": 52.59,
+      "participacion": 62.38,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 2,
+        "porcentaje": 44.61,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 1,
+        "5": 2
+      },
+      "porcentajes": {
+        "1": 0.12,
+        "2": 32.4,
+        "3": 0.08,
+        "5": 44.61,
+        "6": 13.18,
+        "7": 0.3,
+        "9": 0.05,
+        "10": 5.76,
+        "15": 0.1,
+        "38": 0.16,
+        "39": 0.52,
+        "46": 1.82
+      }
+    },
+    {
+      "ambitoId": "0000000000000000000013a6",
+      "codigo": "50",
+      "nombre": "ZARAGOZA",
+      "escanosEnJuego": 7,
+      "porcEscrutado": 50.57,
+      "participacion": 68.62,
+      "ganador": "5",
+      "lider": {
+        "agrupacion": "5",
+        "escanos": 3,
+        "porcentaje": 36.19,
+        "empateEnEscanos": false
+      },
+      "escanos": {
+        "2": 2,
+        "5": 3,
+        "6": 1,
+        "10": 1
+      },
+      "porcentajes": {
+        "1": 0.2,
+        "2": 31.01,
+        "3": 0.08,
+        "5": 36.19,
+        "6": 15.38,
+        "7": 0.47,
+        "9": 0.06,
+        "10": 13.13,
+        "14": 0.4,
+        "15": 0.11,
+        "19": 0.05,
+        "20": 0.07,
+        "23": 1.45,
+        "24": 0.51
+      }
+    }
+  ],
+  "cabecera": {
+    "porcEscrutado": 44.49,
+    "circunscripcionesConDatos": 52,
+    "totalCircunscripciones": 52,
+    "participacion": 66.83,
+    "participacion2023": 66.59,
+    "escanos": {
+      "2": 123,
+      "5": 136,
+      "6": 33,
+      "10": 31,
+      "31": 1,
+      "50": 7,
+      "57": 6,
+      "65": 1,
+      "71": 6,
+      "74": 1,
+      "75": 5
+    },
+    "actualizadoEn": "2026-11-29T21:45:00.000Z"
+  },
+  "partidos": {
+    "1": {
+      "siglas": "FO",
+      "nombre": "FRENTE OBRERO",
+      "color": "#4D0C0F"
+    },
+    "2": {
+      "siglas": "PSOE",
+      "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+      "color": "#E11318"
+    },
+    "3": {
+      "siglas": "PUM+J",
+      "nombre": "POR UN MUNDO MÁS JUSTO",
+      "color": "#FFC392"
+    },
+    "4": {
+      "siglas": "ALM",
+      "nombre": "ALMERIENSES - REGIONALISTAS PRO ALMERÍA",
+      "color": "#FF9400"
+    },
+    "5": {
+      "siglas": "PP",
+      "nombre": "PARTIDO POPULAR",
+      "color": "#0556A1"
+    },
+    "6": {
+      "siglas": "VOX",
+      "nombre": "VOX",
+      "color": "#1EC118"
+    },
+    "7": {
+      "siglas": "PACMA",
+      "nombre": "PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE",
+      "color": "#00D752"
+    },
+    "8": {
+      "siglas": "LB",
+      "nombre": "LIBRES",
+      "color": "#011637"
+    },
+    "9": {
+      "siglas": "RECORTES CERO",
+      "nombre": "RECORTES CERO",
+      "color": "#005000"
+    },
+    "10": {
+      "siglas": "SUMAR",
+      "nombre": "SUMAR",
+      "color": "#FF0B57"
+    },
+    "12": {
+      "siglas": "ADELANTE ANDALUCÍA",
+      "nombre": "ADELANTE ANDALUCÍA",
+      "color": "#28CA7E"
+    },
+    "13": {
+      "siglas": "CJ",
+      "nombre": "CAMINANDO JUNTOS",
+      "color": "#0A3372"
+    },
+    "14": {
+      "siglas": "ESCAÑOS EN BLANCO",
+      "nombre": "ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS",
+      "color": "#BE823C"
+    },
+    "15": {
+      "siglas": "PCTE",
+      "nombre": "PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA",
+      "color": "#820505"
+    },
+    "16": {
+      "siglas": "JxG",
+      "nombre": "JUNTOS POR GRANADA",
+      "color": "#FDFD00"
+    },
+    "17": {
+      "siglas": "XH",
+      "nombre": "POR HUELVA",
+      "color": "#0090F0"
+    },
+    "18": {
+      "siglas": "JM+",
+      "nombre": "JAÉN MERECE MÁS",
+      "color": "#C0A833"
+    },
+    "19": {
+      "siglas": "FE de las JONS",
+      "nombre": "FALANGE ESPAÑOLA DE LAS J.O.N.S.",
+      "color": "#666633"
+    },
+    "20": {
+      "siglas": "F.I.A.",
+      "nombre": "FEDERACIÓN DE LOS INDEPENDIENTES DE ARAGÓN",
+      "color": "#96465A"
+    },
+    "23": {
+      "siglas": "EXISTE",
+      "nombre": "ARAGÓN EXISTE - COALICIÓN EXISTE",
+      "color": "#008050"
+    },
+    "24": {
+      "siglas": "PAR",
+      "nombre": "PARTIDO ARAGONÉS",
+      "color": "#FEA000"
+    },
+    "26": {
+      "siglas": "PUEDE",
+      "nombre": "PARTIDO UNIONISTA ESTADO DE ESPAÑA",
+      "color": "#B4BB00"
+    },
+    "27": {
+      "siglas": "ESPAÑA VACIADA",
+      "nombre": "ESPAÑA VACIADA",
+      "color": "#D53500"
+    },
+    "28": {
+      "siglas": "ASTURIAS EXISTE EV",
+      "nombre": "ASTURIAS EXISTE-ESPAÑA VACIADA",
+      "color": "#719AB3"
+    },
+    "31": {
+      "siglas": "CCa",
+      "nombre": "COALICIÓN CANARIA",
+      "color": "#FEEC75"
+    },
+    "32": {
+      "siglas": "NC-bc",
+      "nombre": "NUEVA CANARIAS - BLOQUE CANARISTA",
+      "color": "#81C03B"
+    },
+    "34": {
+      "siglas": "AHORA CANARIAS-PCPC",
+      "nombre": "AHORA CANARIAS-PARTIDO COMUNISTA DEL PUEBLO CANARIO",
+      "color": "#008100"
+    },
+    "35": {
+      "siglas": "XAV",
+      "nombre": "POR ÁVILA",
+      "color": "#FFD800"
+    },
+    "36": {
+      "siglas": "VB",
+      "nombre": "VÍA BURGALESA",
+      "color": "#8E684E"
+    },
+    "37": {
+      "siglas": "EV-PCAS-TC",
+      "nombre": "ESPAÑA VACIADA-PARTIDO CASTELLANO-TIERRA COMUNERA",
+      "color": "#863C96"
+    },
+    "38": {
+      "siglas": "PREPAL",
+      "nombre": "PARTIDO REGIONALISTA DEL PAÍS LEONÉS",
+      "color": "#B450A0"
+    },
+    "39": {
+      "siglas": "U.P.L.",
+      "nombre": "UNIÓN DEL PUEBLO LEONÉS",
+      "color": "#B81967"
+    },
+    "40": {
+      "siglas": "VP",
+      "nombre": "VAMOS PALENCIA",
+      "color": "#6667AE"
+    },
+    "41": {
+      "siglas": "GITV",
+      "nombre": "GRUPO INDEPENDIENTE PALENCIA TIERRA VIVA",
+      "color": "#FFA300"
+    },
+    "42": {
+      "siglas": "3e",
+      "nombre": "TERCERA EDAD EN ACCIÓN",
+      "color": "#6ECF68"
+    },
+    "43": {
+      "siglas": "SY",
+      "nombre": "SORIA ¡YA!",
+      "color": "#B09481"
+    },
+    "44": {
+      "siglas": "Ud.Ca",
+      "nombre": "UNIDAD CASTELLANA",
+      "color": "#72DCFF"
+    },
+    "45": {
+      "siglas": "FUERZA CÍVICA",
+      "nombre": "FUERZA CÍVICA",
+      "color": "#FFBA00"
+    },
+    "46": {
+      "siglas": "Zsi",
+      "nombre": "ZAMORA SÍ",
+      "color": "#FE8A98"
+    },
+    "50": {
+      "siglas": "ERC",
+      "nombre": "ESQUERRA REPUBLICANA DE CATALUNYA",
+      "color": "#FF4D5A"
+    },
+    "53": {
+      "siglas": "CUP-PR",
+      "nombre": "CANDIDATURA D'UNITAT POPULAR-PER LA RUPTURA",
+      "color": "#E0C900"
+    },
+    "55": {
+      "siglas": "PDeCAT-E-CiU",
+      "nombre": "PARTIT DEMÒCRATA EUROPEU CATALÀ-ESPAI CIU",
+      "color": "#E3B000"
+    },
+    "57": {
+      "siglas": "JxCAT - JUNTS",
+      "nombre": "JUNTS PER CATALUNYA - JUNTS",
+      "color": "#00C5B3"
+    },
+    "60": {
+      "siglas": "EVC",
+      "nombre": "ENTRE VEÏNS CATALUNYA",
+      "color": "#FCE4D6"
+    },
+    "61": {
+      "siglas": "UNIDOS SI",
+      "nombre": "UNIDOS POR LA SOLIDARIDAD INTERNACIONAL",
+      "color": "#951F59"
+    },
+    "62": {
+      "siglas": "BQEX",
+      "nombre": "BLOQUE EXTREMEÑO",
+      "color": "#214F48"
+    },
+    "63": {
+      "siglas": "Somos Cc",
+      "nombre": "SOMOS CÁCERES",
+      "color": "#00210B"
+    },
+    "65": {
+      "siglas": "B.N.G.",
+      "nombre": "BLOQUE NACIONALISTA GALEGO",
+      "color": "#76B2E1"
+    },
+    "69": {
+      "siglas": "CCD",
+      "nombre": "COALICIÓN DE CENTRO DEMOCRÁTICO",
+      "color": "#BFF88D"
+    },
+    "70": {
+      "siglas": "PH",
+      "nombre": "PARTIDO HUMANISTA",
+      "color": "#FAB482"
+    },
+    "71": {
+      "siglas": "EH Bildu",
+      "nombre": "EUSKAL HERRIA BILDU",
+      "color": "#B1C30E"
+    },
+    "73": {
+      "siglas": "GBAI",
+      "nombre": "GEROA BAI",
+      "color": "#FA8278"
+    },
+    "74": {
+      "siglas": "U.P.N.",
+      "nombre": "UNION DEL PUEBLO NAVARRO",
+      "color": "#0C007C"
+    },
+    "75": {
+      "siglas": "EAJ-PNV",
+      "nombre": "EUZKO ALDERDI JELTZALEA-PARTIDO NACIONALISTA VASCO",
+      "color": "#288A59"
+    },
+    "79": {
+      "siglas": "+RDS+",
+      "nombre": "REFERÉNDUM SISTEMA DINERO",
+      "color": "#996600"
+    },
+    "80": {
+      "siglas": "POR MI REGIÓN",
+      "nombre": "POR MI REGIÓN",
+      "color": "#B40021"
+    },
+    "81": {
+      "siglas": "PARTIDO AUTÓNOMOS",
+      "nombre": "PARTIDO AUTÓNOMOS",
+      "color": "#E2EFDA"
+    },
+    "83": {
+      "siglas": "EVB",
+      "nombre": "ESTAT VALENCIÀ DEL BENESTAR",
+      "color": "#00C2D5"
+    },
+    "84": {
+      "siglas": "CpM",
+      "nombre": "COALICIÓN POR MELILLA",
+      "color": "#6E9696"
+    }
+  },
+  "stale": false,
+  "modo": "simulacion"
+}

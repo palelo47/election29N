@@ -1,0 +1,256 @@
+{
+  "ambito": {
+    "id": "000000000000000000000276",
+    "codigo": "06",
+    "nombre": "BADAJOZ"
+  },
+  "actual": {
+    "eleccion": "congreso",
+    "convocatoria": "11-26-sim",
+    "ambitoId": "000000000000000000000276",
+    "tipo": "provisional",
+    "porcEscrutado": 100,
+    "participacion": 72.31,
+    "votosValidos": 391461,
+    "votosBlancos": 3225,
+    "votosNulos": 6772,
+    "abstencion": 152469,
+    "partidos": [
+      {
+        "agrupacion": "2",
+        "codigo": "2",
+        "votos": 153473,
+        "porcentaje": 39.2,
+        "escanos": 2
+      },
+      {
+        "agrupacion": "5",
+        "codigo": "5",
+        "votos": 148068,
+        "porcentaje": 37.82,
+        "escanos": 2
+      },
+      {
+        "agrupacion": "6",
+        "codigo": "6",
+        "votos": 53492,
+        "porcentaje": 13.66,
+        "escanos": 1
+      },
+      {
+        "agrupacion": "10",
+        "codigo": "10",
+        "votos": 26778,
+        "porcentaje": 6.84,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "62",
+        "codigo": "62",
+        "votos": 3885,
+        "porcentaje": 0.99,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "7",
+        "codigo": "7",
+        "votos": 1395,
+        "porcentaje": 0.35,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "1",
+        "codigo": "97",
+        "votos": 477,
+        "porcentaje": 0.12,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "3",
+        "codigo": "3",
+        "votos": 464,
+        "porcentaje": 0.11,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "9",
+        "codigo": "9",
+        "votos": 204,
+        "porcentaje": 0.05,
+        "escanos": 0
+      }
+    ],
+    "actualizadoEn": "2026-11-29T23:30:00.000Z"
+  },
+  "anterior": {
+    "eleccion": "congreso",
+    "convocatoria": "07-23",
+    "ambitoId": "000000000000000000000276",
+    "tipo": "definitivo",
+    "porcEscrutado": 100,
+    "participacion": 72.31,
+    "votosValidos": 391461,
+    "votosBlancos": 3225,
+    "votosNulos": 6772,
+    "abstencion": 152469,
+    "partidos": [
+      {
+        "agrupacion": "2",
+        "codigo": "2",
+        "votos": 153473,
+        "porcentaje": 39.2,
+        "escanos": 2
+      },
+      {
+        "agrupacion": "5",
+        "codigo": "5",
+        "votos": 148068,
+        "porcentaje": 37.82,
+        "escanos": 2
+      },
+      {
+        "agrupacion": "6",
+        "codigo": "6",
+        "votos": 53492,
+        "porcentaje": 13.66,
+        "escanos": 1
+      },
+      {
+        "agrupacion": "10",
+        "codigo": "10",
+        "votos": 26778,
+        "porcentaje": 6.84,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "62",
+        "codigo": "62",
+        "votos": 3885,
+        "porcentaje": 0.99,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "7",
+        "codigo": "7",
+        "votos": 1395,
+        "porcentaje": 0.35,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "1",
+        "codigo": "97",
+        "votos": 477,
+        "porcentaje": 0.12,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "3",
+        "codigo": "3",
+        "votos": 464,
+        "porcentaje": 0.11,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "9",
+        "codigo": "9",
+        "votos": 204,
+        "porcentaje": 0.05,
+        "escanos": 0
+      }
+    ],
+    "actualizadoEn": "2026-11-29T23:30:00.000Z"
+  },
+  "detalleProvincia": {
+    "ambitoId": "000000000000000000000276",
+    "nombre": "BADAJOZ",
+    "escanosEnJuego": 5,
+    "porcEscrutado": 100,
+    "participacion": 72.31,
+    "participacion2023": 72.31,
+    "partidos": [
+      {
+        "agrupacion": "2",
+        "votos": 153473,
+        "porcentaje": 39.2,
+        "escanos": 2,
+        "porcentaje2023": 39.2,
+        "escanos2023": 2
+      },
+      {
+        "agrupacion": "5",
+        "votos": 148068,
+        "porcentaje": 37.82,
+        "escanos": 2,
+        "porcentaje2023": 37.82,
+        "escanos2023": 2
+      },
+      {
+        "agrupacion": "6",
+        "votos": 53492,
+        "porcentaje": 13.66,
+        "escanos": 1,
+        "porcentaje2023": 13.66,
+        "escanos2023": 1
+      },
+      {
+        "agrupacion": "10",
+        "votos": 26778,
+        "porcentaje": 6.84,
+        "escanos": 0,
+        "porcentaje2023": 6.84,
+        "escanos2023": 0
+      }
+    ],
+    "actualizadoEn": "2026-11-29T23:30:00.000Z"
+  },
+  "municipios": [],
+  "partidos": {
+    "1": {
+      "siglas": "FO",
+      "nombre": "FRENTE OBRERO",
+      "color": "#4D0C0F"
+    },
+    "2": {
+      "siglas": "PSOE",
+      "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+      "color": "#E11318"
+    },
+    "3": {
+      "siglas": "PUM+J",
+      "nombre": "POR UN MUNDO MÁS JUSTO",
+      "color": "#FFC392"
+    },
+    "5": {
+      "siglas": "PP",
+      "nombre": "PARTIDO POPULAR",
+      "color": "#0556A1"
+    },
+    "6": {
+      "siglas": "VOX",
+      "nombre": "VOX",
+      "color": "#1EC118"
+    },
+    "7": {
+      "siglas": "PACMA",
+      "nombre": "PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE",
+      "color": "#00D752"
+    },
+    "9": {
+      "siglas": "RECORTES CERO",
+      "nombre": "RECORTES CERO",
+      "color": "#005000"
+    },
+    "10": {
+      "siglas": "SUMAR",
+      "nombre": "SUMAR",
+      "color": "#FF0B57"
+    },
+    "62": {
+      "siglas": "BQEX",
+      "nombre": "BLOQUE EXTREMEÑO",
+      "color": "#214F48"
+    }
+  },
+  "stale": false,
+  "modo": "simulacion"
+}

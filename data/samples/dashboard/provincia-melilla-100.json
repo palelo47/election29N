@@ -1,0 +1,245 @@
+{
+  "ambito": {
+    "id": "00000000000000000000146e",
+    "codigo": "52",
+    "nombre": "MELILLA"
+  },
+  "actual": {
+    "eleccion": "congreso",
+    "convocatoria": "11-26-sim",
+    "ambitoId": "00000000000000000000146e",
+    "tipo": "provisional",
+    "porcEscrutado": 100,
+    "participacion": 45.23,
+    "votosValidos": 27349,
+    "votosBlancos": 253,
+    "votosNulos": 300,
+    "abstencion": 33469,
+    "partidos": [
+      {
+        "agrupacion": "5",
+        "codigo": "5",
+        "votos": 13446,
+        "porcentaje": 49.16,
+        "escanos": 1
+      },
+      {
+        "agrupacion": "2",
+        "codigo": "2",
+        "votos": 6943,
+        "porcentaje": 25.38,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "6",
+        "codigo": "6",
+        "votos": 4359,
+        "porcentaje": 15.93,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "84",
+        "codigo": "84",
+        "votos": 1298,
+        "porcentaje": 4.74,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "10",
+        "codigo": "10",
+        "votos": 827,
+        "porcentaje": 3.02,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "7",
+        "codigo": "7",
+        "votos": 160,
+        "porcentaje": 0.58,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "3",
+        "codigo": "3",
+        "votos": 40,
+        "porcentaje": 0.14,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "9",
+        "codigo": "9",
+        "votos": 23,
+        "porcentaje": 0.08,
+        "escanos": 0
+      }
+    ],
+    "actualizadoEn": "2026-11-29T23:30:00.000Z"
+  },
+  "anterior": {
+    "eleccion": "congreso",
+    "convocatoria": "07-23",
+    "ambitoId": "00000000000000000000146e",
+    "tipo": "definitivo",
+    "porcEscrutado": 100,
+    "participacion": 45.23,
+    "votosValidos": 27349,
+    "votosBlancos": 253,
+    "votosNulos": 300,
+    "abstencion": 33469,
+    "partidos": [
+      {
+        "agrupacion": "5",
+        "codigo": "5",
+        "votos": 13446,
+        "porcentaje": 49.16,
+        "escanos": 1
+      },
+      {
+        "agrupacion": "2",
+        "codigo": "2",
+        "votos": 6943,
+        "porcentaje": 25.38,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "6",
+        "codigo": "6",
+        "votos": 4359,
+        "porcentaje": 15.93,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "84",
+        "codigo": "84",
+        "votos": 1298,
+        "porcentaje": 4.74,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "10",
+        "codigo": "10",
+        "votos": 827,
+        "porcentaje": 3.02,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "7",
+        "codigo": "7",
+        "votos": 160,
+        "porcentaje": 0.58,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "3",
+        "codigo": "3",
+        "votos": 40,
+        "porcentaje": 0.14,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "9",
+        "codigo": "9",
+        "votos": 23,
+        "porcentaje": 0.08,
+        "escanos": 0
+      }
+    ],
+    "actualizadoEn": "2026-11-29T23:30:00.000Z"
+  },
+  "detalleProvincia": {
+    "ambitoId": "00000000000000000000146e",
+    "nombre": "MELILLA",
+    "escanosEnJuego": 1,
+    "porcEscrutado": 100,
+    "participacion": 45.23,
+    "participacion2023": 45.23,
+    "partidos": [
+      {
+        "agrupacion": "5",
+        "votos": 13446,
+        "porcentaje": 49.16,
+        "escanos": 1,
+        "porcentaje2023": 49.16,
+        "escanos2023": 1
+      },
+      {
+        "agrupacion": "2",
+        "votos": 6943,
+        "porcentaje": 25.38,
+        "escanos": 0,
+        "porcentaje2023": 25.38,
+        "escanos2023": 0
+      },
+      {
+        "agrupacion": "6",
+        "votos": 4359,
+        "porcentaje": 15.93,
+        "escanos": 0,
+        "porcentaje2023": 15.93,
+        "escanos2023": 0
+      },
+      {
+        "agrupacion": "84",
+        "votos": 1298,
+        "porcentaje": 4.74,
+        "escanos": 0,
+        "porcentaje2023": 4.74,
+        "escanos2023": 0
+      },
+      {
+        "agrupacion": "10",
+        "votos": 827,
+        "porcentaje": 3.02,
+        "escanos": 0,
+        "porcentaje2023": 3.02,
+        "escanos2023": 0
+      }
+    ],
+    "actualizadoEn": "2026-11-29T23:30:00.000Z"
+  },
+  "municipios": [],
+  "partidos": {
+    "2": {
+      "siglas": "PSOE",
+      "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+      "color": "#E11318"
+    },
+    "3": {
+      "siglas": "PUM+J",
+      "nombre": "POR UN MUNDO MÁS JUSTO",
+      "color": "#FFC392"
+    },
+    "5": {
+      "siglas": "PP",
+      "nombre": "PARTIDO POPULAR",
+      "color": "#0556A1"
+    },
+    "6": {
+      "siglas": "VOX",
+      "nombre": "VOX",
+      "color": "#1EC118"
+    },
+    "7": {
+      "siglas": "PACMA",
+      "nombre": "PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE",
+      "color": "#00D752"
+    },
+    "9": {
+      "siglas": "RECORTES CERO",
+      "nombre": "RECORTES CERO",
+      "color": "#005000"
+    },
+    "10": {
+      "siglas": "SUMAR",
+      "nombre": "SUMAR",
+      "color": "#FF0B57"
+    },
+    "84": {
+      "siglas": "CpM",
+      "nombre": "COALICIÓN POR MELILLA",
+      "color": "#6E9696"
+    }
+  },
+  "stale": false,
+  "modo": "simulacion"
+}

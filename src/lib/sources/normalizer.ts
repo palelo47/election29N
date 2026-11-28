@@ -1,5 +1,9 @@
 import type { Convocatoria, Eleccion, Partido, Resultado, ResultadoPartido } from "@/lib/electoral";
-import { cabeceraDesdeResumen, circunscripcionDesdeResultado } from "./dashboard";
+import {
+  cabeceraDesdeResumen,
+  circunscripcionDesdeResultado,
+  detalleProvinciaDesdeAmbito,
+} from "./dashboard";
 import type { RawEscrutinio, RawPartidosColorAgrup, RawScopeDataResponse } from "./schemas";
 import {
   ELECCION_A_CODIGO,
@@ -363,6 +367,22 @@ export function normalizeDetalleAmbito(
     };
   });
 
+  const escanosEnJuego =
+    typeof raw.scope.escrutinio.cargos === "number" && raw.scope.escrutinio.cargos > 0
+      ? raw.scope.escrutinio.cargos
+      : (rawAnt?.partidos ?? []).reduce((s, p) => s + (p.cargos?.def ?? 0), 0);
+
+  const detalleProvincia = detalleProvinciaDesdeAmbito(
+    {
+      ambitoId: raw.scope.id.scopeId,
+      codigo: raw.scope.codigo,
+      nombre: raw.scope.nombre,
+      escanosEnJuego,
+    },
+    actual,
+    anterior,
+  );
+
   return {
     ambito: {
       id: raw.scope.id.scopeId,
@@ -371,6 +391,7 @@ export function normalizeDetalleAmbito(
     },
     actual,
     anterior,
+    detalleProvincia,
     municipios,
     partidos: partidosMeta,
     stale: false,
