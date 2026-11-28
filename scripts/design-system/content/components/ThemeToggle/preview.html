@@ -1,0 +1,18 @@
+<!-- @dsCard group="Navegación" height=72 -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>ThemeToggle</title>
+  </head>
+  <body class="bg-plane p-4">
+    <div id="root"></div>
+    <script>
+      var E = window.E29N,
+        h = React.createElement;
+      var tema =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "oscuro" : "claro";
+      ReactDOM.createRoot(document.getElementById("root")).render(h(E.ThemeToggle));
+    </script>
+  </body>
+</html>

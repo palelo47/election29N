@@ -1,11 +1,31 @@
-.vercel
-.env
-.env*.local
+# Dependencies & build
 node_modules/
 .next/
 out/
 coverage/
+playwright-report/
+test-results/
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Local env & deployment link
+.vercel
+.env
+.env*.local
+!.env.example
+
+# Kanvas live board (single source of truth in root checkout, shared across worktrees)
+kanvas.json
+kanvas-files/
+
+# Python / OS / editors
 __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Export del sistema de diseño (scripts/design-system)
+.design-system-export/
+
+# Datos crudos descargados temporalmente para pipelines (Infoelectoral .DAT / .zip)
+data/raw/

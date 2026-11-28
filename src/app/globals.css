@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/*
+ * Sistema de diseño: tokens semánticos. Ver docs/architecture/design-system.md.
+ * El tema lo fija el atributo data-theme ("light" | "dark") en <html>, que pone el script
+ * de arranque del layout (preferencia guardada o la del sistema). Sin JS se sigue
+ * prefers-color-scheme. data-theme también se puede poner en un contenedor para
+ * forzar un tema en una zona (lo usa la página /muestra).
+ */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="light"] {
+  --plane: #f9f9f9; /* fondo de página */
+  --surface: #ffffff; /* tarjetas y gráficos */
+  --surface-2: #f1f1f1; /* relleno sutil, skeletons */
+  --ink: #191919; /* texto principal */
+  --ink-muted: #666666; /* texto secundario, ejes, leyendas */
+  --line: #e7e7e7; /* bordes y rejilla */
+  --focus: #191919;
+  /* Estado: relleno (icono, punto) y tinta (texto). Reservados: nunca para series. */
+  --good: #0aac23;
+  --good-ink: #006c10;
+  --warning: #fbb315;
+  --warning-ink: #8a5a00;
+  --critical: #dc3c3d;
+  --critical-ink: #b42318;
+  --scrim: rgba(0, 0, 0, 0.45); /* fondo tras un modal u hoja inferior */
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --plane: #0b0b0b;
+  --surface: #191919;
+  --surface-2: #242424;
+  --ink: #efefef;
+  --ink-muted: #9c9c9c;
+  --line: #303030;
+  --focus: #efefef;
+  --good: #0aac23;
+  --good-ink: #4cd964;
+  --warning: #fbb315;
+  --warning-ink: #fbb315;
+  --critical: #dc3c3d;
+  --critical-ink: #ff7b7b;
+  --scrim: rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --plane: #0b0b0b;
+    --surface: #191919;
+    --surface-2: #242424;
+    --ink: #efefef;
+    --ink-muted: #9c9c9c;
+    --line: #303030;
+    --focus: #efefef;
+    --good-ink: #4cd964;
+    --warning-ink: #fbb315;
+    --critical-ink: #ff7b7b;
+    --scrim: rgba(0, 0, 0, 0.65);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-plane: var(--plane);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-focus: var(--focus);
+  --color-good: var(--good);
+  --color-good-ink: var(--good-ink);
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-critical: var(--critical);
+  --color-critical-ink: var(--critical-ink);
+  --color-scrim: var(--scrim);
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", sans-serif;
+}
+
+body {
+  background-color: var(--plane);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

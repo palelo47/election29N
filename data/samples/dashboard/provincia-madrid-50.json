@@ -1,0 +1,294 @@
+{
+  "ambito": {
+    "id": "000000000000000000000b0e",
+    "codigo": "28",
+    "nombre": "MADRID"
+  },
+  "actual": {
+    "eleccion": "congreso",
+    "convocatoria": "11-26-sim",
+    "ambitoId": "000000000000000000000b0e",
+    "tipo": "provisional",
+    "porcEscrutado": 33.47,
+    "participacion": 66.88,
+    "votosValidos": 1211025,
+    "votosBlancos": 9692,
+    "votosNulos": 10317,
+    "abstencion": 530478,
+    "partidos": [
+      {
+        "agrupacion": "5",
+        "codigo": "5",
+        "votos": 488484,
+        "porcentaje": 40.34,
+        "escanos": 16
+      },
+      {
+        "agrupacion": "2",
+        "codigo": "2",
+        "votos": 335508,
+        "porcentaje": 27.7,
+        "escanos": 11
+      },
+      {
+        "agrupacion": "10",
+        "codigo": "10",
+        "votos": 192441,
+        "porcentaje": 15.89,
+        "escanos": 6
+      },
+      {
+        "agrupacion": "6",
+        "codigo": "6",
+        "votos": 168798,
+        "porcentaje": 13.94,
+        "escanos": 5
+      },
+      {
+        "agrupacion": "7",
+        "codigo": "7",
+        "votos": 7253,
+        "porcentaje": 0.6,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "1",
+        "codigo": "1",
+        "votos": 2558,
+        "porcentaje": 0.21,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "3",
+        "codigo": "3",
+        "votos": 2255,
+        "porcentaje": 0.19,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "9",
+        "codigo": "9",
+        "votos": 1261,
+        "porcentaje": 0.1,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "15",
+        "codigo": "15",
+        "votos": 1173,
+        "porcentaje": 0.1,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "70",
+        "codigo": "70",
+        "votos": 1000,
+        "porcentaje": 0.08,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "19",
+        "codigo": "19",
+        "votos": 602,
+        "porcentaje": 0.05,
+        "escanos": 0
+      }
+    ],
+    "actualizadoEn": "2026-11-29T21:45:00.000Z"
+  },
+  "anterior": {
+    "eleccion": "congreso",
+    "convocatoria": "07-23",
+    "ambitoId": "000000000000000000000b0e",
+    "tipo": "definitivo",
+    "porcEscrutado": 100,
+    "participacion": 69.66,
+    "votosValidos": 3608673,
+    "votosBlancos": 28960,
+    "votosNulos": 30827,
+    "abstencion": 1585061,
+    "partidos": [
+      {
+        "agrupacion": "5",
+        "codigo": "5",
+        "votos": 1463183,
+        "porcentaje": 40.54,
+        "escanos": 16
+      },
+      {
+        "agrupacion": "2",
+        "codigo": "2",
+        "votos": 1004599,
+        "porcentaje": 27.83,
+        "escanos": 10
+      },
+      {
+        "agrupacion": "10",
+        "codigo": "10",
+        "votos": 557780,
+        "porcentaje": 15.45,
+        "escanos": 6
+      },
+      {
+        "agrupacion": "6",
+        "codigo": "6",
+        "votos": 506164,
+        "porcentaje": 14.02,
+        "escanos": 5
+      },
+      {
+        "agrupacion": "7",
+        "codigo": "7",
+        "votos": 21742,
+        "porcentaje": 0.6,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "1",
+        "codigo": "1",
+        "votos": 7652,
+        "porcentaje": 0.21,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "3",
+        "codigo": "3",
+        "votos": 6749,
+        "porcentaje": 0.18,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "9",
+        "codigo": "9",
+        "votos": 3784,
+        "porcentaje": 0.1,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "15",
+        "codigo": "15",
+        "votos": 3407,
+        "porcentaje": 0.09,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "70",
+        "codigo": "70",
+        "votos": 2902,
+        "porcentaje": 0.08,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "19",
+        "codigo": "19",
+        "votos": 1751,
+        "porcentaje": 0.04,
+        "escanos": 0
+      }
+    ],
+    "actualizadoEn": "2026-11-29T23:30:00.000Z"
+  },
+  "detalleProvincia": {
+    "ambitoId": "000000000000000000000b0e",
+    "nombre": "MADRID",
+    "escanosEnJuego": 38,
+    "porcEscrutado": 33.47,
+    "participacion": 66.88,
+    "participacion2023": 69.66,
+    "partidos": [
+      {
+        "agrupacion": "5",
+        "votos": 488484,
+        "porcentaje": 40.34,
+        "escanos": 16,
+        "porcentaje2023": 40.54,
+        "escanos2023": 16
+      },
+      {
+        "agrupacion": "2",
+        "votos": 335508,
+        "porcentaje": 27.7,
+        "escanos": 11,
+        "porcentaje2023": 27.83,
+        "escanos2023": 10
+      },
+      {
+        "agrupacion": "10",
+        "votos": 192441,
+        "porcentaje": 15.89,
+        "escanos": 6,
+        "porcentaje2023": 15.45,
+        "escanos2023": 6
+      },
+      {
+        "agrupacion": "6",
+        "votos": 168798,
+        "porcentaje": 13.94,
+        "escanos": 5,
+        "porcentaje2023": 14.02,
+        "escanos2023": 5
+      }
+    ],
+    "actualizadoEn": "2026-11-29T21:45:00.000Z"
+  },
+  "municipios": [],
+  "partidos": {
+    "1": {
+      "siglas": "FO",
+      "nombre": "FRENTE OBRERO",
+      "color": "#4D0C0F"
+    },
+    "2": {
+      "siglas": "PSOE",
+      "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+      "color": "#E11318"
+    },
+    "3": {
+      "siglas": "PUM+J",
+      "nombre": "POR UN MUNDO MÁS JUSTO",
+      "color": "#FFC392"
+    },
+    "5": {
+      "siglas": "PP",
+      "nombre": "PARTIDO POPULAR",
+      "color": "#0556A1"
+    },
+    "6": {
+      "siglas": "VOX",
+      "nombre": "VOX",
+      "color": "#1EC118"
+    },
+    "7": {
+      "siglas": "PACMA",
+      "nombre": "PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE",
+      "color": "#00D752"
+    },
+    "9": {
+      "siglas": "RECORTES CERO",
+      "nombre": "RECORTES CERO",
+      "color": "#005000"
+    },
+    "10": {
+      "siglas": "SUMAR",
+      "nombre": "SUMAR",
+      "color": "#FF0B57"
+    },
+    "15": {
+      "siglas": "PCTE",
+      "nombre": "PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA",
+      "color": "#820505"
+    },
+    "19": {
+      "siglas": "FE de las JONS",
+      "nombre": "FALANGE ESPAÑOLA DE LAS J.O.N.S.",
+      "color": "#666633"
+    },
+    "70": {
+      "siglas": "PH",
+      "nombre": "PARTIDO HUMANISTA",
+      "color": "#FAB482"
+    }
+  },
+  "stale": false,
+  "modo": "simulacion"
+}

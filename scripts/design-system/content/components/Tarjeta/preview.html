@@ -1,0 +1,34 @@
+<!-- @dsCard group="Contenedores" height=200 -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Tarjeta</title>
+  </head>
+  <body class="bg-plane p-4">
+    <div id="root"></div>
+    <script>
+      var E = window.E29N,
+        h = React.createElement;
+      var tema =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "oscuro" : "claro";
+      ReactDOM.createRoot(document.getElementById("root")).render(
+        h(
+          E.Tarjeta,
+          {
+            titulo: "Escaños por partido",
+            extra: h(E.UltimaActualizacion, {
+              fecha: "2026-11-29T20:34:05Z",
+              porcEscrutado: 45.27,
+            }),
+          },
+          h(
+            "p",
+            { className: "text-sm text-ink-muted" },
+            "Proyección con el voto escrutado: reparto D'Hondt por circunscripción con umbral del 3 %.",
+          ),
+        ),
+      );
+    </script>
+  </body>
+</html>

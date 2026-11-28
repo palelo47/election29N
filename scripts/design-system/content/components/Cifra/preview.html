@@ -1,0 +1,51 @@
+<!-- @dsCard group="Datos" height=220 subtitle="Principal, con variación y con color de partido" -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Cifra</title>
+  </head>
+  <body class="bg-surface p-4">
+    <div id="root" class="grid grid-cols-3 gap-4"></div>
+    <script>
+      var E = window.E29N,
+        h = React.createElement;
+      var tema =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "oscuro" : "claro";
+      ReactDOM.createRoot(document.getElementById("root")).render(
+        h(
+          React.Fragment,
+          null,
+          h(E.Cifra, { etiqueta: "Escrutado", valor: E.formatPorcentaje(45.27), tamano: "lg" }),
+          h(E.Cifra, {
+            etiqueta: "Participación",
+            valor: E.formatPorcentaje(66.59),
+            delta: E.formatDelta(-3.81, { pct: true }),
+            detalle: "vs. 2023",
+          }),
+          h(E.Cifra, { etiqueta: "Votos válidos", valor: E.formatNumero(24688087) }),
+          h(E.Cifra, {
+            etiqueta: "PP",
+            color: E.colorPartido("7", "#0556a1", tema),
+            valor: "137",
+            delta: E.formatDelta(4),
+            detalle: "vs. 2023",
+          }),
+          h(E.Cifra, {
+            etiqueta: "PSOE",
+            color: E.colorPartido("1", "#e11318", tema),
+            valor: "121",
+            delta: E.formatDelta(-3),
+            detalle: "vs. 2023",
+          }),
+          h(E.Cifra, {
+            etiqueta: "VOX",
+            color: E.colorPartido("6", "#1EC118", tema),
+            valor: "33",
+            delta: E.formatDelta(0),
+          }),
+        ),
+      );
+    </script>
+  </body>
+</html>

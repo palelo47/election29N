@@ -1,0 +1,63 @@
+{
+  "escenarios": [
+    {
+      "clave": "resumen0",
+      "fichero": "resumen-0.json",
+      "descripcion": "Antes de las 21:00 (0 % escrutado, 0 de 52 circunscripciones con datos).",
+      "progressPct": 0
+    },
+    {
+      "clave": "resumen35",
+      "fichero": "resumen-35.json",
+      "descripcion": "Primera hora (50 de 52 con datos; Canarias aún al 0 %).",
+      "progressPct": 35
+    },
+    {
+      "clave": "resumen50",
+      "fichero": "resumen-50.json",
+      "descripcion": "Media noche (52 de 52 con datos, 350 escaños repartidos).",
+      "progressPct": 50
+    },
+    {
+      "clave": "resumen100",
+      "fichero": "resumen-100.json",
+      "descripcion": "Escrutinio completo (100 %, 350 escaños con reparto 2026).",
+      "progressPct": 100
+    },
+    {
+      "clave": "provinciaMadrid50",
+      "fichero": "provincia-madrid-50.json",
+      "descripcion": "Madrid (38 escaños en 2026 vs 37 en 2023) a mitad de noche.",
+      "scopeId": "000000000000000000000b0e",
+      "progressPct": 50
+    },
+    {
+      "clave": "provinciaEmpate100",
+      "fichero": "provincia-empate-100.json",
+      "descripcion": "Badajoz al 100 % con empate en escaños (2-2) desempatado por votos.",
+      "scopeId": "000000000000000000000276",
+      "progressPct": 100
+    },
+    {
+      "clave": "provinciaCeuta100",
+      "fichero": "provincia-ceuta-100.json",
+      "descripcion": "Ceuta al 100 % (circunscripción uninominal de 1 escaño).",
+      "scopeId": "00000000000000000000140a",
+      "progressPct": 100
+    },
+    {
+      "clave": "provinciaMelilla100",
+      "fichero": "provincia-melilla-100.json",
+      "descripcion": "Melilla al 100 % (circunscripción uninominal de 1 escaño).",
+      "scopeId": "00000000000000000000146e",
+      "progressPct": 100
+    },
+    {
+      "clave": "provinciaCanariasSinDatos35",
+      "fichero": "provincia-canarias-sin-datos-35.json",
+      "descripcion": "Las Palmas al 0 % cuando España va por la primera hora (simProgress=35).",
+      "scopeId": "000000000000000000000dca",
+      "progressPct": 35
+    }
+  ]
+}

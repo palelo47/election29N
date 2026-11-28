@@ -1,0 +1,183 @@
+{
+  "ambito": {
+    "id": "000000000000000000000dca",
+    "codigo": "35",
+    "nombre": "LAS PALMAS"
+  },
+  "actual": {
+    "eleccion": "congreso",
+    "convocatoria": "11-26-sim",
+    "ambitoId": "000000000000000000000dca",
+    "tipo": "provisional",
+    "porcEscrutado": 0,
+    "participacion": 0,
+    "votosValidos": 0,
+    "votosBlancos": 0,
+    "votosNulos": 0,
+    "abstencion": 0,
+    "partidos": [],
+    "actualizadoEn": "2026-11-29T21:13:30.000Z"
+  },
+  "anterior": {
+    "eleccion": "congreso",
+    "convocatoria": "07-23",
+    "ambitoId": "000000000000000000000dca",
+    "tipo": "definitivo",
+    "porcEscrutado": 100,
+    "participacion": 59.5,
+    "votosValidos": 529337,
+    "votosBlancos": 3062,
+    "votosNulos": 5575,
+    "abstencion": 363970,
+    "partidos": [
+      {
+        "agrupacion": "2",
+        "codigo": "2",
+        "votos": 175671,
+        "porcentaje": 33.18,
+        "escanos": 3
+      },
+      {
+        "agrupacion": "5",
+        "codigo": "5",
+        "votos": 136857,
+        "porcentaje": 25.85,
+        "escanos": 3
+      },
+      {
+        "agrupacion": "6",
+        "codigo": "6",
+        "votos": 77343,
+        "porcentaje": 14.61,
+        "escanos": 1
+      },
+      {
+        "agrupacion": "10",
+        "codigo": "33",
+        "votos": 54369,
+        "porcentaje": 10.27,
+        "escanos": 1
+      },
+      {
+        "agrupacion": "32",
+        "codigo": "32",
+        "votos": 42430,
+        "porcentaje": 8.01,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "31",
+        "codigo": "31",
+        "votos": 33558,
+        "porcentaje": 6.33,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "7",
+        "codigo": "7",
+        "votos": 3570,
+        "porcentaje": 0.67,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "34",
+        "codigo": "34",
+        "votos": 883,
+        "porcentaje": 0.16,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "1",
+        "codigo": "1",
+        "votos": 635,
+        "porcentaje": 0.11,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "3",
+        "codigo": "3",
+        "votos": 563,
+        "porcentaje": 0.1,
+        "escanos": 0
+      },
+      {
+        "agrupacion": "9",
+        "codigo": "9",
+        "votos": 396,
+        "porcentaje": 0.07,
+        "escanos": 0
+      }
+    ],
+    "actualizadoEn": "2026-11-29T23:30:00.000Z"
+  },
+  "detalleProvincia": {
+    "ambitoId": "000000000000000000000dca",
+    "nombre": "LAS PALMAS",
+    "escanosEnJuego": 8,
+    "porcEscrutado": 0,
+    "participacion": 0,
+    "participacion2023": 59.5,
+    "partidos": [],
+    "actualizadoEn": "2026-11-29T21:13:30.000Z"
+  },
+  "municipios": [],
+  "partidos": {
+    "1": {
+      "siglas": "FO",
+      "nombre": "FRENTE OBRERO",
+      "color": "#4D0C0F"
+    },
+    "2": {
+      "siglas": "PSOE",
+      "nombre": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+      "color": "#E11318"
+    },
+    "3": {
+      "siglas": "PUM+J",
+      "nombre": "POR UN MUNDO MÁS JUSTO",
+      "color": "#FFC392"
+    },
+    "5": {
+      "siglas": "PP",
+      "nombre": "PARTIDO POPULAR",
+      "color": "#0556A1"
+    },
+    "6": {
+      "siglas": "VOX",
+      "nombre": "VOX",
+      "color": "#1EC118"
+    },
+    "7": {
+      "siglas": "PACMA",
+      "nombre": "PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE",
+      "color": "#00D752"
+    },
+    "9": {
+      "siglas": "RECORTES CERO",
+      "nombre": "RECORTES CERO",
+      "color": "#005000"
+    },
+    "10": {
+      "siglas": "SUMAR",
+      "nombre": "SUMAR",
+      "color": "#FF0B57"
+    },
+    "31": {
+      "siglas": "CCa",
+      "nombre": "COALICIÓN CANARIA",
+      "color": "#FEEC75"
+    },
+    "32": {
+      "siglas": "NC-bc",
+      "nombre": "NUEVA CANARIAS - BLOQUE CANARISTA",
+      "color": "#81C03B"
+    },
+    "34": {
+      "siglas": "AHORA CANARIAS-PCPC",
+      "nombre": "AHORA CANARIAS-PARTIDO COMUNISTA DEL PUEBLO CANARIO",
+      "color": "#008100"
+    }
+  },
+  "stale": false,
+  "modo": "simulacion"
+}

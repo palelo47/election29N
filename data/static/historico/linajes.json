@@ -1,0 +1,660 @@
+{
+  "convocatoriaReferencia": "11-26",
+  "partidos": {
+    "cup": {
+      "partidoId": "cup",
+      "siglas": "CUP-PR",
+      "nombre": "Candidatura d'Unitat Popular - Per la Ruptura",
+      "color": "#E0C900",
+      "ordenHemiciclo": 1,
+      "relacion2026": {
+        "tipo": "sin_equivalente",
+        "agrupaciones2026": [],
+        "etiquetaCorta": "Sin candidatura en 2026",
+        "detalle": "La CUP no presenta candidatura al Congreso el 29N de 2026."
+      }
+    },
+    "iu": {
+      "partidoId": "iu",
+      "siglas": "IU",
+      "nombre": "Izquierda Unida",
+      "color": "#D91C24",
+      "ordenHemiciclo": 2,
+      "relacion2026": {
+        "tipo": "alianza",
+        "agrupaciones2026": [
+          "13"
+        ],
+        "etiquetaCorta": "Hoy: FA",
+        "detalle": "Izquierda Unida concurre integrada en Frente Amplio (FA) en 2026."
+      }
+    },
+    "podemos": {
+      "partidoId": "podemos",
+      "siglas": "Podemos",
+      "nombre": "Podemos y confluencias territoriales",
+      "color": "#6B2E83",
+      "ordenHemiciclo": 3,
+      "relacion2026": {
+        "tipo": "escision_o_reagrup",
+        "agrupaciones2026": [
+          "12",
+          "13",
+          "77"
+        ],
+        "etiquetaCorta": "Hoy: Podemos + FA + Compromís",
+        "detalle": "En 2015 incluyó En Comú Podem, En Marea y Compromís-Podemos; en 2026 ese espacio concurre dividido en Podemos, FA y Compromís."
+      }
+    },
+    "up": {
+      "partidoId": "up",
+      "siglas": "Unidas Podemos",
+      "nombre": "Unidas Podemos (incl. En Comú Podem y confluencias)",
+      "color": "#6B2E83",
+      "ordenHemiciclo": 4,
+      "relacion2026": {
+        "tipo": "escision_o_reagrup",
+        "agrupaciones2026": [
+          "12",
+          "13"
+        ],
+        "etiquetaCorta": "Hoy: Podemos + FA",
+        "detalle": "Unidos/Unidas Podemos y sus confluencias territoriales (ECP, En Común, En Marea) se reparten hoy entre Podemos y Frente Amplio."
+      }
+    },
+    "sumar": {
+      "partidoId": "sumar",
+      "siglas": "SUMAR",
+      "nombre": "Sumar",
+      "color": "#FF0B57",
+      "ordenHemiciclo": 5,
+      "relacion2026": {
+        "tipo": "escision_o_reagrup",
+        "agrupaciones2026": [
+          "13",
+          "12",
+          "77"
+        ],
+        "etiquetaCorta": "Hoy: FA + Podemos + Compromís",
+        "detalle": "La coalición de 2023 concurre en 2026 separada entre Frente Amplio, Podemos y Compromís."
+      }
+    },
+    "mas-pais": {
+      "partidoId": "mas-pais",
+      "siglas": "Más País",
+      "nombre": "Más País - Equo",
+      "color": "#0FDDC4",
+      "ordenHemiciclo": 6,
+      "relacion2026": {
+        "tipo": "alianza",
+        "agrupaciones2026": [
+          "13"
+        ],
+        "etiquetaCorta": "Hoy: FA",
+        "detalle": "Integrado en el espacio de Frente Amplio (FA) en 2026."
+      }
+    },
+    "compromis": {
+      "partidoId": "compromis",
+      "siglas": "Compromís",
+      "nombre": "Coalició Compromís",
+      "color": "#F15722",
+      "ordenHemiciclo": 7,
+      "relacion2026": {
+        "tipo": "rebranding",
+        "agrupaciones2026": [
+          "77"
+        ],
+        "etiquetaCorta": "Hoy: Compromís",
+        "detalle": "Concurre en 2026 como Compromís: Front Valencià (COMPROMIS-EUPV-PODEM-ERPV)."
+      }
+    },
+    "amaiur": {
+      "partidoId": "amaiur",
+      "siglas": "AMAIUR",
+      "nombre": "Amaiur",
+      "color": "#008C99",
+      "ordenHemiciclo": 8,
+      "relacion2026": {
+        "tipo": "rebranding",
+        "agrupaciones2026": [
+          "133"
+        ],
+        "etiquetaCorta": "Hoy: EH Bildu",
+        "detalle": "Coalición predecesora de EH Bildu en las generales de 2011."
+      }
+    },
+    "bildu": {
+      "partidoId": "bildu",
+      "siglas": "EH Bildu",
+      "nombre": "Euskal Herria Bildu",
+      "color": "#8CB500",
+      "ordenHemiciclo": 9,
+      "relacion2026": {
+        "tipo": "continuidad",
+        "agrupaciones2026": [
+          "133"
+        ],
+        "etiquetaCorta": "Hoy: EH Bildu"
+      }
+    },
+    "erc": {
+      "partidoId": "erc",
+      "siglas": "ERC",
+      "nombre": "Esquerra Republicana de Catalunya",
+      "color": "#FF4D5A",
+      "ordenHemiciclo": 10,
+      "relacion2026": {
+        "tipo": "continuidad",
+        "agrupaciones2026": [
+          "43"
+        ],
+        "etiquetaCorta": "Hoy: ERC"
+      }
+    },
+    "bng": {
+      "partidoId": "bng",
+      "siglas": "BNG",
+      "nombre": "Bloque Nacionalista Galego",
+      "color": "#76B2E1",
+      "ordenHemiciclo": 11,
+      "relacion2026": {
+        "tipo": "continuidad",
+        "agrupaciones2026": [
+          "109"
+        ],
+        "etiquetaCorta": "Hoy: BNG"
+      }
+    },
+    "psoe": {
+      "partidoId": "psoe",
+      "siglas": "PSOE",
+      "nombre": "Partido Socialista Obrero Español",
+      "color": "#E11318",
+      "ordenHemiciclo": 12,
+      "relacion2026": {
+        "tipo": "continuidad",
+        "agrupaciones2026": [
+          "1"
+        ],
+        "etiquetaCorta": "Hoy: PSOE"
+      }
+    },
+    "teruel-existe": {
+      "partidoId": "teruel-existe",
+      "siglas": "Teruel Existe",
+      "nombre": "Agrupación de Electores Teruel Existe",
+      "color": "#01653F",
+      "ordenHemiciclo": 13,
+      "relacion2026": {
+        "tipo": "continuidad",
+        "agrupaciones2026": [
+          "21"
+        ],
+        "etiquetaCorta": "Hoy: Teruel Existe"
+      }
+    },
+    "gbai": {
+      "partidoId": "gbai",
+      "siglas": "GBAI",
+      "nombre": "Geroa Bai",
+      "color": "#FA8278",
+      "ordenHemiciclo": 14,
+      "relacion2026": {
+        "tipo": "continuidad",
+        "agrupaciones2026": [
+          "66"
+        ],
+        "etiquetaCorta": "Hoy: Geroa Bai"
+      }
+    },
+    "prc": {
+      "partidoId": "prc",
+      "siglas": "PRC",
+      "nombre": "Partido Regionalista de Cantabria",
+      "color": "#C2CE0C",
+      "ordenHemiciclo": 15,
+      "relacion2026": {
+        "tipo": "sin_equivalente",
+        "agrupaciones2026": [],
+        "etiquetaCorta": "Sin candidatura en 2026",
+        "detalle": "El PRC no presenta candidatura al Congreso en 2026."
+      }
+    },
+    "pnv": {
+      "partidoId": "pnv",
+      "siglas": "EAJ-PNV",
+      "nombre": "Euzko Alderdi Jeltzalea - Partido Nacionalista Vasco",
+      "color": "#288A59",
+      "ordenHemiciclo": 16,
+      "relacion2026": {
+        "tipo": "continuidad",
+        "agrupaciones2026": [
+          "70"
+        ],
+        "etiquetaCorta": "Hoy: EAJ-PNV"
+      }
+    },
+    "cca": {
+      "partidoId": "cca",
+      "siglas": "CCa",
+      "nombre": "Coalición Canaria",
+      "color": "#E8C900",
+      "ordenHemiciclo": 17,
+      "relacion2026": {
+        "tipo": "rebranding",
+        "agrupaciones2026": [
+          "28"
+        ],
+        "etiquetaCorta": "Hoy: CCa-1ºCAN",
+        "detalle": "En 2011 y 2019N concurrió en coalición con Nueva Canarias; en 2026 se presenta como CCa-1ºCAN."
+      }
+    },
+    "ciu": {
+      "partidoId": "ciu",
+      "siglas": "CiU",
+      "nombre": "Convergència i Unió",
+      "color": "#18307B",
+      "ordenHemiciclo": 18,
+      "relacion2026": {
+        "tipo": "rebranding",
+        "agrupaciones2026": [
+          "42"
+        ],
+        "etiquetaCorta": "Hoy: Junts",
+        "detalle": "Federación disuelta en 2015; su espacio posconvergente confluye hoy en Junts."
+      }
+    },
+    "dl": {
+      "partidoId": "dl",
+      "siglas": "DL",
+      "nombre": "Democràcia i Llibertat",
+      "color": "#18307B",
+      "ordenHemiciclo": 19,
+      "relacion2026": {
+        "tipo": "rebranding",
+        "agrupaciones2026": [
+          "42"
+        ],
+        "etiquetaCorta": "Hoy: Junts",
+        "detalle": "Marca electoral de CDC en 2015, antecesora directa de Junts."
+      }
+    },
+    "cdc": {
+      "partidoId": "cdc",
+      "siglas": "CDC",
+      "nombre": "Convergència Democràtica de Catalunya",
+      "color": "#18307B",
+      "ordenHemiciclo": 20,
+      "relacion2026": {
+        "tipo": "rebranding",
+        "agrupaciones2026": [
+          "42"
+        ],
+        "etiquetaCorta": "Hoy: Junts",
+        "detalle": "Concurrió en 2016 antes de dar paso a PDeCAT y Junts."
+      }
+    },
+    "junts": {
+      "partidoId": "junts",
+      "siglas": "Junts",
+      "nombre": "Junts per Catalunya",
+      "color": "#00C5B3",
+      "ordenHemiciclo": 21,
+      "relacion2026": {
+        "tipo": "continuidad",
+        "agrupaciones2026": [
+          "42"
+        ],
+        "etiquetaCorta": "Hoy: Junts"
+      }
+    },
+    "upyd": {
+      "partidoId": "upyd",
+      "siglas": "UPyD",
+      "nombre": "Unión Progreso y Democracia",
+      "color": "#E5007D",
+      "ordenHemiciclo": 22,
+      "relacion2026": {
+        "tipo": "sin_equivalente",
+        "agrupaciones2026": [],
+        "etiquetaCorta": "Sin candidatura en 2026",
+        "detalle": "Partido disuelto en 2020."
+      }
+    },
+    "cs": {
+      "partidoId": "cs",
+      "siglas": "Cs",
+      "nombre": "Ciudadanos - Partido de la Ciudadanía",
+      "color": "#EB6109",
+      "ordenHemiciclo": 23,
+      "relacion2026": {
+        "tipo": "sin_equivalente",
+        "agrupaciones2026": [],
+        "etiquetaCorta": "Sin candidatura en 2026",
+        "detalle": "Ciudadanos no concurre a las elecciones generales de 2023 ni de 2026."
+      }
+    },
+    "na-plus": {
+      "partidoId": "na-plus",
+      "siglas": "NA+",
+      "nombre": "Navarra Suma",
+      "color": "#2A52BE",
+      "ordenHemiciclo": 24,
+      "relacion2026": {
+        "tipo": "alianza",
+        "agrupaciones2026": [
+          "67"
+        ],
+        "etiquetaCorta": "Hoy: UPN-PP",
+        "detalle": "Coalición de UPN, PP y Cs en 2019; en 2026 UPN y PP reeditan coalición (UPN-PP)."
+      }
+    },
+    "upn": {
+      "partidoId": "upn",
+      "siglas": "UPN",
+      "nombre": "Unión del Pueblo Navarro",
+      "color": "#0C007C",
+      "ordenHemiciclo": 25,
+      "relacion2026": {
+        "tipo": "alianza",
+        "agrupaciones2026": [
+          "67"
+        ],
+        "etiquetaCorta": "Hoy: UPN-PP (coalición)",
+        "detalle": "En 2023 concurrió en solitario; en 2026 va en coalición con el PP (UPN-PP)."
+      }
+    },
+    "fac": {
+      "partidoId": "fac",
+      "siglas": "FAC",
+      "nombre": "Foro Asturias",
+      "color": "#17375E",
+      "ordenHemiciclo": 26,
+      "relacion2026": {
+        "tipo": "sin_equivalente",
+        "agrupaciones2026": [],
+        "etiquetaCorta": "Sin candidatura en 2026",
+        "detalle": "Sin candidatura propia al Congreso en 2026."
+      }
+    },
+    "pp": {
+      "partidoId": "pp",
+      "siglas": "PP",
+      "nombre": "Partido Popular",
+      "color": "#0556A1",
+      "ordenHemiciclo": 27,
+      "relacion2026": {
+        "tipo": "continuidad",
+        "agrupaciones2026": [
+          "7"
+        ],
+        "etiquetaCorta": "Hoy: PP"
+      }
+    },
+    "vox": {
+      "partidoId": "vox",
+      "siglas": "VOX",
+      "nombre": "VOX",
+      "color": "#1EC118",
+      "ordenHemiciclo": 28,
+      "relacion2026": {
+        "tipo": "continuidad",
+        "agrupaciones2026": [
+          "6"
+        ],
+        "etiquetaCorta": "Hoy: VOX"
+      }
+    },
+    "pacma": {
+      "partidoId": "pacma",
+      "siglas": "PACMA",
+      "nombre": "Partido Animalista con el Medio Ambiente",
+      "color": "#8DA000",
+      "ordenHemiciclo": 29,
+      "relacion2026": {
+        "tipo": "continuidad",
+        "agrupaciones2026": [
+          "5"
+        ],
+        "etiquetaCorta": "Hoy: PACMA"
+      }
+    },
+    "fo": {
+      "partidoId": "fo",
+      "siglas": "FO",
+      "nombre": "Frente Obrero",
+      "color": "#4D0C0F",
+      "ordenHemiciclo": 30,
+      "relacion2026": {
+        "tipo": "continuidad",
+        "agrupaciones2026": [
+          "2"
+        ],
+        "etiquetaCorta": "Hoy: FO"
+      }
+    },
+    "nc-bc": {
+      "partidoId": "nc-bc",
+      "siglas": "NC-bc",
+      "nombre": "Nueva Canarias - Bloque Canarista",
+      "color": "#77B82A",
+      "ordenHemiciclo": 31,
+      "relacion2026": {
+        "tipo": "alianza",
+        "agrupaciones2026": [
+          "30"
+        ],
+        "etiquetaCorta": "Hoy: UPC",
+        "detalle": "En 2026 concurre en Unidad del Pueblo Canario junto a Podemos, IU y Sumar."
+      }
+    },
+    "pdecat": {
+      "partidoId": "pdecat",
+      "siglas": "PDeCAT-E-CiU",
+      "nombre": "Partit Demòcrata Europeu Català - Espai CiU",
+      "color": "#00599D",
+      "ordenHemiciclo": 32,
+      "relacion2026": {
+        "tipo": "sin_equivalente",
+        "agrupaciones2026": [],
+        "etiquetaCorta": "Sin candidatura en 2026"
+      }
+    },
+    "equo": {
+      "partidoId": "equo",
+      "siglas": "EQUO",
+      "nombre": "Equo",
+      "color": "#3AAA35",
+      "ordenHemiciclo": 33,
+      "relacion2026": {
+        "tipo": "alianza",
+        "agrupaciones2026": [
+          "13"
+        ],
+        "etiquetaCorta": "Hoy: FA"
+      }
+    },
+    "front-republica": {
+      "partidoId": "front-republica",
+      "siglas": "Front Republicà",
+      "nombre": "Front Republicà",
+      "color": "#FFCE00",
+      "ordenHemiciclo": 34,
+      "relacion2026": {
+        "tipo": "sin_equivalente",
+        "agrupaciones2026": [],
+        "etiquetaCorta": "Sin candidatura en 2026"
+      }
+    },
+    "escanos-en-blanco": {
+      "partidoId": "escanos-en-blanco",
+      "siglas": "EB",
+      "nombre": "Escaños en Blanco",
+      "color": "#694821",
+      "ordenHemiciclo": 35,
+      "relacion2026": {
+        "tipo": "continuidad",
+        "agrupaciones2026": [
+          "10"
+        ],
+        "etiquetaCorta": "Hoy: Escaños en Blanco"
+      }
+    },
+    "recortes-cero": {
+      "partidoId": "recortes-cero",
+      "siglas": "Recortes Cero",
+      "nombre": "Recortes Cero - Grupo Verde",
+      "color": "#007A3D",
+      "ordenHemiciclo": 36,
+      "relacion2026": {
+        "tipo": "sin_equivalente",
+        "agrupaciones2026": [],
+        "etiquetaCorta": "Sin candidatura en 2026"
+      }
+    },
+    "pum-j": {
+      "partidoId": "pum-j",
+      "siglas": "PUM+J",
+      "nombre": "Por un Mundo más Justo",
+      "color": "#C47D4E",
+      "ordenHemiciclo": 37,
+      "relacion2026": {
+        "tipo": "continuidad",
+        "agrupaciones2026": [
+          "9"
+        ],
+        "etiquetaCorta": "Hoy: Mundo+Justo"
+      }
+    },
+    "pa": {
+      "partidoId": "pa",
+      "siglas": "PA",
+      "nombre": "Partido Andalucista",
+      "color": "#008542",
+      "ordenHemiciclo": 38,
+      "relacion2026": {
+        "tipo": "sin_equivalente",
+        "agrupaciones2026": [],
+        "etiquetaCorta": "Sin candidatura en 2026"
+      }
+    },
+    "pxc": {
+      "partidoId": "pxc",
+      "siglas": "PxC",
+      "nombre": "Plataforma per Catalunya",
+      "color": "#1B365D",
+      "ordenHemiciclo": 39,
+      "relacion2026": {
+        "tipo": "sin_equivalente",
+        "agrupaciones2026": [],
+        "etiquetaCorta": "Sin candidatura en 2026"
+      }
+    },
+    "unio-cat": {
+      "partidoId": "unio-cat",
+      "siglas": "unio.cat",
+      "nombre": "Unió Democràtica de Catalunya",
+      "color": "#004E9E",
+      "ordenHemiciclo": 40,
+      "relacion2026": {
+        "tipo": "sin_equivalente",
+        "agrupaciones2026": [],
+        "etiquetaCorta": "Sin candidatura en 2026"
+      }
+    },
+    "nos": {
+      "partidoId": "nos",
+      "siglas": "NÓS",
+      "nombre": "NÓS - Candidatura Galega (BNG)",
+      "color": "#76B2E1",
+      "ordenHemiciclo": 41,
+      "relacion2026": {
+        "tipo": "rebranding",
+        "agrupaciones2026": [
+          "109"
+        ],
+        "etiquetaCorta": "Hoy: BNG",
+        "detalle": "Coalición liderada por el BNG en las generales de 2015."
+      }
+    },
+    "mes-balears": {
+      "partidoId": "mes-balears",
+      "siglas": "MÉS",
+      "nombre": "MÉS per Mallorca / PSM-IV-ExM",
+      "color": "#A5CE00",
+      "ordenHemiciclo": 42,
+      "relacion2026": {
+        "tipo": "alianza",
+        "agrupaciones2026": [
+          "13"
+        ],
+        "etiquetaCorta": "Hoy: FA"
+      }
+    },
+    "pcpe": {
+      "partidoId": "pcpe",
+      "siglas": "PCPE",
+      "nombre": "Partido Comunista de los Pueblos de España",
+      "color": "#A61C1C",
+      "ordenHemiciclo": 43,
+      "relacion2026": {
+        "tipo": "sin_equivalente",
+        "agrupaciones2026": [],
+        "etiquetaCorta": "Sin candidatura en 2026"
+      }
+    },
+    "ax-si": {
+      "partidoId": "ax-si",
+      "siglas": "AxSí",
+      "nombre": "Andalucía por Sí",
+      "color": "#009A44",
+      "ordenHemiciclo": 44,
+      "relacion2026": {
+        "tipo": "sin_equivalente",
+        "agrupaciones2026": [],
+        "etiquetaCorta": "Sin candidatura en 2026"
+      }
+    },
+    "actua": {
+      "partidoId": "actua",
+      "siglas": "PACT",
+      "nombre": "Actúa",
+      "color": "#00A79D",
+      "ordenHemiciclo": 45,
+      "relacion2026": {
+        "tipo": "sin_equivalente",
+        "agrupaciones2026": [],
+        "etiquetaCorta": "Sin candidatura en 2026"
+      }
+    },
+    "espana-vaciada": {
+      "partidoId": "espana-vaciada",
+      "siglas": "EV",
+      "nombre": "España Vaciada",
+      "color": "#01653F",
+      "ordenHemiciclo": 46,
+      "relacion2026": {
+        "tipo": "alianza",
+        "agrupaciones2026": [
+          "21"
+        ],
+        "etiquetaCorta": "Hoy: Teruel Existe"
+      }
+    },
+    "bng-2016": {
+      "partidoId": "bng-2016",
+      "siglas": "BNG-NÓS",
+      "nombre": "BNG - NÓS Candidatura Galega",
+      "color": "#76B2E1",
+      "ordenHemiciclo": 11,
+      "relacion2026": {
+        "tipo": "continuidad",
+        "agrupaciones2026": [
+          "109"
+        ],
+        "etiquetaCorta": "Hoy: BNG"
+      }
+    }
+  }
+}
