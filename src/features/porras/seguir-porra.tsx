@@ -1,11 +1,15 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import { Boton, Cargando, EstadoError, EstadoVacio } from "@/components/ui";
 import type { ClasificacionPorraAdmin } from "@/lib/porras/types";
 import type { EstadoEnDirecto } from "@/lib/sources";
-import { SeguirPorraVista } from "./clasificacion-vistas";
+import {
+  ConfirmarFinalizar,
+  ResultadosFinalesVista,
+  SeguirPorraVista,
+} from "./clasificacion-vistas";
 
 /** El admin nunca pregunta más a menudo que esto, aunque `config:pollMs` sea menor. */
 const POLL_MINIMO_MS = 5_000;
@@ -52,25 +56,56 @@ export interface SeguirPorraProps {
   onVolver: () => void;
   /** La sesión caducó: vuelve a la pantalla de acceso. */
   onNoAutorizado: () => void;
-  /** Lo añade PR-14 (finalizar). */
-  onFinalizar?: () => void;
-  confirmacion?: React.ReactNode;
 }
 
-/** «Seguir porra» (PR-13): clasificación en directo que se refresca con el polling de la app. */
-export function SeguirPorra({
-  id,
-  onVolver,
-  onNoAutorizado,
-  onFinalizar,
-  confirmacion,
-}: SeguirPorraProps) {
+const MENSAJE_FINALIZAR: Record<string, string> = {
+  sin_datos: "Aún no hay datos de escrutinio: no se puede finalizar.",
+  no_encontrada: "Esta porra ya no existe.",
+};
+
+/**
+ * «Seguir porra» (PR-13) con «Finalizar porra» (PR-14): clasificación en directo que se
+ * refresca con el polling de la app; una vez finalizada, la pantalla de resultados finales.
+ */
+export function SeguirPorra({ id, onVolver, onNoAutorizado }: SeguirPorraProps) {
   const q = useClasificacionPorra(id);
+  const queryClient = useQueryClient();
+  const [confirmando, setConfirmando] = useState(false);
+  const [finalizando, setFinalizando] = useState(false);
+  const [errorFinalizar, setErrorFinalizar] = useState<string | null>(null);
 
   const noAutorizado = q.error instanceof NoAutorizado;
   useEffect(() => {
     if (noAutorizado) onNoAutorizado();
   }, [noAutorizado, onNoAutorizado]);
+
+  async function finalizar() {
+    setFinalizando(true);
+    setErrorFinalizar(null);
+    try {
+      const res = await fetch(`/api/porras/admin/porras/${id}/finalizar`, { method: "POST" });
+      if (res.status === 401) {
+        onNoAutorizado();
+        return;
+      }
+      // 409 ya_finalizada: otra pestaña se adelantó; se muestra la foto que ya existe.
+      const body = (await res.json().catch(() => ({}))) as { error?: string; mensaje?: string };
+      if (!res.ok && body.error !== "ya_finalizada") {
+        setErrorFinalizar(
+          MENSAJE_FINALIZAR[body.error ?? ""] ??
+            body.mensaje ??
+            "No se ha podido finalizar. Inténtalo de nuevo.",
+        );
+        return;
+      }
+      setConfirmando(false);
+      await queryClient.invalidateQueries({ queryKey: ["porras", "admin", "clasificacion", id] });
+    } catch {
+      setErrorFinalizar("Error de conexión al finalizar. Inténtalo de nuevo.");
+    } finally {
+      setFinalizando(false);
+    }
+  }
 
   if (q.isPending) {
     return <Cargando etiqueta="Calculando la clasificación…" alto="h-64" />;
@@ -95,12 +130,34 @@ export function SeguirPorra({
     );
   }
 
+  if (q.data.fuente === "final") {
+    return <ResultadosFinalesVista datos={q.data} onVolver={onVolver} />;
+  }
+
   return (
     <SeguirPorraVista
       datos={q.data}
       onVolver={onVolver}
-      onFinalizar={onFinalizar}
-      confirmacion={confirmacion}
+      // Mientras se confirma, el único botón primario es «Sí, finalizar».
+      onFinalizar={
+        confirmando
+          ? undefined
+          : () => {
+              setErrorFinalizar(null);
+              setConfirmando(true);
+            }
+      }
+      confirmacion={
+        confirmando ? (
+          <ConfirmarFinalizar
+            porcEscrutado={q.data.resultado.porcEscrutado}
+            enviando={finalizando}
+            error={errorFinalizar}
+            onConfirmar={() => void finalizar()}
+            onCancelar={() => setConfirmando(false)}
+          />
+        ) : undefined
+      }
       errorRefresco={
         q.isError ? "No se ha podido actualizar: se muestra el último dato bueno." : null
       }

@@ -116,6 +116,7 @@ Maquetas vivas en el grupo **Pantallas · Admin**: *Seguir porra* (escritorio, c
   - **Aún sin datos**: `EstadoVacio` «Aún sin datos» en lugar de cifras y tarjetas; la página se refresca sola con el polling de la app.
   - **Error de refresco**: `EstadoError` encima, sin quitar la última clasificación buena.
 - **Finalizar**: al pulsar, aparece bajo la cabecera una `Tarjeta` «¿Finalizar la porra ahora?» (nunca `confirm()`) con el % escrutado, «No se puede deshacer», un aviso (aviso) si el escrutinio no ha llegado al 100 %, y «Cancelar» (fantasma) / «Sí, finalizar» (primario, «Finalizando…» mientras envía).
+- Al confirmar, la app llama a `POST …/finalizar` y, si va bien (o si otra pestaña ya la había finalizado), pasa a «Resultados finales». Los errores (p. ej. «Aún no hay datos de escrutinio») salen dentro de la propia confirmación (PR-14).
 - **Resultados finales**: cabecera con «Finalizada» (bien) y «Resultado con el 99,8 % escrutado, congelado a las 00:58:40». Podio de tres tarjetas (el 1.º con borde `ink`) con puesto, nombre, puntos grandes y nota; debajo, «Clasificación final» (la misma lista) y «Resultado final». Empates: comparten puesto y se ven los dos en el podio.
 
 ### Reglas comunes
