@@ -4,44 +4,32 @@ Esta guía cubre las cuatro tareas de mantenimiento de datos estáticos del proy
 
 ---
 
-## 1. Añadir una convocatoria histórica
+## 1. Regenerar o añadir convocatorias históricas
 
-Los históricos procesados viven en `data/static/historico/`:
+Los históricos procesados viven en `data/static/historico/` y siguen el contrato cerrado en [`src/lib/historico/types.ts`](../../src/lib/historico/types.ts) (validado por Zod en `src/lib/historico/schemas.ts`):
 
-- `data/static/historico/index.json`: índice ordenado de convocatorias disponibles.
-- `data/static/historico/<MM-AA>.json`: resultados nacionales, las 52 circunscripciones y el catálogo de partidos agrupados (sin `partidoResto`, con validación automática de 350 escaños al Congreso).
+- `data/static/historico/index.json`: índice ordenado (más reciente → más antigua) para el selector de `/historico`.
+- `data/static/historico/linajes.json`: catálogo versionado de rebrandings, alianzas y equivalencias con las agrupaciones del 29N 2026 (`11-26`), con `ordenHemiciclo`.
+- `data/static/historico/<MM-AA>.json`: resultados nacionales (incluidos `censo`, `mesas` cuando aplica, `votosCandidaturas`, `votosValidos`, `votosBlancos`, `votosNulos`, `abstencion`, `participacion`), las 52 circunscripciones y la serie `evolucion` (con `origen` explícito: `reconstruida_municipal`, `real` o `no_disponible`).
 
-### Opción A: desde un JSON de la API oficial (p. ej. `07-23` o una futura `11-26`)
-
-1. Asegúrate de tener el snapshot provincial (`getScopeData/.../1/1/30`) y el catálogo de partidos (`getPartidosColorAgrup.json`) en `data/samples/29n/`.
-2. Ejecuta el generador:
+### Regenerar todas las convocatorias (`2011`–`2023`)
 
 ```powershell
-npm run data:historico -- `
-  --from-api-sample data/samples/29n/getScopeData-espana-noche-provincias.json `
-  --partidos data/samples/29n/getPartidosColorAgrup.json `
-  --convocatoria 07-23 `
-  --fecha 2023-07-23 `
-  --titulo "Generales 23J 2023"
+npm run data:historico
 ```
 
-- Por defecto lee `escrutinioAnt[0]` (valores definitivos `def`). Si quieres exportar el escrutinio principal de un JSON (por ejemplo, la foto final del 29N `11-26`), añade `--use-current` (y `--source pro` si aún son provisionales).
-- El script valida que los escaños sumen **350**, genera `data/static/historico/<MM-AA>.json` y actualiza `data/static/historico/index.json`.
+- **`07-23` (23J 2023):** lee `escrutinioAnt` de la muestra oficial 29N (`data/samples/29n/`). Si colocas los ficheros `.DAT` descomprimidos de Infoelectoral en `data/raw/infoelectoral/02202307_MUNI/` (`03022307.DAT`, `05022307.DAT`, `06022307.DAT`, `07022307.DAT`), calcula automáticamente la evolución `reconstruida_municipal`; si no existen, marca `origen: "no_disponible"`.
+- **`11-19`, `04-19`, `06-16`, `12-15`, `11-11`:** lee los `.DAT` oficiales (`03`, `05`, `06`, `07`, `08`) desde `data/raw/infoelectoral/02AAAAMM_MUNI/` (descargándolos automáticamente del mirror público de Infoelectoral si no están en local) y reconstruye la serie de evolución con los votos reales de los ~8.131 municipios ordenados por tamaño de escrutinio (con retraso horario de Canarias) + D'Hondt por provincia.
+- Opciones útiles:
+  - `npm run data:historico -- --offline` (no descarga nada; falla si falta algún `.DAT` en `data/raw/infoelectoral/`).
+  - `npm run data:historico -- --only 11-19` (regenera solo una convocatoria más `index.json` y `linajes.json`).
+- Los ficheros crudos de `data/raw/` están ignorados en `.gitignore`: solo se versionan los JSON normalizados en `data/static/historico/`.
 
-### Opción B: desde el área de descargas de Infoelectoral (`2019N`, `2019A`, `2016`…)
+### Añadir una convocatoria nueva (p. ej. `2008` o `11-26` tras el 29N)
 
-Cloudflare bloquea la descarga automatizada en Infoelectoral, así que el ZIP se descarga a mano:
-
-1. Entra en <https://infoelectoral.interior.gob.es/es/elecciones-celebradas/area-de-descargas/>.
-2. Descarga `02AAAAMM_MUNI.zip` (el prefijo `02` corresponde a Congreso; por ejemplo `02201911_MUNI.zip` para noviembre de 2019).
-3. Guárdalo en `data/raw/infoelectoral/` (no hace falta subir los ZIP crudos si pesan demasiado; solo el JSON normalizado en `data/static/historico/`).
-4. Convierte los ficheros de ancho fijo (`03` candidaturas, `07` totales por circunscripción y `08` votos por candidatura, formato documentado en el paquete R `infoelectoral`) al mismo esquema de `data/static/historico/07-23.json` y añade la entrada a `data/static/historico/index.json`.
-
-### Comprobación tras añadir una convocatoria
-
-- Verifica que el fichero existe en `data/static/historico/<MM-AA>.json` y figura en `index.json`.
-- Comprueba que la suma de escaños nacionales y la suma de `escanos` en las 52 circunscripciones dan `350`.
-- Ejecuta `npm test` y `npm run build`.
+1. Añade la entrada en `CONVOCATORIAS` dentro de `scripts/build-historico.mjs` (y sus mapeos en `LINAJES_BASE` si hay alguna marca histórica nueva).
+2. Ejecuta `npm run data:historico`. El script valida automáticamente **52 circunscripciones**, **350 escaños exactos** y que todos los `partidoId` tengan linaje en `linajes.json`.
+3. Ejecuta `npm test` y `npm run build` (`src/lib/historico/loader.test.ts` valida el esquema Zod, los 350 escaños, el cuadre al 100 % de las series de evolución y el endpoint `/api/historico/[convocatoria]`).
 
 ---
 

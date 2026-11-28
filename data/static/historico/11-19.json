@@ -1,0 +1,1259 @@
+{
+  "id": "11-19",
+  "fecha": "2019-11-10",
+  "titulo": "Generales 10N 2019",
+  "fuente": "Ministerio del Interior",
+  "totalEscanos": 350,
+  "totales": {
+    "censo": 37001379,
+    "mesas": 59555,
+    "votosValidos": 24258228,
+    "votosBlancos": 217227,
+    "votosNulos": 249487,
+    "votosCandidaturas": 24041001,
+    "abstencion": 12493664,
+    "participacion": 66.23
+  },
+  "partidos": [
+    {
+      "partidoId": "psoe",
+      "votos": 6792199,
+      "porcentaje": 28,
+      "escanos": 120
+    },
+    {
+      "partidoId": "pp",
+      "votos": 5047040,
+      "porcentaje": 20.81,
+      "escanos": 89
+    },
+    {
+      "partidoId": "vox",
+      "votos": 3656979,
+      "porcentaje": 15.08,
+      "escanos": 52
+    },
+    {
+      "partidoId": "up",
+      "votos": 3119364,
+      "porcentaje": 12.86,
+      "escanos": 35
+    },
+    {
+      "partidoId": "erc",
+      "votos": 880734,
+      "porcentaje": 3.63,
+      "escanos": 13
+    },
+    {
+      "partidoId": "cs",
+      "votos": 1650318,
+      "porcentaje": 6.8,
+      "escanos": 10
+    },
+    {
+      "partidoId": "junts",
+      "votos": 530225,
+      "porcentaje": 2.19,
+      "escanos": 8
+    },
+    {
+      "partidoId": "pnv",
+      "votos": 379002,
+      "porcentaje": 1.56,
+      "escanos": 6
+    },
+    {
+      "partidoId": "bildu",
+      "votos": 277621,
+      "porcentaje": 1.14,
+      "escanos": 5
+    },
+    {
+      "partidoId": "mas-pais",
+      "votos": 406019,
+      "porcentaje": 1.67,
+      "escanos": 2
+    },
+    {
+      "partidoId": "cup",
+      "votos": 246971,
+      "porcentaje": 1.02,
+      "escanos": 2
+    },
+    {
+      "partidoId": "cca",
+      "votos": 124289,
+      "porcentaje": 0.51,
+      "escanos": 2
+    },
+    {
+      "partidoId": "na-plus",
+      "votos": 99078,
+      "porcentaje": 0.41,
+      "escanos": 2
+    },
+    {
+      "partidoId": "compromis",
+      "votos": 176287,
+      "porcentaje": 0.73,
+      "escanos": 1
+    },
+    {
+      "partidoId": "bng",
+      "votos": 120456,
+      "porcentaje": 0.5,
+      "escanos": 1
+    },
+    {
+      "partidoId": "prc",
+      "votos": 68830,
+      "porcentaje": 0.28,
+      "escanos": 1
+    },
+    {
+      "partidoId": "teruel-existe",
+      "votos": 19761,
+      "porcentaje": 0.08,
+      "escanos": 1
+    },
+    {
+      "partidoId": "pacma",
+      "votos": 228856,
+      "porcentaje": 0.94,
+      "escanos": 0
+    },
+    {
+      "partidoId": "recortes-cero",
+      "votos": 35042,
+      "porcentaje": 0.14,
+      "escanos": 0
+    },
+    {
+      "partidoId": "pum-j",
+      "votos": 27272,
+      "porcentaje": 0.11,
+      "escanos": 0
+    }
+  ],
+  "circunscripciones": [
+    {
+      "ambitoId": "000000000000000000000082",
+      "codigo": "01",
+      "nombre": "ARABA/ÁLAVA",
+      "escanosEnJuego": 4,
+      "escanos": {
+        "up": 1,
+        "bildu": 1,
+        "psoe": 1,
+        "pnv": 1
+      },
+      "ganador": "pnv"
+    },
+    {
+      "ambitoId": "0000000000000000000000e6",
+      "codigo": "02",
+      "nombre": "ALBACETE",
+      "escanosEnJuego": 4,
+      "escanos": {
+        "vox": 1,
+        "pp": 1,
+        "psoe": 2
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "00000000000000000000014a",
+      "codigo": "03",
+      "nombre": "ALACANT/ALICANTE",
+      "escanosEnJuego": 12,
+      "escanos": {
+        "cs": 1,
+        "pp": 3,
+        "up": 1,
+        "vox": 3,
+        "psoe": 4
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "0000000000000000000001ae",
+      "codigo": "04",
+      "nombre": "ALMERÍA",
+      "escanosEnJuego": 6,
+      "escanos": {
+        "psoe": 2,
+        "vox": 2,
+        "pp": 2
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "000000000000000000000212",
+      "codigo": "05",
+      "nombre": "ÁVILA",
+      "escanosEnJuego": 3,
+      "escanos": {
+        "psoe": 1,
+        "vox": 1,
+        "pp": 1
+      },
+      "ganador": "pp"
+    },
+    {
+      "ambitoId": "000000000000000000000276",
+      "codigo": "06",
+      "nombre": "BADAJOZ",
+      "escanosEnJuego": 6,
+      "escanos": {
+        "pp": 2,
+        "vox": 1,
+        "psoe": 3
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "0000000000000000000002da",
+      "codigo": "07",
+      "nombre": "ILLES BALEARS",
+      "escanosEnJuego": 8,
+      "escanos": {
+        "up": 2,
+        "psoe": 2,
+        "vox": 2,
+        "pp": 2
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "00000000000000000000033e",
+      "codigo": "08",
+      "nombre": "BARCELONA",
+      "escanosEnJuego": 32,
+      "escanos": {
+        "vox": 2,
+        "pp": 2,
+        "cup": 2,
+        "up": 5,
+        "psoe": 8,
+        "cs": 2,
+        "junts": 4,
+        "erc": 7
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "0000000000000000000003a2",
+      "codigo": "09",
+      "nombre": "BURGOS",
+      "escanosEnJuego": 4,
+      "escanos": {
+        "pp": 2,
+        "psoe": 2
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "000000000000000000000406",
+      "codigo": "10",
+      "nombre": "CÁCERES",
+      "escanosEnJuego": 4,
+      "escanos": {
+        "vox": 1,
+        "pp": 1,
+        "psoe": 2
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "00000000000000000000046a",
+      "codigo": "11",
+      "nombre": "CÁDIZ",
+      "escanosEnJuego": 9,
+      "escanos": {
+        "pp": 2,
+        "up": 1,
+        "psoe": 3,
+        "cs": 1,
+        "vox": 2
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "0000000000000000000004ce",
+      "codigo": "12",
+      "nombre": "CASTELLÓ/CASTELLÓN",
+      "escanosEnJuego": 5,
+      "escanos": {
+        "up": 1,
+        "vox": 1,
+        "pp": 1,
+        "psoe": 2
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "000000000000000000000532",
+      "codigo": "13",
+      "nombre": "CIUDAD REAL",
+      "escanosEnJuego": 5,
+      "escanos": {
+        "pp": 2,
+        "psoe": 2,
+        "vox": 1
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "000000000000000000000596",
+      "codigo": "14",
+      "nombre": "CÓRDOBA",
+      "escanosEnJuego": 6,
+      "escanos": {
+        "pp": 2,
+        "psoe": 2,
+        "vox": 1,
+        "up": 1
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "0000000000000000000005fa",
+      "codigo": "15",
+      "nombre": "A CORUÑA",
+      "escanosEnJuego": 8,
+      "escanos": {
+        "bng": 1,
+        "up": 1,
+        "psoe": 3,
+        "pp": 3
+      },
+      "ganador": "pp"
+    },
+    {
+      "ambitoId": "00000000000000000000065e",
+      "codigo": "16",
+      "nombre": "CUENCA",
+      "escanosEnJuego": 3,
+      "escanos": {
+        "psoe": 2,
+        "pp": 1
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "0000000000000000000006c2",
+      "codigo": "17",
+      "nombre": "GIRONA",
+      "escanosEnJuego": 6,
+      "escanos": {
+        "junts": 2,
+        "psoe": 1,
+        "up": 1,
+        "erc": 2
+      },
+      "ganador": "erc"
+    },
+    {
+      "ambitoId": "000000000000000000000726",
+      "codigo": "18",
+      "nombre": "GRANADA",
+      "escanosEnJuego": 7,
+      "escanos": {
+        "psoe": 3,
+        "up": 1,
+        "vox": 1,
+        "pp": 2
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "00000000000000000000078a",
+      "codigo": "19",
+      "nombre": "GUADALAJARA",
+      "escanosEnJuego": 3,
+      "escanos": {
+        "psoe": 1,
+        "vox": 1,
+        "pp": 1
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "0000000000000000000007ee",
+      "codigo": "20",
+      "nombre": "GIPUZKOA",
+      "escanosEnJuego": 6,
+      "escanos": {
+        "pnv": 2,
+        "up": 1,
+        "bildu": 2,
+        "psoe": 1
+      },
+      "ganador": "pnv"
+    },
+    {
+      "ambitoId": "000000000000000000000852",
+      "codigo": "21",
+      "nombre": "HUELVA",
+      "escanosEnJuego": 5,
+      "escanos": {
+        "vox": 1,
+        "pp": 1,
+        "psoe": 3
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "0000000000000000000008b6",
+      "codigo": "22",
+      "nombre": "HUESCA",
+      "escanosEnJuego": 3,
+      "escanos": {
+        "pp": 1,
+        "psoe": 2
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "00000000000000000000091a",
+      "codigo": "23",
+      "nombre": "JAÉN",
+      "escanosEnJuego": 5,
+      "escanos": {
+        "pp": 1,
+        "vox": 1,
+        "psoe": 3
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "00000000000000000000097e",
+      "codigo": "24",
+      "nombre": "LEÓN",
+      "escanosEnJuego": 4,
+      "escanos": {
+        "psoe": 2,
+        "pp": 1,
+        "vox": 1
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "0000000000000000000009e2",
+      "codigo": "25",
+      "nombre": "LLEIDA",
+      "escanosEnJuego": 4,
+      "escanos": {
+        "junts": 1,
+        "erc": 2,
+        "psoe": 1
+      },
+      "ganador": "erc"
+    },
+    {
+      "ambitoId": "000000000000000000000a46",
+      "codigo": "26",
+      "nombre": "LA RIOJA",
+      "escanosEnJuego": 4,
+      "escanos": {
+        "psoe": 2,
+        "pp": 2
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "000000000000000000000aaa",
+      "codigo": "27",
+      "nombre": "LUGO",
+      "escanosEnJuego": 4,
+      "escanos": {
+        "pp": 2,
+        "psoe": 2
+      },
+      "ganador": "pp"
+    },
+    {
+      "ambitoId": "000000000000000000000b0e",
+      "codigo": "28",
+      "nombre": "MADRID",
+      "escanosEnJuego": 37,
+      "escanos": {
+        "vox": 7,
+        "pp": 10,
+        "cs": 3,
+        "psoe": 10,
+        "mas-pais": 2,
+        "up": 5
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "000000000000000000000b72",
+      "codigo": "29",
+      "nombre": "MÁLAGA",
+      "escanosEnJuego": 11,
+      "escanos": {
+        "cs": 1,
+        "up": 1,
+        "vox": 2,
+        "pp": 3,
+        "psoe": 4
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "000000000000000000000bd6",
+      "codigo": "30",
+      "nombre": "MURCIA",
+      "escanosEnJuego": 10,
+      "escanos": {
+        "vox": 3,
+        "pp": 3,
+        "psoe": 3,
+        "up": 1
+      },
+      "ganador": "vox"
+    },
+    {
+      "ambitoId": "000000000000000000000c3a",
+      "codigo": "31",
+      "nombre": "NAVARRA",
+      "escanosEnJuego": 5,
+      "escanos": {
+        "bildu": 1,
+        "psoe": 1,
+        "up": 1,
+        "na-plus": 2
+      },
+      "ganador": "na-plus"
+    },
+    {
+      "ambitoId": "000000000000000000000c9e",
+      "codigo": "32",
+      "nombre": "OURENSE",
+      "escanosEnJuego": 4,
+      "escanos": {
+        "pp": 2,
+        "psoe": 2
+      },
+      "ganador": "pp"
+    },
+    {
+      "ambitoId": "000000000000000000000d02",
+      "codigo": "33",
+      "nombre": "ASTURIAS",
+      "escanosEnJuego": 7,
+      "escanos": {
+        "pp": 2,
+        "up": 1,
+        "vox": 1,
+        "psoe": 3
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "000000000000000000000d66",
+      "codigo": "34",
+      "nombre": "PALENCIA",
+      "escanosEnJuego": 3,
+      "escanos": {
+        "pp": 2,
+        "psoe": 1
+      },
+      "ganador": "pp"
+    },
+    {
+      "ambitoId": "000000000000000000000dca",
+      "codigo": "35",
+      "nombre": "LAS PALMAS",
+      "escanosEnJuego": 8,
+      "escanos": {
+        "psoe": 3,
+        "vox": 1,
+        "cca": 1,
+        "up": 1,
+        "pp": 2
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "000000000000000000000e2e",
+      "codigo": "36",
+      "nombre": "PONTEVEDRA",
+      "escanosEnJuego": 7,
+      "escanos": {
+        "up": 1,
+        "psoe": 3,
+        "pp": 3
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "000000000000000000000e92",
+      "codigo": "37",
+      "nombre": "SALAMANCA",
+      "escanosEnJuego": 4,
+      "escanos": {
+        "pp": 2,
+        "vox": 1,
+        "psoe": 1
+      },
+      "ganador": "pp"
+    },
+    {
+      "ambitoId": "000000000000000000000ef6",
+      "codigo": "38",
+      "nombre": "SANTA CRUZ DE TENERIFE",
+      "escanosEnJuego": 7,
+      "escanos": {
+        "cca": 1,
+        "pp": 2,
+        "psoe": 2,
+        "up": 1,
+        "vox": 1
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "000000000000000000000f5a",
+      "codigo": "39",
+      "nombre": "CANTABRIA",
+      "escanosEnJuego": 5,
+      "escanos": {
+        "prc": 1,
+        "pp": 2,
+        "psoe": 1,
+        "vox": 1
+      },
+      "ganador": "pp"
+    },
+    {
+      "ambitoId": "000000000000000000000fbe",
+      "codigo": "40",
+      "nombre": "SEGOVIA",
+      "escanosEnJuego": 3,
+      "escanos": {
+        "psoe": 1,
+        "vox": 1,
+        "pp": 1
+      },
+      "ganador": "pp"
+    },
+    {
+      "ambitoId": "000000000000000000001022",
+      "codigo": "41",
+      "nombre": "SEVILLA",
+      "escanosEnJuego": 12,
+      "escanos": {
+        "cs": 1,
+        "psoe": 5,
+        "vox": 2,
+        "up": 2,
+        "pp": 2
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "000000000000000000001086",
+      "codigo": "42",
+      "nombre": "SORIA",
+      "escanosEnJuego": 2,
+      "escanos": {
+        "pp": 1,
+        "psoe": 1
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "0000000000000000000010ea",
+      "codigo": "43",
+      "nombre": "TARRAGONA",
+      "escanosEnJuego": 6,
+      "escanos": {
+        "junts": 1,
+        "erc": 2,
+        "up": 1,
+        "psoe": 2
+      },
+      "ganador": "erc"
+    },
+    {
+      "ambitoId": "00000000000000000000114e",
+      "codigo": "44",
+      "nombre": "TERUEL",
+      "escanosEnJuego": 3,
+      "escanos": {
+        "pp": 1,
+        "psoe": 1,
+        "teruel-existe": 1
+      },
+      "ganador": "teruel-existe"
+    },
+    {
+      "ambitoId": "0000000000000000000011b2",
+      "codigo": "45",
+      "nombre": "TOLEDO",
+      "escanosEnJuego": 6,
+      "escanos": {
+        "pp": 2,
+        "vox": 2,
+        "psoe": 2
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "000000000000000000001216",
+      "codigo": "46",
+      "nombre": "VALÈNCIA/VALENCIA",
+      "escanosEnJuego": 15,
+      "escanos": {
+        "up": 2,
+        "psoe": 4,
+        "cs": 1,
+        "pp": 4,
+        "vox": 3,
+        "compromis": 1
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "00000000000000000000127a",
+      "codigo": "47",
+      "nombre": "VALLADOLID",
+      "escanosEnJuego": 5,
+      "escanos": {
+        "psoe": 2,
+        "vox": 1,
+        "pp": 2
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "0000000000000000000012de",
+      "codigo": "48",
+      "nombre": "BIZKAIA",
+      "escanosEnJuego": 8,
+      "escanos": {
+        "pp": 1,
+        "pnv": 3,
+        "bildu": 1,
+        "psoe": 2,
+        "up": 1
+      },
+      "ganador": "pnv"
+    },
+    {
+      "ambitoId": "000000000000000000001342",
+      "codigo": "49",
+      "nombre": "ZAMORA",
+      "escanosEnJuego": 3,
+      "escanos": {
+        "pp": 1,
+        "psoe": 1,
+        "vox": 1
+      },
+      "ganador": "pp"
+    },
+    {
+      "ambitoId": "0000000000000000000013a6",
+      "codigo": "50",
+      "nombre": "ZARAGOZA",
+      "escanosEnJuego": 7,
+      "escanos": {
+        "up": 1,
+        "vox": 1,
+        "pp": 2,
+        "psoe": 3
+      },
+      "ganador": "psoe"
+    },
+    {
+      "ambitoId": "00000000000000000000140a",
+      "codigo": "51",
+      "nombre": "CEUTA",
+      "escanosEnJuego": 1,
+      "escanos": {
+        "vox": 1
+      },
+      "ganador": "vox"
+    },
+    {
+      "ambitoId": "00000000000000000000146e",
+      "codigo": "52",
+      "nombre": "MELILLA",
+      "escanosEnJuego": 1,
+      "escanos": {
+        "pp": 1
+      },
+      "ganador": "pp"
+    }
+  ],
+  "evolucion": {
+    "origen": "reconstruida_municipal",
+    "notaMetodologica": "Serie reconstruida con los votos reales de los municipios oficiales (Ministerio del Interior) ordenados por tamaño de escrutinio (municipios pequeños primero, capitales al final y retraso horario de Canarias) aplicando D'Hondt por provincia. El cierre al 100 % coincide exactamente con el resultado oficial definitivo.",
+    "puntos": [
+      {
+        "porcEscrutado": 5,
+        "escanos": {
+          "psoe": 113,
+          "pp": 88,
+          "vox": 39,
+          "up": 20,
+          "erc": 19,
+          "cs": 4,
+          "junts": 17,
+          "pnv": 9,
+          "bildu": 9,
+          "cca": 0,
+          "cup": 5,
+          "mas-pais": 1,
+          "na-plus": 2,
+          "bng": 2,
+          "compromis": 2,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 1
+        }
+      },
+      {
+        "porcEscrutado": 10,
+        "escanos": {
+          "psoe": 115,
+          "pp": 85,
+          "vox": 43,
+          "up": 24,
+          "erc": 18,
+          "cs": 4,
+          "junts": 14,
+          "pnv": 9,
+          "bildu": 8,
+          "cca": 0,
+          "cup": 4,
+          "mas-pais": 1,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 2,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 1
+        }
+      },
+      {
+        "porcEscrutado": 15,
+        "escanos": {
+          "psoe": 112,
+          "pp": 85,
+          "vox": 47,
+          "up": 24,
+          "erc": 18,
+          "cs": 6,
+          "junts": 13,
+          "pnv": 8,
+          "bildu": 8,
+          "cca": 0,
+          "cup": 4,
+          "mas-pais": 1,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 2,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 0
+        }
+      },
+      {
+        "porcEscrutado": 20,
+        "escanos": {
+          "psoe": 112,
+          "pp": 81,
+          "vox": 50,
+          "up": 29,
+          "erc": 17,
+          "cs": 6,
+          "junts": 12,
+          "pnv": 8,
+          "bildu": 7,
+          "cca": 0,
+          "cup": 4,
+          "mas-pais": 1,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 1,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 0
+        }
+      },
+      {
+        "porcEscrutado": 25,
+        "escanos": {
+          "psoe": 114,
+          "pp": 80,
+          "vox": 52,
+          "up": 28,
+          "erc": 17,
+          "cs": 6,
+          "junts": 11,
+          "pnv": 8,
+          "bildu": 6,
+          "cca": 0,
+          "cup": 4,
+          "mas-pais": 1,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 1,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 0
+        }
+      },
+      {
+        "porcEscrutado": 30,
+        "escanos": {
+          "psoe": 113,
+          "pp": 82,
+          "vox": 53,
+          "up": 28,
+          "erc": 16,
+          "cs": 6,
+          "junts": 11,
+          "pnv": 8,
+          "bildu": 6,
+          "cca": 0,
+          "cup": 3,
+          "mas-pais": 1,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 1,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 0
+        }
+      },
+      {
+        "porcEscrutado": 35,
+        "escanos": {
+          "psoe": 113,
+          "pp": 81,
+          "vox": 54,
+          "up": 28,
+          "erc": 16,
+          "cs": 7,
+          "junts": 11,
+          "pnv": 8,
+          "bildu": 6,
+          "cca": 0,
+          "cup": 2,
+          "mas-pais": 1,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 1,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 0
+        }
+      },
+      {
+        "porcEscrutado": 40,
+        "escanos": {
+          "psoe": 112,
+          "pp": 81,
+          "vox": 53,
+          "up": 30,
+          "erc": 16,
+          "cs": 8,
+          "junts": 10,
+          "pnv": 8,
+          "bildu": 6,
+          "cca": 0,
+          "cup": 2,
+          "mas-pais": 1,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 1,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 0
+        }
+      },
+      {
+        "porcEscrutado": 45,
+        "escanos": {
+          "psoe": 115,
+          "pp": 81,
+          "vox": 54,
+          "up": 30,
+          "erc": 15,
+          "cs": 9,
+          "junts": 10,
+          "pnv": 8,
+          "bildu": 6,
+          "cca": 4,
+          "cup": 2,
+          "mas-pais": 1,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 1,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 0
+        }
+      },
+      {
+        "porcEscrutado": 50,
+        "escanos": {
+          "psoe": 121,
+          "pp": 81,
+          "vox": 54,
+          "up": 30,
+          "erc": 15,
+          "cs": 10,
+          "junts": 9,
+          "pnv": 8,
+          "bildu": 6,
+          "cca": 4,
+          "cup": 2,
+          "mas-pais": 2,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 1,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 0
+        }
+      },
+      {
+        "porcEscrutado": 55,
+        "escanos": {
+          "psoe": 120,
+          "pp": 82,
+          "vox": 55,
+          "up": 31,
+          "erc": 15,
+          "cs": 10,
+          "junts": 9,
+          "pnv": 8,
+          "bildu": 6,
+          "cca": 4,
+          "cup": 2,
+          "mas-pais": 2,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 1,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 0
+        }
+      },
+      {
+        "porcEscrutado": 60,
+        "escanos": {
+          "psoe": 123,
+          "pp": 84,
+          "vox": 55,
+          "up": 31,
+          "erc": 14,
+          "cs": 10,
+          "junts": 8,
+          "pnv": 8,
+          "bildu": 5,
+          "cca": 2,
+          "cup": 2,
+          "mas-pais": 2,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 1,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 0
+        }
+      },
+      {
+        "porcEscrutado": 65,
+        "escanos": {
+          "psoe": 123,
+          "pp": 84,
+          "vox": 54,
+          "up": 33,
+          "erc": 14,
+          "cs": 10,
+          "junts": 8,
+          "pnv": 8,
+          "bildu": 5,
+          "cca": 1,
+          "cup": 2,
+          "mas-pais": 2,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 1,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 0
+        }
+      },
+      {
+        "porcEscrutado": 70,
+        "escanos": {
+          "psoe": 124,
+          "pp": 83,
+          "vox": 55,
+          "up": 33,
+          "erc": 13,
+          "cs": 10,
+          "junts": 8,
+          "pnv": 8,
+          "bildu": 5,
+          "cca": 2,
+          "cup": 2,
+          "mas-pais": 1,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 1,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 0
+        }
+      },
+      {
+        "porcEscrutado": 75,
+        "escanos": {
+          "psoe": 125,
+          "pp": 83,
+          "vox": 54,
+          "up": 34,
+          "erc": 13,
+          "cs": 10,
+          "junts": 8,
+          "pnv": 7,
+          "bildu": 5,
+          "cca": 2,
+          "cup": 2,
+          "mas-pais": 1,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 1,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 0
+        }
+      },
+      {
+        "porcEscrutado": 80,
+        "escanos": {
+          "psoe": 122,
+          "pp": 85,
+          "vox": 55,
+          "up": 34,
+          "erc": 13,
+          "cs": 10,
+          "junts": 8,
+          "pnv": 7,
+          "bildu": 5,
+          "cca": 2,
+          "cup": 2,
+          "mas-pais": 1,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 1,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 0
+        }
+      },
+      {
+        "porcEscrutado": 85,
+        "escanos": {
+          "psoe": 122,
+          "pp": 86,
+          "vox": 53,
+          "up": 35,
+          "erc": 13,
+          "cs": 10,
+          "junts": 8,
+          "pnv": 7,
+          "bildu": 5,
+          "cca": 2,
+          "cup": 2,
+          "mas-pais": 1,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 1,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 0
+        }
+      },
+      {
+        "porcEscrutado": 90,
+        "escanos": {
+          "psoe": 121,
+          "pp": 87,
+          "vox": 53,
+          "up": 35,
+          "erc": 13,
+          "cs": 10,
+          "junts": 8,
+          "pnv": 7,
+          "bildu": 5,
+          "cca": 2,
+          "cup": 2,
+          "mas-pais": 1,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 1,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 0
+        }
+      },
+      {
+        "porcEscrutado": 95,
+        "escanos": {
+          "psoe": 120,
+          "pp": 88,
+          "vox": 52,
+          "up": 35,
+          "erc": 13,
+          "cs": 10,
+          "junts": 8,
+          "pnv": 7,
+          "bildu": 5,
+          "cca": 2,
+          "cup": 2,
+          "mas-pais": 2,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 1,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 0
+        }
+      },
+      {
+        "porcEscrutado": 100,
+        "escanos": {
+          "psoe": 120,
+          "pp": 89,
+          "vox": 52,
+          "up": 35,
+          "erc": 13,
+          "cs": 10,
+          "junts": 8,
+          "pnv": 6,
+          "bildu": 5,
+          "cca": 2,
+          "cup": 2,
+          "mas-pais": 2,
+          "na-plus": 2,
+          "bng": 1,
+          "compromis": 1,
+          "prc": 1,
+          "teruel-existe": 1,
+          "mes-balears": 0
+        }
+      }
+    ]
+  },
+  "anterior": "04-19"
+}

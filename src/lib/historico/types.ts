@@ -29,6 +29,11 @@ export interface ConvocatoriaIndice {
   origenEvolucion: OrigenEvolucion;
 }
 
+/** data/static/historico/index.json */
+export interface IndiceHistorico {
+  convocatorias: ConvocatoriaIndice[];
+}
+
 // ----------------------------------------------------------------------------- linajes (rebrandings y alianzas)
 
 /**
@@ -64,6 +69,12 @@ export interface LinajePartido {
     etiquetaCorta: string;
     detalle?: string;
   };
+}
+
+/** data/static/historico/linajes.json */
+export interface CatalogoLinajes {
+  convocatoriaReferencia: IdConvocatoria;
+  partidos: Record<string, LinajePartido>;
 }
 
 // ----------------------------------------------------------------------------- resultado de una convocatoria
