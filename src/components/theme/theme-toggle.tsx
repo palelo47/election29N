@@ -12,7 +12,7 @@ export function ThemeToggle() {
       onClick={() => fijarTema(siguiente)}
       aria-label={`Cambiar a tema ${siguiente}`}
       title={`Cambiar a tema ${siguiente}`}
-      className="inline-flex size-9 items-center justify-center rounded-md text-ink-muted hover:bg-surface-2 hover:text-ink"
+      className="inline-flex size-11 items-center justify-center rounded-md sm:size-9 text-ink-muted hover:bg-surface-2 hover:text-ink"
     >
       {/* Luna en claro, sol en oscuro. suppressHydrationWarning: en el servidor siempre es "claro". */}
       <svg

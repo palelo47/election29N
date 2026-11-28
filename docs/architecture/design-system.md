@@ -282,3 +282,15 @@ Se activa con `?pantalla=1` o con el botón. Sin controles ni navegación:
 - **URL compartible:** `?si=PSOE,FA&no=PP,VOX&abs=JUNTS&origen=2023&pantalla=1`, con las siglas de `SIGLAS_URL`. Las desconocidas se ignoran (PM-02).
 - **En directo**, si cambian los escaños, la selección se mantiene y el medidor se recalcula. Un partido que se queda sin escaños sigue en la lista con 0.
 - La accesibilidad del medidor es un `aria-label` con síes, noes y abstenciones; la lista de partidos es la alternativa en texto.
+
+## Móvil (HT-07)
+
+Todo se diseña primero a **390 px**. Estas reglas las comprueba `e2e/movil.spec.ts` en todas las rutas y en los dos temas:
+
+- **Sin desplazamiento horizontal de la página.** Las tablas anchas van dentro de su propio contenedor con `overflow-x-auto`, o pasan a fichas apiladas en móvil (como los umbrales de /estado).
+- **Objetivos táctiles de 44 px como mínimo** (`min-h-11` o `size-11`): pestañas, marca y botón de tema de la cabecera, `Boton` normal y filas interactivas. Desde `sm` pueden bajar a 36 px (`sm:min-h-9`), donde se usa ratón. Solo las acciones secundarias en listas densas usan `Boton tamano="sm"` (36 px) también en móvil.
+- **Cabecera:** marca y botón de tema arriba. Debajo, **una columna por sección** (`gridTemplateColumns: repeat(n, 1fr)`), para que las pestañas llenen la fila aunque cambie el número de secciones.
+- **Campos de texto a 16 px**, para que iOS no haga zoom al enfocar (`CampoTexto`).
+- **Gráficos y mapa:** sin zoom ni arrastre (`roam: false`), para que el dedo siga desplazando la página. Cada uno tiene su vista en tabla.
+- **Modales:** en móvil son hojas inferiores (máximo 85 % del alto, con asa) sobre `bg-scrim`.
+- Para auditar a mano: `npm run start:mock` y abre las rutas en el modo de dispositivo del navegador a 390 × 844.
