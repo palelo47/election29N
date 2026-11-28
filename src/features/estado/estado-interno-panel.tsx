@@ -207,10 +207,10 @@ export function EstadoInternoPanel() {
                   <td className="py-3 pr-4 font-medium">{item.servicio}</td>
                   <td className="py-3 pr-4">{item.metrica}</td>
                   <td className="py-3 pr-4 tabular-nums">{item.limiteMensual}</td>
-                  <td className="py-3 pr-4 font-medium text-warning-ink tabular-nums">
+                  <td className="whitespace-nowrap py-3 pr-4 font-medium text-warning-ink tabular-nums">
                     {item.umbralAvisoPct} %
                   </td>
-                  <td className="py-3 pr-4 font-semibold text-critical-ink tabular-nums">
+                  <td className="whitespace-nowrap py-3 pr-4 font-semibold text-critical-ink tabular-nums">
                     {item.umbralCriticoPct} %
                   </td>
                   <td className="py-3 text-xs text-ink-muted">
