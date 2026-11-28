@@ -29,13 +29,19 @@ export interface PorraDetalleAdmin {
   participaciones: Participacion[];
 }
 
-function toResumen(porra: Porra, participantes: number, nowMs: number): PorraResumenAdmin {
+function toResumen(
+  porra: Porra,
+  participantes: number,
+  nowMs: number,
+  finalizada = false,
+): PorraResumenAdmin {
   return {
     id: porra.id,
     nombre: porra.nombre,
     tipo: porra.tipo,
     cierre: porra.cierre,
     abierta: porraAbierta(porra, new Date(nowMs)),
+    finalizada,
     participantes,
     creadaEn: porra.creadaEn,
   };
@@ -62,12 +68,13 @@ export async function listPorrasAdmin(deps: AdminPorrasDeps = {}): Promise<Porra
 
   const items = await Promise.all(
     ids.map(async (id) => {
-      const [porra, count] = await Promise.all([
+      const [porra, count, final] = await Promise.all([
         readPorra(kv, id),
         kv.hlen(CLAVES_PORRAS.participaciones(id)),
+        kv.get(CLAVES_PORRAS.final(id)),
       ]);
       if (!porra) return null;
-      return toResumen(porra, count, nowMs);
+      return toResumen(porra, count, nowMs, final !== null);
     }),
   );
 
@@ -188,7 +195,18 @@ export async function updatePorraAdmin(
     return { ok: false, status: 404, error: "Porra no encontrada." };
   }
 
-  const participantes = await kv.hlen(CLAVES_PORRAS.participaciones(id));
+  const [participantes, final] = await Promise.all([
+    kv.hlen(CLAVES_PORRAS.participaciones(id)),
+    kv.get(CLAVES_PORRAS.final(id)),
+  ]);
+  const finalizada = final !== null;
+  if (finalizada && parsed.data.cerradaManualmente === false) {
+    return {
+      ok: false,
+      status: 409,
+      error: "Una porra finalizada no se puede volver a abrir.",
+    };
+  }
   if (parsed.data.tipo !== undefined && parsed.data.tipo !== existing.tipo && participantes > 0) {
     return {
       ok: false,
@@ -213,7 +231,7 @@ export async function updatePorraAdmin(
     ok: true,
     status: 200,
     porra: updated,
-    resumen: toResumen(updated, participantes, nowMs),
+    resumen: toResumen(updated, participantes, nowMs, finalizada),
   };
 }
 
@@ -231,7 +249,7 @@ export async function deletePorraAdmin(
   }
 
   await Promise.all([
-    kv.del(CLAVES_PORRAS.porra(id), CLAVES_PORRAS.participaciones(id)),
+    kv.del(CLAVES_PORRAS.porra(id), CLAVES_PORRAS.participaciones(id), CLAVES_PORRAS.final(id)),
     kv.zrem(CLAVES_PORRAS.indice, id),
   ]);
 
