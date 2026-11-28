@@ -1,3 +1,4 @@
+import { MapaProvinciasLive } from "@/features/mapa";
 import { LiveEscrutinioPanel } from "@/features/pactometro/live-escrutinio-panel";
 
 export default function PactometroPage() {
@@ -11,6 +12,7 @@ export default function PactometroPage() {
         </p>
       </div>
       <LiveEscrutinioPanel />
+      <MapaProvinciasLive />
     </section>
   );
 }
