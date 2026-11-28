@@ -8,3 +8,4 @@ export { Boton, type VarianteBoton } from "./boton";
 export { CampoTexto } from "./campo-texto";
 export { FilaEscanos } from "./fila-escanos";
 export { ContadorReparto } from "./contador-reparto";
+export { Dialogo } from "./dialogo";

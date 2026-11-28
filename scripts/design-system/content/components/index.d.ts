@@ -183,3 +183,14 @@ export declare function ordenarIdeologicamente<T>(
   agrupacionDe: (item: T) => string,
 ): T[];
 export declare const ORDEN_IDEOLOGICO_29N: readonly { agrupacion: string; siglas: string }[];
+
+export interface DialogoProps {
+  abierto: boolean;
+  /** Se llama al cerrar con el botón, con Esc o pulsando fuera. */
+  onCerrar: () => void;
+  titulo: ReactNode;
+  subtitulo?: ReactNode;
+  children: ReactNode;
+}
+/** Diálogo modal: hoja inferior en móvil, ventana centrada desde 640 px. */
+export declare function Dialogo(props: DialogoProps): JSX.Element;

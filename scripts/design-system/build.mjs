@@ -38,6 +38,7 @@ const COMPONENTES = [
   "CampoTexto",
   "FilaEscanos",
   "ContadorReparto",
+  "Dialogo",
   "Cargando",
   "EstadoError",
   "EstadoVacio",

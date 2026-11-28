@@ -7,7 +7,12 @@ import {
   rawPartidosColorAgrupSchema,
   rawScopeDataResponseSchema,
 } from "@/lib/sources";
-import { cabeceraDesdeResumen, circunscripcionDesdeResultado } from "./dashboard";
+import { agrupaciones2023De } from "@/lib/partidos/equivalencias";
+import {
+  cabeceraDesdeResumen,
+  circunscripcionDesdeResultado,
+  detalleProvinciaDesdeAmbito,
+} from "./dashboard";
 import { simulateResumen } from "./simulator";
 
 function loadSample(filename: string): unknown {
@@ -113,5 +118,36 @@ describe("simulador: mismos campos que la fuente real", () => {
     const conDatos = r.circunscripciones.filter((c) => c.porcEscrutado > 0);
     expect(conDatos.length).toBeGreaterThan(0);
     for (const c of conDatos) expect(c.lider).not.toBeNull();
+  });
+});
+
+describe("detalle de provincia: comparación con 2023", () => {
+  const actual2026 = {
+    porcEscrutado: 50,
+    participacion: 64,
+    actualizadoEn: "2026-11-29T21:00:00Z",
+    partidos: [partido("1", 5000, 40, 3), partido("7", 4000, 32, 2), partido("13", 1000, 8, 0)],
+  };
+  const anterior2023 = {
+    participacion: 66,
+    partidos: [partido("2", 4800, 38, 3), partido("5", 4500, 35, 2), partido("10", 1500, 12, 1)],
+  };
+
+  it("con datos reales traduce los códigos 2026 → 2023 (PSOE 1↔2, PP 7↔5, FA 13↔SUMAR 10)", () => {
+    const d = detalleProvinciaDesdeAmbito(
+      { ...base, escanosEnJuego: 5 },
+      actual2026,
+      anterior2023,
+      agrupaciones2023De,
+    );
+    const por = Object.fromEntries(d.partidos.map((p) => [p.agrupacion, p]));
+    expect(por["1"]).toMatchObject({ escanos2023: 3, porcentaje2023: 38 });
+    expect(por["7"]).toMatchObject({ escanos2023: 2, porcentaje2023: 35 });
+    expect(por["13"]).toMatchObject({ escanos2023: 1, porcentaje2023: 12 });
+  });
+
+  it("sin traducción cruzaría mal los códigos (por eso el normalizador la pasa)", () => {
+    const d = detalleProvinciaDesdeAmbito({ ...base, escanosEnJuego: 5 }, actual2026, anterior2023);
+    expect(d.partidos.find((p) => p.agrupacion === "1")?.escanos2023).toBeNull();
   });
 });

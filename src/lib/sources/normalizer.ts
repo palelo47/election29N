@@ -4,6 +4,7 @@ import {
   circunscripcionDesdeResultado,
   detalleProvinciaDesdeAmbito,
 } from "./dashboard";
+import { agrupaciones2023De } from "@/lib/partidos/equivalencias";
 import type { RawEscrutinio, RawPartidosColorAgrup, RawScopeDataResponse } from "./schemas";
 import {
   ELECCION_A_CODIGO,
@@ -381,6 +382,8 @@ export function normalizeDetalleAmbito(
     },
     actual,
     anterior,
+    // Si la convocatoria anterior es otra (2023 frente al 29N), los códigos de agrupación cambian.
+    anterior && anterior.convocatoria !== actual.convocatoria ? agrupaciones2023De : undefined,
   );
 
   return {
