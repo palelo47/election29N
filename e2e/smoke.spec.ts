@@ -31,4 +31,26 @@ test.describe("Smoke navigation", () => {
     // Las porras no están en la navegación: se entra por /porras/<uuid> (y el admin por /porras/admin).
     await expect(nav.getByRole("link", { name: /Porra/ })).toHaveCount(0);
   });
+
+  test("/historico cambia entre convocatorias, actualiza ?eleccion= y cabe en 390 px sin scroll horizontal", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/historico");
+
+    await expect(page.getByRole("heading", { name: "Históricos", level: 1 })).toBeVisible();
+    await expect(page.getByText("La convocatoria en cifras")).toBeVisible();
+    await expect(page.getByText("PP 137 escaños")).toBeVisible();
+
+    const selector = page.getByRole("radiogroup", { name: "Convocatoria" });
+    await selector.getByRole("radio", { name: /10N\s*2019/ }).click();
+    await expect(page).toHaveURL(/\/historico\?eleccion=11-19$/);
+    await expect(page.getByText("PSOE 120 escaños")).toBeVisible();
+    await expect(page.getByText("Reconstrucción con votos municipales")).toBeVisible();
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
 });
