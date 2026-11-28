@@ -1,0 +1,54 @@
+<!-- @dsCard group="Contenedores" height=420 subtitle="Abierto: detalle de provincia" -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Dialogo</title>
+  </head>
+  <body class="bg-plane p-4">
+    <div id="root"></div>
+    <script>
+      var E = window.E29N,
+        h = React.createElement;
+      function Demo() {
+        var a = React.useState(true);
+        return h(
+          React.Fragment,
+          null,
+          h(
+            E.Boton,
+            {
+              onClick: function () {
+                a[1](true);
+              },
+            },
+            "Abrir detalle de Madrid",
+          ),
+          h(
+            E.Dialogo,
+            {
+              abierto: a[0],
+              onCerrar: function () {
+                a[1](false);
+              },
+              titulo: "Madrid",
+              subtitulo: h(E.Insignia, null, "38 escaños en juego"),
+            },
+            h(
+              "div",
+              { className: "grid grid-cols-2 gap-4" },
+              h(E.Cifra, { etiqueta: "Escrutado", valor: E.formatPorcentaje(51.6) }),
+              h(E.Cifra, {
+                etiqueta: "Participación",
+                valor: E.formatPorcentaje(69.7),
+                delta: E.formatDelta(0.4, { pct: true }),
+                detalle: "vs. 2023",
+              }),
+            ),
+          ),
+        );
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+    </script>
+  </body>
+</html>

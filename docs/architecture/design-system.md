@@ -51,6 +51,7 @@ Los gráficos de ECharts pintan en canvas y no ven las variables CSS. Obtienen e
 | `CampoTexto` | Etiqueta, campo a 16 px (sin zoom en móvil), «(opcional)», contador «12/280», ayuda y error con icono |
 | `FilaEscanos` | Color + sigla, −/+ de 44 px y campo con teclado numérico, limitado a 0…máx |
 | `ContadorReparto` | «312 de 350 escaños · Faltan 38», «Reparto completo» (con icono, en `good-ink`) o «Te pasas por 4» (con icono, en `critical-ink`) |
+| `Dialogo` | Modal sobre `bg-scrim`: hoja inferior en móvil (85 % del alto como máximo, con asa) y ventana `max-w-lg` desde 640 px. `<dialog>` nativo: foco dentro, Esc y clic fuera cierran, título como h2 |
 
 Formato (`src/lib/format.ts`): `formatNumero`, `formatPorcentaje`, `formatDelta` y `formatHora` (hora peninsular). Dan el mismo resultado en servidor y cliente, así que no causan errores de hidratación.
 
