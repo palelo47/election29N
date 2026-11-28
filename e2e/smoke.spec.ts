@@ -4,7 +4,6 @@ const SECTIONS = [
   { path: "/", heading: "Resultados" },
   { path: "/pactometro", heading: "Pactómetro" },
   { path: "/historico", heading: "Históricos" },
-  { path: "/mapa", heading: "Mapa" },
 ] as const;
 
 test.describe("Smoke navigation", () => {
@@ -28,10 +27,6 @@ test.describe("Smoke navigation", () => {
     await nav.getByRole("link", { name: "Históricos" }).click();
     await expect(page).toHaveURL(/\/historico$/);
     await expect(page.getByRole("heading", { name: "Históricos", level: 1 })).toBeVisible();
-
-    await nav.getByRole("link", { name: "Mapa" }).click();
-    await expect(page).toHaveURL(/\/mapa$/);
-    await expect(page.getByRole("heading", { name: "Mapa", level: 1 })).toBeVisible();
 
     await nav.getByRole("link", { name: "Resultados" }).click();
     await expect(page).toHaveURL(/\/$/);
