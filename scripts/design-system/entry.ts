@@ -18,3 +18,4 @@ export { SiteNav } from "@/components/site-nav";
 export { colorPartido, colorTextoSobre, contraste } from "@/lib/partidos/colores";
 export { formatNumero, formatPorcentaje, formatDelta, formatHora } from "@/lib/format";
 export { TIPOS_PORRA, escanosIniciales, sumaEscanosPorra } from "@/lib/porras/types";
+export { posicionesHemiciclo, asignarEscanos } from "@/lib/historico/hemiciclo";

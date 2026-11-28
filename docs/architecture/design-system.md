@@ -106,3 +106,49 @@ Se ven en los dos temas con el selector de tema de la página. El contrato de da
 - **Un botón primario por pantalla.** Los destructivos van en variante peligro y piden confirmación en la propia página.
 - **Formato es-ES** para números y horas (`src/lib/format.ts`).
 - **A 390 px**, sin desplazamiento horizontal y con objetivos táctiles de 44 px como mínimo.
+
+## Históricos (HI-01)
+
+Maquetas vivas con ECharts y datos de 2023, en el grupo **Pantallas · Históricos** del sistema de diseño en Claude (https://claude.ai/artifact/UEDzHaZWpPiECSjeV4MNw2): página en escritorio y a 390 px, los tres estados de la evolución y la vista en tabla.
+
+Contrato: `src/lib/historico/types.ts`. Geometría del hemiciclo: `src/lib/historico/hemiciclo.ts`. Datos y linajes: investigación HI-02 (`historico-data-sources.md`).
+
+### `/historico`
+
+De arriba abajo:
+
+1. **Título** «Históricos» y una línea de contexto.
+2. **Selector de convocatoria**: un grupo de opciones (`radiogroup`) con 6 botones, cada uno con la etiqueta corta en `secundario` («23J») y el año en seminegrita («2023»).
+   - El activo, en `ink` con texto `plane`.
+   - 3 columnas en móvil y 6 desde 640 px, sin desplazamiento horizontal.
+   - La convocatoria va en la URL (`?eleccion=07-23`) para poder compartirla.
+3. **Hemiciclo** (`Tarjeta` «Escaños en el Congreso»), en 3/5 del ancho en escritorio:
+   - **350 puntos en 8 filas**, colocados con `posicionesHemiciclo(350)`. Se reparten en cuñas con `asignarEscanos()`, siguiendo el `ordenHemiciclo` de los linajes (de izquierda a derecha).
+   - El diámetro del punto es ≈ 2,2 % del ancho (mínimo 5 px), con un borde de 1 px en el color de `surface`. Debajo, «350 · mayoría 176» en `ink-muted`.
+   - **Dos vistas** con un conmutador de dos botones: «Como en 2023» (las candidaturas tal como se presentaron, con su sigla y color de entonces) y «Agrupado como hoy» (suma por equivalencia con 2026 mediante `agruparComoHoy()`, con una frase que explica la agrupación).
+   - Una `Leyenda` con sigla y escaños, **siempre**.
+   - **«Ver tabla»** (botón fantasma en el `extra`) cambia a la tabla accesible con estas columnas:
+     - Partido (punto de color y sigla);
+     - Escaños;
+     - Var. (`formatDelta` frente a la convocatoria anterior, o «nuevo» si la marca no existía);
+     - % de voto;
+     - Hoy (una `Insignia` neutra con la equivalencia: «FA + Podemos + Compromís», «Junts», «Sin candidatura en 2026»).
+4. **La convocatoria en cifras** (`Tarjeta`, 2/5 del ancho en escritorio):
+   - `Cifra` en **2 columnas** siempre, porque los números de 8 cifras no caben en 3: participación (con variación en puntos frente a la anterior), abstención, censo, votos válidos, en blanco y nulos.
+   - Debajo, separado por `line`: «PP 137 escaños · le faltaron 39 para la mayoría absoluta (176)».
+5. **Escaños según el voto escrutado** (`Tarjeta` a todo el ancho):
+   - Líneas de ECharts de 2 px, eje x de 0 a 100 % y eje y en escaños. Una línea discontinua `ink-muted` marca «Mayoría 176».
+   - **Los 4 partidos con más escaños más «Resto»** (gris de «Otros»): nunca más de 5 líneas.
+   - Etiqueta directa al final de cada línea («PP 137»), con recolocación anti-solape, y una `Leyenda` debajo.
+   - Tooltip con cruz vertical. El texto de ejes y etiquetas usa los tokens del tema, leídos en ejecución.
+   - **El origen de la serie se muestra siempre** en el `extra`:
+     - `reconstruida_municipal`: `Insignia` de aviso «Reconstrucción con votos municipales», más una nota metodológica bajo la gráfica;
+     - `real`: `Insignia` bien «Datos reales de la noche»;
+     - `no_disponible`: en lugar de la gráfica, `EstadoVacio` «No hay serie de escrutinio para esta convocatoria».
+6. Pie: «Fuente: Ministerio del Interior».
+
+### Reglas del módulo
+
+- Las siglas y colores son **los de cada convocatoria**: SUMAR en 2023, Unidas Podemos en 2019. La relación con hoy se dice con texto («Hoy: …»), no cambiando el color.
+- El orden del hemiciclo es una **convención editorial fija** (`ordenHemiciclo` en `linajes.json`) y no se ordena por resultado.
+- ECharts se carga solo en el cliente y con renderer SVG, para que el texto sea nítido y accesible. Cada gráfico lleva `role="img"` con un `aria-label` que resume los datos.

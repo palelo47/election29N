@@ -139,3 +139,13 @@ Vistas por API:
 | `rl:{hashIp}:{accion}` | string | contador de rate limit con TTL (hash de la IP, nunca la IP) |
 
 Prefijo de entorno: no hace falta, porque dev y prod tienen bases separadas (IN-03).
+
+## Históricos (estáticos)
+
+El contrato de vista de `/historico` está en **`src/lib/historico/types.ts`** (HI-01):
+- `ConvocatoriaIndice`: el selector.
+- `ResultadoConvocatoria`: totales, partidos, circunscripciones, serie `evolucion` con su `origen` y la convocatoria `anterior`.
+- `LinajePartido`: rebrandings y alianzas hacia las agrupaciones de 2026, con `ordenHemiciclo`.
+- Vistas derivadas: `agruparComoHoy()` y `variacionEscanos()`.
+
+Los ficheros viven en `data/static/historico/` (`index.json`, `linajes.json`, `<MM-AA>.json`) y los genera el pipeline de HI-03. Fuentes y formato: [historico-data-sources.md](historico-data-sources.md).

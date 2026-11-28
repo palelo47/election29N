@@ -152,3 +152,14 @@ export declare function sumaEscanosPorra(
   tipo: "espana" | "catalunya",
   escanos: Record<string, number>,
 ): number;
+
+/** Posiciones de los escaños en un semicírculo de radio 1 (y hacia arriba), de izquierda a derecha. */
+export declare function posicionesHemiciclo(
+  total: number,
+  opciones?: { filas?: number; radioInterior?: number },
+): { x: number; y: number; fila: number; angulo: number }[];
+/** Asigna partidos (en el orden dado) a las posiciones; null si sobran posiciones. */
+export declare function asignarEscanos(
+  posiciones: { x: number; y: number }[],
+  partidos: { id: string; escanos: number }[],
+): (string | null)[];
