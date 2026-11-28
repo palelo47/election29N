@@ -84,4 +84,17 @@ describe("modo simulación desde las 21:00 (0 % -> 100 %)", () => {
     expect(alava?.municipios).toHaveLength(51);
     expect(alava?.actual.porcEscrutado).toBe(100);
   });
+
+  it("nunca supera los 350 escaños en ningún punto del escrutinio (0 % -> 100 %)", () => {
+    for (let p = 0; p <= 100; p += 1) {
+      const resumen = simulateResumen("congreso", { progressPct: p });
+      const total = resumen.nacional.partidos.reduce((s, x) => s + x.escanos, 0);
+      expect(total).toBeLessThanOrEqual(350);
+    }
+    for (let p = 85; p <= 100; p += 0.5) {
+      const resumen = simulateResumen("congreso", { progressPct: p });
+      const total = resumen.nacional.partidos.reduce((s, x) => s + x.escanos, 0);
+      expect(total).toBe(350);
+    }
+  });
 });

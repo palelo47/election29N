@@ -206,10 +206,11 @@ function getSimulationDataset(): SimulationDataset {
       source: "def",
     });
 
+    const escanosFinales = resultadoFinal.partidos.reduce((sum, p) => sum + p.escanos, 0);
+    // La simulación reproduce 2023, así que debe usar los escaños de 2023 (rawAnt),
+    // no los de 2026 (item.escrutinio.cargos), para no descuadrar los 350 escaños al 100 %.
     const escanos =
-      item.escrutinio.cargos ??
-      rawAnt.cargos ??
-      resultadoFinal.partidos.reduce((sum, p) => sum + p.escanos, 0);
+      rawAnt.cargos ?? (escanosFinales > 0 ? escanosFinales : (item.escrutinio.cargos ?? 0));
 
     // Circunscripciones más grandes (más escaños) arrancan ligeramente más tarde y escrutan algo más despacio
     const sizeNorm = Math.min(1, escanos / 37);
