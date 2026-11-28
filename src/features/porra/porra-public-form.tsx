@@ -190,15 +190,23 @@ export function PorraPublicForm({
       respuestas,
     });
 
+    // Tras un envío correcto el formulario sigue bloqueado hasta que la navegación a "/" se
+    // complete: si se desbloqueara en el `finally`, un segundo clic en ese hueco enviaría otra vez.
+    let enviado = false;
+    const irAPortada = () => {
+      enviado = true;
+      router.replace("/");
+    };
+
     try {
       if (onEnviarMock) {
         await onEnviarMock(payload);
-        router.replace("/");
+        irAPortada();
         return;
       }
 
       if (fixtureInicial) {
-        router.replace("/");
+        irAPortada();
         return;
       }
 
@@ -209,7 +217,7 @@ export function PorraPublicForm({
       });
 
       if (res.status === 201 || res.ok) {
-        router.replace("/");
+        irAPortada();
         return;
       }
 
@@ -272,8 +280,10 @@ export function PorraPublicForm({
         reintentar: true,
       });
     } finally {
-      enviandoRef.current = false;
-      setEnviando(false);
+      if (!enviado) {
+        enviandoRef.current = false;
+        setEnviando(false);
+      }
     }
   }, [
     escanos,

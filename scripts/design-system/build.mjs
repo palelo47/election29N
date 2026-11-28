@@ -38,6 +38,7 @@ const COMPONENTES = [
   "CampoTexto",
   "FilaEscanos",
   "ContadorReparto",
+  "Dialogo",
   "Cargando",
   "EstadoError",
   "EstadoVacio",
@@ -341,10 +342,12 @@ const piezas = css.match(themeInline).join("\n");
 const fuente = (p) => relative(AQUI, p).replaceAll("\\", "/");
 const entradaCss = `@import "tailwindcss" source(none);
 @source "${fuente(join(RAIZ, "src/components"))}";
+@source "${fuente(join(RAIZ, "src/features/porras"))}";
 @source "${fuente(join(PROYECTO, "components"))}";
 ${piezas}
 body { background-color: var(--plane); color: var(--ink); font-family: var(--font-sans); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+[tabindex="-1"]:focus-visible { outline: none; }
 `;
 const resultado = await postcss([tailwind()]).process(entradaCss, {
   from: join(AQUI, "entrada.css"),

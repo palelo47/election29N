@@ -12,6 +12,7 @@ export {
   CampoTexto,
   FilaEscanos,
   ContadorReparto,
+  Dialogo,
 } from "@/components/ui";
 export { ThemeToggle } from "@/components/theme/theme-toggle";
 export { SiteNav } from "@/components/site-nav";
@@ -21,3 +22,9 @@ export { TIPOS_PORRA, escanosIniciales, sumaEscanosPorra } from "@/lib/porras/ty
 export { posicionesHemiciclo, asignarEscanos } from "@/lib/historico/hemiciclo";
 export { opacidadPorVoto, liderProvincia, ESCALA_OPACIDAD } from "@/lib/dashboard/types";
 export { ordenarIdeologicamente, ORDEN_IDEOLOGICO_29N } from "@/lib/partidos/orden";
+export { calcularClasificacion, BLOQUE_DERECHA } from "@/lib/porras/scoring";
+export {
+  SeguirPorraVista,
+  ConfirmarFinalizar,
+  ResultadosFinalesVista,
+} from "@/features/porras/clasificacion-vistas";

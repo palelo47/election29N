@@ -34,7 +34,7 @@ https://github.com/palelo47/election29N/compare/prod...dev?expand=1&template=rel
 
 Completa el checklist corto:
 1. CI en verde en el último commit de `dev`.
-2. Probado en `dev` (`/`, `/historico`, `/mapa`, `/porra`, `/estado`).
+2. Probado en `dev` (`/`, `/pactometro`, `/historico`, `/mapa`, `/porras/<id>`, `/porras/admin`, `/estado`).
 3. Variables de entorno nuevas ya configuradas en Vercel → Settings → Environment Variables (**Production**).
 4. Sin cambios incompatibles en el esquema de Redis (porra y `live:*`).
 5. Anotado el despliegue estable anterior de producción para rollback inmediato.

@@ -75,7 +75,7 @@ describe("schemas + normalizer con fixtures reales de la API 29N", () => {
       VOX: 33,
       SUMAR: 31,
       ERC: 7,
-      "JxCAT - JUNTS": 7,
+      Junts: 7,
       "EH Bildu": 6,
       "EAJ-PNV": 5,
     });

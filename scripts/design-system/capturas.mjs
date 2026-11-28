@@ -21,10 +21,12 @@ const SALIDA = resolve(
 mkdirSync(SALIDA, { recursive: true });
 
 const PANTALLAS = [
-  ["pactometro", "/"],
+  ["portada", "/"],
+  ["pactometro", "/pactometro"],
   ["historicos", "/historico"],
   ["mapa", "/mapa"],
-  ["porra", "/porra"],
+  ["porra", "/porras/11111111-1111-4111-8111-111111111111"],
+  ["admin", "/porras/admin"],
   ["estado", "/estado"],
 ];
 const VARIANTES = [

@@ -23,7 +23,8 @@ Multiple agents (Claude, Gemini, etc.) work in this repository in parallel. Foll
      ```
      This creates `E:\e29n-wt\<ID>` on branch `task/<ID>`. Do all edits, builds, and commits inside that worktree.
 4. **Merge into `dev` immediately when finishing a task:**
-   - Commit all task changes on `task/<ID>` and run the task's checks inside the worktree.
+   - Commit all task changes on `task/<ID>` and run the task's checks inside the worktree: `npm run lint`, `npm run typecheck`, `npm test`, `npm run format:check` and, if the UI changed, `npm run test:e2e` (CI runs the same checks but cannot block merges).
+   - Stop any `next dev` / `dev:mock` server you started in the worktree before merging: it locks files and the worktree cannot be removed. Next.js 16 also refuses a second `next dev` in the same folder, so `test:e2e` needs yours stopped.
    - Merge into `dev`, push `origin/dev`, and clean up the worktree atomically with:
      ```powershell
      powershell -ExecutionPolicy Bypass -File "E:/Election Night 28N/scripts/wt.ps1" merge <ID>

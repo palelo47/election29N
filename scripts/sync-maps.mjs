@@ -52,11 +52,14 @@ function syncFromSamples() {
   }
 }
 
+// El CloudFront oficial responde 403 al User-Agent por defecto de Node.
+const FETCH_OPTS = { headers: { "User-Agent": "Mozilla/5.0 (compatible; ElectionNight29N/1.0)" } };
+
 async function syncFromOfficial() {
   mkdirSync(STATIC_MAPS_DIR, { recursive: true });
   mkdirSync(path.join(STATIC_MAPS_DIR, "provincias"), { recursive: true });
 
-  const manifestRes = await fetch(`${OFFICIAL_MAPS_BASE}/manifest.json`);
+  const manifestRes = await fetch(`${OFFICIAL_MAPS_BASE}/manifest.json`, FETCH_OPTS);
   if (!manifestRes.ok) {
     throw new Error(`No se pudo descargar manifest.json (HTTP ${manifestRes.status})`);
   }
@@ -69,7 +72,7 @@ async function syncFromOfficial() {
   ];
 
   for (const [remotePath, localName] of downloads) {
-    const res = await fetch(`${OFFICIAL_MAPS_BASE}/${remotePath}`);
+    const res = await fetch(`${OFFICIAL_MAPS_BASE}/${remotePath}`, FETCH_OPTS);
     if (!res.ok) {
       throw new Error(`Error descargando ${remotePath}: HTTP ${res.status}`);
     }

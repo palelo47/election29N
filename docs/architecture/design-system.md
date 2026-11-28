@@ -32,6 +32,7 @@ Es el único sitio donde se decide el color de un partido.
 - **`colorPartido(agrupacion, colorOficial, tema)`:** garantiza un contraste de **3:1** con la superficie del tema, oscureciendo o aclarando lo mínimo. Lo necesitan, por ejemplo, VOX, EH Bildu y BNG en claro, y PP en oscuro.
 - **`colorTextoSobre(fondo)`:** devuelve texto blanco o negro para etiquetas sobre un relleno de color.
 - **Los colores oficiales no pasan los criterios de daltonismo** (por ejemplo, EH Bildu y ERC se confunden con deuteranopia). Por eso **la sigla acompaña siempre al color**, en leyenda o etiqueta directa, y cada gráfico tiene una vista en tabla.
+- **Siglas (`src/lib/partidos/siglas.ts`):** el normalizador cambia las siglas del catálogo oficial que no sirven como etiqueta corta («COMPROMIS-EUPV-PODEM-ERPV» → «Compromís», «JxCAT - JUNTS» → «Junts», «B.N.G.» → «BNG», «EH BILDU» → «EH Bildu»). Es el único sitio donde se cambian.
 
 Los gráficos de ECharts pintan en canvas y no ven las variables CSS. Obtienen el tema con `useTema()` (`src/components/theme/tema.ts`) y los colores con `colorPartido()`.
 
@@ -51,12 +52,13 @@ Los gráficos de ECharts pintan en canvas y no ven las variables CSS. Obtienen e
 | `CampoTexto` | Etiqueta, campo a 16 px (sin zoom en móvil), «(opcional)», contador «12/280», ayuda y error con icono |
 | `FilaEscanos` | Color + sigla, −/+ de 44 px y campo con teclado numérico, limitado a 0…máx |
 | `ContadorReparto` | «312 de 350 escaños · Faltan 38», «Reparto completo» (con icono, en `good-ink`) o «Te pasas por 4» (con icono, en `critical-ink`) |
+| `Dialogo` | Modal sobre `bg-scrim`: hoja inferior en móvil (85 % del alto como máximo, con asa) y ventana `max-w-lg` desde 640 px. `<dialog>` nativo: foco dentro, Esc y clic fuera cierran, título como h2 |
 
 Formato (`src/lib/format.ts`): `formatNumero`, `formatPorcentaje`, `formatDelta` y `formatHora` (hora peninsular). Dan el mismo resultado en servidor y cliente, así que no causan errores de hidratación.
 
 ## Layout
 
-- Cabecera fija. En móvil: la marca y el botón de tema arriba, y las tres secciones públicas (Pactómetro, Históricos, Mapa) en una fila de pestañas iguales. Desde `sm`, todo en una fila. Las porras no están en la navegación.
+- Cabecera fija. En móvil: la marca y el botón de tema arriba, y las cuatro secciones públicas (Resultados, Pactómetro, Históricos, Mapa) en una fila de pestañas iguales. Desde `sm`, todo en una fila. Las porras no están en la navegación.
 - El contenido tiene un ancho máximo de `6xl` con 16 px de margen lateral y nunca desplaza en horizontal (comprobado a 390 px).
 
 ## Porras y administración (PR-01)
@@ -100,6 +102,24 @@ Se ven en los dos temas con el selector de tema de la página. El contrato de da
   - «No se puede cambiar el tipo cuando ya hay participaciones.»
   - Botones: Guardar (primario) y Cancelar (fantasma).
 - **Participaciones**: `Tarjeta` con el número de participantes en `extra`. Por cada una: nombre, hora (`formatHora`), nota entre comillas en `ink-muted` y una `Leyenda` con sigla y escaños de cada opción.
+
+### Scoring en el admin: seguir y finalizar porra (PR-08)
+
+Maquetas vivas en el grupo **Pantallas · Admin**: *Seguir porra* (escritorio, con el conmutador «Aún sin datos»), *Seguir porra · móvil*, *Finalizar porra* y *Resultados finales* (escritorio y móvil). Están hechas con las vistas reales de `src/features/porras/clasificacion-vistas.tsx` (la pantalla conectada al API es `seguir-porra.tsx`, PR-13, que refresca con el `pollMs` de `/api/live/estado`, nunca por debajo de 5 s, y deja de preguntar cuando la porra está finalizada) y la clasificación de `calcularClasificacion()`, así que lo que se ve es lo que pinta la app. Reglas del cálculo: `docs/architecture/data-model.md`, «Scoring de las porras».
+
+- **Puntos** como cifra principal: `100 · (1 − error total)`, con un decimal y «pts» («65,8 pts»). 100 = acierto perfecto; el peor de la porra en las dos partes saca 0. Debajo, en `ink-muted`, los dos errores: «Bloque 0,6 % · Partidos 5,3 esc.».
+- **Entrada** desde cada ficha del listado: «Seguir» (secundario) abre la pantalla; las porras finalizadas llevan la insignia «Finalizada» (bien) en vez de «Abierta»/«Cerrada», y «Resultados» en vez de «Seguir».
+- **Seguir porra**, de arriba abajo:
+  1. «← Porras» (fantasma), nombre como h1, insignias de tipo y «En directo» (aviso), y nº de participantes. «Finalizar porra» es el único botón primario, a la derecha (debajo en móvil); desactivado sin datos.
+  2. `UltimaActualizacion` con hora y % escrutado («Sin actualizar desde…» si el directo está `stale`).
+  3. Tres `Cifra`: Escrutado, Participantes y «Va ganando» (nombre + puntos). En móvil, 2 + 1 a lo ancho.
+  4. `Tarjeta` «Clasificación» (3/5 en escritorio): una fila por participante con puesto («1.º»), nombre, errores y puntos. Cada fila se despliega (`<details>`, 44 px) y muestra la nota, su apuesta por opción con sigla y color, la diferencia con el real («+9», «−3», «=») y el bloque predicho. Al pie, cómo se puntúa en una frase.
+  5. `Tarjeta` «Resultado ahora» (2/5): `Leyenda` con los escaños reales por opción y el bloque de la derecha («PP+VOX: 179 de 350»).
+  - **Aún sin datos**: `EstadoVacio` «Aún sin datos» en lugar de cifras y tarjetas; la página se refresca sola con el polling de la app.
+  - **Error de refresco**: `EstadoError` encima, sin quitar la última clasificación buena.
+- **Finalizar**: al pulsar, aparece bajo la cabecera una `Tarjeta` «¿Finalizar la porra ahora?» (nunca `confirm()`) con el % escrutado, «No se puede deshacer», un aviso (aviso) si el escrutinio no ha llegado al 100 %, y «Cancelar» (fantasma) / «Sí, finalizar» (primario, «Finalizando…» mientras envía).
+- Al confirmar, la app llama a `POST …/finalizar` y, si va bien (o si otra pestaña ya la había finalizado), pasa a «Resultados finales». Los errores (p. ej. «Aún no hay datos de escrutinio») salen dentro de la propia confirmación (PR-14).
+- **Resultados finales**: cabecera con «Finalizada» (bien) y «Resultado con el 99,8 % escrutado, congelado a las 00:58:40». Podio de tres tarjetas (el 1.º con borde `ink`) con puesto, nombre, puntos grandes y nota; debajo, «Clasificación final» (la misma lista) y «Resultado final». Empates: comparten puesto y se ven los dos en el podio.
 
 ### Reglas comunes
 
@@ -206,5 +226,73 @@ Hemiciclo: `src/lib/historico/hemiciclo.ts`.
 ### Decisiones pendientes (para el humano)
 
 - **Nombre de la pestaña:** propuesta, «Resultados».
-- **`/mapa`:** propuesta, quitar la pestaña, porque el mapa ya está en la portada, y conservar la ruta para el detalle municipal (`/mapa/<provincia>`), enlazado desde el detalle de provincia.
+- **`/mapa`:** propuesta, quitar la pestaña, porque el mapa ya está en la portada, y conservar la ruta para el detalle municipal (`/mapa/<provincia>`), enlazado desde el detalle de provincia. *Estado (G-02):* la pestaña sigue; `/mapa` muestra el mismo mapa y el mismo detalle de provincia que la portada, y `/mapa/<código>` abre ese detalle. El detalle municipal no está hecho.
 - **Orden ideológico**, en `src/lib/partidos/orden.ts`: Podemos · FA · Compromís · UPC · EH Bildu · ERC · BNG · PSOE · Teruel Existe · EAJ-PNV · CCa · Junts · UPN-PP · PP · VOX · SALF. Es una convención editorial.
+
+## Página 404 (G-01)
+
+`src/app/not-found.tsx`: la ven las rutas que no existen y cualquier `notFound()`. Responde con estado 404 y va dentro del layout, con la cabecera y el tema.
+
+- «404» grande en `ink-muted` (decorativo, `aria-hidden`), h1 «Esta página no existe» y una línea de explicación.
+- Un único primario, «Ir a <portada>», a ancho completo en móvil. La etiqueta sale de `NAV_ITEMS`, así que sigue al nombre de la pestaña.
+- Debajo, separadas por `line`, el resto de secciones de `NAV_ITEMS` como enlaces secundarios de 44 px.
+- Solo componente de servidor: Next la envía con todas las rutas.
+
+## Pactómetro (PM-01)
+
+Módulo propio en `/pactometro`, separado de la portada. Toma el **formato** de los pactómetros televisivos de las noches electorales: un semicírculo con la mayoría absoluta marcada en el centro, que se llena con los escaños de los partidos que suman. No usa marca, logos, tipografías ni colores de ninguna cadena.
+
+Maquetas vivas con ECharts y el resultado de 2023, en el grupo **Pantallas · Pactómetro** del sistema de diseño en Claude (https://claude.ai/artifact/UEDzHaZWpPiECSjeV4MNw2): escritorio, 390 px, pantalla grande y los cuatro desenlaces. Contrato de estado: `src/lib/pactometro/types.ts`. La lógica es PM-02 y la página, PM-03.
+
+### Pantalla
+
+1. **Cabecera:**
+   - h1 «Pactómetro» y la línea «¿Quién suma 176? Elige qué vota cada partido en la investidura.»;
+   - botón secundario «Pantalla grande»;
+   - **origen de los escaños** con un conmutador de dos botones: «Escrutinio en directo» / «Resultado de 2023».
+   - En directo se añade una `Insignia` de aviso «Provisional · 62,4 % escrutado» con «Los escaños pueden cambiar hasta el final del escrutinio.».
+2. **Medidor** (`Tarjeta`, 3/5 del ancho en escritorio): semidonut de ECharts (`pie` de 180° a 0°, radio interior 62 %), con 2 px de separación en el color de `surface` entre partidos.
+   - **Sí** se llena **desde el extremo izquierdo** hacia el centro.
+   - **No** se llena **desde el extremo derecho** hacia el centro, con los colores al 55 % de opacidad para distinguir bloques.
+   - Ambos van en orden ideológico (`ordenarIdeologicamente`).
+   - Abstenciones y sin decidir quedan en el hueco central, en `surface-2`.
+   - **Marca de 176:** línea vertical `ink` de 2 px en lo alto del arco, con «176» encima.
+   - En el centro, los **síes** en grande (`cifra-principal`) y debajo «síes · N noes · N abst.».
+   - Debajo, el **desenlace** (`role="status"`), siempre con insignia y frase:
+     - **primera votación** (sí ≥ 176): `Insignia` bien;
+     - **segunda votación** (no llega a 176, pero sí > no): `Insignia` aviso, con cuántos faltan;
+     - **no sale** (sí ≤ no): `Insignia` error.
+   - Sin nada decidido: «Elige qué vota cada partido o prueba un pacto rápido.»
+3. **Pactos rápidos** (`Tarjeta`): botones secundarios `sm` con los pactos de `PACTOS_PREDEFINIDOS` y «Reiniciar» (fantasma). Un pacto pone a sus partidos en Sí y al resto en No.
+4. **Partidos** (`Tarjeta`, 2/5 del ancho; debajo en móvil), con el `extra` «Toca Sí, Abst. o No»:
+   - una fila por partido en orden ideológico: punto de color, sigla y escaños;
+   - **un grupo de tres botones** (`radiogroup`) «Sí · Abst. · No», de 44 px de alto. El activo va en `ink` con texto `plane`; **volver a tocarlo lo deja sin decidir**.
+   - Nada se arrastra: todo es con un toque.
+5. Pie con «Datos de…», la nota del enlace compartible y la fuente.
+
+### Pantalla grande (para proyectar)
+
+Se activa con `?pantalla=1` o con el botón. Sin controles ni navegación:
+- título «Pactómetro · <pacto o selección>» e `Insignia` con el origen;
+- medidor de hasta 1024 px de ancho, con los síes en 72 px;
+- el desenlace en 20 px;
+- debajo, dos columnas: «Sí · N» con sus partidos a la izquierda y «No · N» a la derecha.
+
+### Comportamiento
+
+- **Animación:** el arco cambia en 400 ms; con `prefers-reduced-motion` no hay animación.
+- **URL compartible:** `?si=PSOE,FA&no=PP,VOX&abs=JUNTS&origen=2023&pantalla=1`, con las siglas de `SIGLAS_URL`. Las desconocidas se ignoran (PM-02).
+- **En directo**, si cambian los escaños, la selección se mantiene y el medidor se recalcula. Un partido que se queda sin escaños sigue en la lista con 0.
+- La accesibilidad del medidor es un `aria-label` con síes, noes y abstenciones; la lista de partidos es la alternativa en texto.
+
+## Móvil (HT-07)
+
+Todo se diseña primero a **390 px**. Estas reglas las comprueba `e2e/movil.spec.ts` en todas las rutas y en los dos temas:
+
+- **Sin desplazamiento horizontal de la página.** Las tablas anchas van dentro de su propio contenedor con `overflow-x-auto`, o pasan a fichas apiladas en móvil (como los umbrales de /estado).
+- **Objetivos táctiles de 44 px como mínimo** (`min-h-11` o `size-11`): pestañas, marca y botón de tema de la cabecera, `Boton` normal y filas interactivas. Desde `sm` pueden bajar a 36 px (`sm:min-h-9`), donde se usa ratón. Solo las acciones secundarias en listas densas usan `Boton tamano="sm"` (36 px) también en móvil.
+- **Cabecera:** marca y botón de tema arriba. Debajo, **una columna por sección** (`gridTemplateColumns: repeat(n, 1fr)`), para que las pestañas llenen la fila aunque cambie el número de secciones.
+- **Campos de texto a 16 px**, para que iOS no haga zoom al enfocar (`CampoTexto`).
+- **Gráficos y mapa:** sin zoom ni arrastre (`roam: false`), para que el dedo siga desplazando la página. Cada uno tiene su vista en tabla.
+- **Modales:** en móvil son hojas inferiores (máximo 85 % del alto, con asa) sobre `bg-scrim`.
+- Para auditar a mano: `npm run start:mock` y abre las rutas en el modo de dispositivo del navegador a 390 × 844.

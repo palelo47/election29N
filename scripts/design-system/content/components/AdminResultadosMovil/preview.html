@@ -1,0 +1,94 @@
+<!-- @dsCard group="Pantallas · Admin" page=true width=390 height=1500 subtitle="Resultados finales · móvil 390 px" -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Admin · resultados móvil</title>
+  </head>
+  <body class="bg-plane">
+    <div id="root"></div>
+    <script>
+      // Datos de ejemplo compartidos por las maquetas del scoring (PR-08).
+      // Calcula la clasificación con la función real (E29N.calcularClasificacion).
+      window.PORRA_EJEMPLO = (function () {
+        var E = window.E29N;
+        var t = "2026-11-29T";
+        var PARTS = [
+          [
+            "Marta",
+            "Remontada final del PSOE.",
+            { pp: 128, psoe: 118, vox: 42, fa: 27, regionalistas: 35 },
+            "17:02",
+          ],
+          ["Luis", "", { pp: 150, psoe: 105, vox: 44, fa: 15, regionalistas: 36 }, "18:47"],
+          [
+            "Àlex",
+            "VOX por encima de 50, ya veréis",
+            { pp: 125, psoe: 106, vox: 55, fa: 26, regionalistas: 38 },
+            "12:30",
+          ],
+          ["Carmen", "", { pp: 140, psoe: 100, vox: 45, fa: 30, regionalistas: 35 }, "11:15"],
+          [
+            "Jordi",
+            "Empate técnico",
+            { pp: 120, psoe: 120, vox: 60, fa: 20, regionalistas: 30 },
+            "19:40",
+          ],
+          ["Nerea", "", { pp: 135, psoe: 112, vox: 38, fa: 24, regionalistas: 41 }, "16:05"],
+          ["Pablo", "", { pp: 160, psoe: 90, vox: 35, fa: 30, regionalistas: 35 }, "10:00"],
+        ].map(function (p, i) {
+          return {
+            id: "00000000-0000-4000-8000-00000000000" + i,
+            porraId: "p",
+            nombre: p[0],
+            nota: p[1],
+            escanos: p[2],
+            respuestas: {},
+            creadaEn: t + p[3] + ":00.000Z",
+          };
+        });
+        var REAL = { pp: 131, psoe: 112, vox: 48, fa: 25, regionalistas: 34 };
+        function datos(fuente, porc) {
+          var resultado = {
+            tipo: "espana",
+            porOpcion: REAL,
+            porcEscrutado: porc,
+            hayDatos: porc > 0,
+            actualizadoEn: "2026-11-29T21:47:12.000Z",
+            modo: "directo",
+            stale: false,
+          };
+          return {
+            porra: {
+              id: "3f6c1a52",
+              nombre: "Porra de la oficina",
+              tipo: "espana",
+              abierta: false,
+            },
+            participantes: PARTS.length,
+            fuente: fuente,
+            finalizadaEn: fuente === "final" ? "2026-11-29T23:58:40.000Z" : null,
+            resultado: resultado,
+            clasificacion: porc > 0 ? E.calcularClasificacion("espana", PARTS, REAL) : null,
+            motivoSinDatos: porc > 0 ? null : "sin_escrutinio_oficial",
+          };
+        }
+        return { datos: datos };
+      })();
+    </script>
+    <script>
+      var E = window.E29N,
+        h = React.createElement,
+        useState = React.useState;
+      function Pantalla() {
+        var d = window.PORRA_EJEMPLO.datos("final", 99.8);
+        return h(
+          "div",
+          { className: "px-4 py-5" },
+          h(E.ResultadosFinalesVista, { datos: d, onVolver: function () {} }),
+        );
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(h(Pantalla));
+    </script>
+  </body>
+</html>

@@ -24,11 +24,13 @@ import {
   type TipoPorra,
 } from "@/lib/porras/types";
 import { isoAMadridInput, madridInputAIso } from "./madrid-datetime";
+import { SeguirPorra } from "./seguir-porra";
 
 type VistaAdmin =
   | { kind: "listado" }
   | { kind: "crear" }
-  | { kind: "editar"; id: string; soloParticipaciones?: boolean };
+  | { kind: "editar"; id: string; soloParticipaciones?: boolean }
+  | { kind: "seguir"; id: string };
 
 interface DetalleResponse {
   porra: Porra;
@@ -192,6 +194,16 @@ export function AdminPanel() {
     setVista({ kind: "crear" });
   }
 
+  const volverAlListado = useCallback(() => {
+    setVista({ kind: "listado" });
+    void cargarListado();
+  }, [cargarListado]);
+
+  const sesionCaducada = useCallback(() => {
+    setEstadoSesion("anonimo");
+    setVista({ kind: "listado" });
+  }, []);
+
   function abrirEditar(id: string, soloParticipaciones = false) {
     setVista({ kind: "editar", id, soloParticipaciones });
     void cargarDetalle(id);
@@ -329,6 +341,17 @@ export function AdminPanel() {
           </form>
         </Tarjeta>
       </section>
+    );
+  }
+
+  if (vista.kind === "seguir") {
+    return (
+      <SeguirPorra
+        key={vista.id}
+        id={vista.id}
+        onVolver={volverAlListado}
+        onNoAutorizado={sesionCaducada}
+      />
     );
   }
 
@@ -542,9 +565,13 @@ export function AdminPanel() {
                       <Insignia tono="neutro">
                         {def.nombre} · {formatNumero(def.escanosTotales)}
                       </Insignia>
-                      <Insignia tono={porra.abierta ? "bien" : "neutro"}>
-                        {porra.abierta ? "Abierta" : "Cerrada"}
-                      </Insignia>
+                      {porra.finalizada ? (
+                        <Insignia tono="bien">Finalizada</Insignia>
+                      ) : (
+                        <Insignia tono={porra.abierta ? "bien" : "neutro"}>
+                          {porra.abierta ? "Abierta" : "Cerrada"}
+                        </Insignia>
+                      )}
                       <span className="text-sm text-ink-muted tabular-nums">
                         {etiquetaParticipantes(porra.participantes)}
                       </span>
@@ -552,6 +579,13 @@ export function AdminPanel() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
+                    <Boton
+                      variante="secundario"
+                      tamano="sm"
+                      onClick={() => setVista({ kind: "seguir", id: porra.id })}
+                    >
+                      {porra.finalizada ? "Resultados" : "Seguir"}
+                    </Boton>
                     <Boton
                       variante="secundario"
                       tamano="sm"

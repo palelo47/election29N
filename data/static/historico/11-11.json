@@ -148,85 +148,319 @@
       "codigo": "01",
       "nombre": "ARABA/ÁLAVA",
       "escanosEnJuego": 4,
+      "participacion": 68.66,
+      "votosValidos": 169425,
       "escanos": {
         "psoe": 1,
         "pnv": 1,
         "pp": 1,
         "amaiur": 1
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 46034,
+          "porcentaje": 27.17,
+          "escanos": 1
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 39698,
+          "porcentaje": 23.43,
+          "escanos": 1
+        },
+        {
+          "partidoId": "amaiur",
+          "votos": 32439,
+          "porcentaje": 19.15,
+          "escanos": 1
+        },
+        {
+          "partidoId": "pnv",
+          "votos": 31931,
+          "porcentaje": 18.85,
+          "escanos": 1
+        },
+        {
+          "partidoId": "iu",
+          "votos": 6917,
+          "porcentaje": 4.08,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 4662,
+          "porcentaje": 2.75,
+          "escanos": 0
+        },
+        {
+          "partidoId": "equo",
+          "votos": 3574,
+          "porcentaje": 2.11,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "0000000000000000000000e6",
       "codigo": "02",
       "nombre": "ALBACETE",
       "escanosEnJuego": 4,
+      "participacion": 76.11,
+      "votosValidos": 232322,
       "escanos": {
         "pp": 3,
         "psoe": 1
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 127995,
+          "porcentaje": 55.09,
+          "escanos": 3
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 69981,
+          "porcentaje": 30.12,
+          "escanos": 1
+        },
+        {
+          "partidoId": "iu",
+          "votos": 14324,
+          "porcentaje": 6.17,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 11614,
+          "porcentaje": 5,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "00000000000000000000014a",
       "codigo": "03",
       "nombre": "ALACANT/ALICANTE",
       "escanosEnJuego": 12,
+      "participacion": 73.51,
+      "votosValidos": 887427,
       "escanos": {
         "psoe": 4,
         "pp": 8
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 489946,
+          "porcentaje": 55.21,
+          "escanos": 8
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 239318,
+          "porcentaje": 26.97,
+          "escanos": 4
+        },
+        {
+          "partidoId": "iu",
+          "votos": 57677,
+          "porcentaje": 6.5,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 49662,
+          "porcentaje": 5.6,
+          "escanos": 0
+        },
+        {
+          "partidoId": "compromis",
+          "votos": 27619,
+          "porcentaje": 3.11,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "0000000000000000000001ae",
       "codigo": "04",
       "nombre": "ALMERÍA",
       "escanosEnJuego": 6,
+      "participacion": 67.19,
+      "votosValidos": 312923,
       "escanos": {
         "pp": 4,
         "psoe": 2
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 180249,
+          "porcentaje": 57.6,
+          "escanos": 4
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 93495,
+          "porcentaje": 29.88,
+          "escanos": 2
+        },
+        {
+          "partidoId": "iu",
+          "votos": 16445,
+          "porcentaje": 5.26,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 12225,
+          "porcentaje": 3.91,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000212",
       "codigo": "05",
       "nombre": "ÁVILA",
       "escanosEnJuego": 3,
+      "participacion": 75.37,
+      "votosValidos": 105976,
       "escanos": {
         "pp": 2,
         "psoe": 1
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 65600,
+          "porcentaje": 61.9,
+          "escanos": 2
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 24278,
+          "porcentaje": 22.91,
+          "escanos": 1
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 8217,
+          "porcentaje": 7.75,
+          "escanos": 0
+        },
+        {
+          "partidoId": "iu",
+          "votos": 4803,
+          "porcentaje": 4.53,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000276",
       "codigo": "06",
       "nombre": "BADAJOZ",
       "escanosEnJuego": 6,
+      "participacion": 74.28,
+      "votosValidos": 408842,
       "escanos": {
         "pp": 4,
         "psoe": 2
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 207068,
+          "porcentaje": 50.65,
+          "escanos": 4
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 153692,
+          "porcentaje": 37.59,
+          "escanos": 2
+        },
+        {
+          "partidoId": "iu",
+          "votos": 24344,
+          "porcentaje": 5.95,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 14174,
+          "porcentaje": 3.47,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "0000000000000000000002da",
       "codigo": "07",
       "nombre": "ILLES BALEARS",
       "escanosEnJuego": 8,
+      "participacion": 60.96,
+      "votosValidos": 438272,
       "escanos": {
         "psoe": 3,
         "pp": 5
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 217327,
+          "porcentaje": 49.59,
+          "escanos": 5
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 126512,
+          "porcentaje": 28.87,
+          "escanos": 3
+        },
+        {
+          "partidoId": "equo",
+          "votos": 31417,
+          "porcentaje": 7.17,
+          "escanos": 0
+        },
+        {
+          "partidoId": "iu",
+          "votos": 21668,
+          "porcentaje": 4.94,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 18525,
+          "porcentaje": 4.23,
+          "escanos": 0
+        },
+        {
+          "partidoId": "erc",
+          "votos": 4681,
+          "porcentaje": 1.07,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "00000000000000000000033e",
       "codigo": "08",
       "nombre": "BARCELONA",
       "escanosEnJuego": 31,
+      "participacion": 65.91,
+      "votosValidos": 2615465,
       "escanos": {
         "pp": 7,
         "ciu": 9,
@@ -234,438 +468,1718 @@
         "psoe": 10,
         "erc": 2
       },
-      "ganador": "psoe"
+      "ganador": "psoe",
+      "partidos": [
+        {
+          "partidoId": "psoe",
+          "votos": 727220,
+          "porcentaje": 27.8,
+          "escanos": 10
+        },
+        {
+          "partidoId": "ciu",
+          "votos": 710178,
+          "porcentaje": 27.15,
+          "escanos": 9
+        },
+        {
+          "partidoId": "pp",
+          "votos": 547376,
+          "porcentaje": 20.93,
+          "escanos": 7
+        },
+        {
+          "partidoId": "iu",
+          "votos": 237327,
+          "porcentaje": 9.07,
+          "escanos": 3
+        },
+        {
+          "partidoId": "erc",
+          "votos": 169601,
+          "porcentaje": 6.48,
+          "escanos": 2
+        },
+        {
+          "partidoId": "pxc",
+          "votos": 53142,
+          "porcentaje": 2.03,
+          "escanos": 0
+        },
+        {
+          "partidoId": "escanos-en-blanco",
+          "votos": 40054,
+          "porcentaje": 1.53,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 33111,
+          "porcentaje": 1.27,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "0000000000000000000003a2",
       "codigo": "09",
       "nombre": "BURGOS",
       "escanosEnJuego": 4,
+      "participacion": 71.7,
+      "votosValidos": 214093,
       "escanos": {
         "pp": 3,
         "psoe": 1
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 116057,
+          "porcentaje": 54.21,
+          "escanos": 3
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 59878,
+          "porcentaje": 27.97,
+          "escanos": 1
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 16090,
+          "porcentaje": 7.52,
+          "escanos": 0
+        },
+        {
+          "partidoId": "iu",
+          "votos": 11892,
+          "porcentaje": 5.55,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000406",
       "codigo": "10",
       "nombre": "CÁCERES",
       "escanosEnJuego": 4,
+      "participacion": 73.33,
+      "votosValidos": 253990,
       "escanos": {
         "pp": 2,
         "psoe": 2
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 132169,
+          "porcentaje": 52.04,
+          "escanos": 2
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 92822,
+          "porcentaje": 36.55,
+          "escanos": 2
+        },
+        {
+          "partidoId": "iu",
+          "votos": 13422,
+          "porcentaje": 5.28,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 8739,
+          "porcentaje": 3.44,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "00000000000000000000046a",
       "codigo": "11",
       "nombre": "CÁDIZ",
       "escanosEnJuego": 8,
+      "participacion": 63.79,
+      "votosValidos": 620252,
       "escanos": {
         "pp": 5,
         "psoe": 3
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 291897,
+          "porcentaje": 47.06,
+          "escanos": 5
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 203251,
+          "porcentaje": 32.77,
+          "escanos": 3
+        },
+        {
+          "partidoId": "iu",
+          "votos": 54262,
+          "porcentaje": 8.75,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 29761,
+          "porcentaje": 4.8,
+          "escanos": 0
+        },
+        {
+          "partidoId": "pa",
+          "votos": 19289,
+          "porcentaje": 3.11,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "0000000000000000000004ce",
       "codigo": "12",
       "nombre": "CASTELLÓ/CASTELLÓN",
       "escanosEnJuego": 5,
+      "participacion": 72.74,
+      "votosValidos": 296515,
       "escanos": {
         "pp": 3,
         "psoe": 2
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 156683,
+          "porcentaje": 52.84,
+          "escanos": 3
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 87657,
+          "porcentaje": 29.56,
+          "escanos": 2
+        },
+        {
+          "partidoId": "iu",
+          "votos": 15692,
+          "porcentaje": 5.29,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 12008,
+          "porcentaje": 4.05,
+          "escanos": 0
+        },
+        {
+          "partidoId": "compromis",
+          "votos": 11890,
+          "porcentaje": 4.01,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000532",
       "codigo": "13",
       "nombre": "CIUDAD REAL",
       "escanosEnJuego": 5,
+      "participacion": 74.76,
+      "votosValidos": 298341,
       "escanos": {
         "pp": 3,
         "psoe": 2
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 164776,
+          "porcentaje": 55.23,
+          "escanos": 3
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 95375,
+          "porcentaje": 31.97,
+          "escanos": 2
+        },
+        {
+          "partidoId": "iu",
+          "votos": 16116,
+          "porcentaje": 5.4,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 13106,
+          "porcentaje": 4.39,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000596",
       "codigo": "14",
       "nombre": "CÓRDOBA",
       "escanosEnJuego": 6,
+      "participacion": 72.67,
+      "votosValidos": 468623,
       "escanos": {
         "psoe": 3,
         "pp": 3
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 209067,
+          "porcentaje": 44.61,
+          "escanos": 3
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 170367,
+          "porcentaje": 36.35,
+          "escanos": 3
+        },
+        {
+          "partidoId": "iu",
+          "votos": 46066,
+          "porcentaje": 9.83,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 17998,
+          "porcentaje": 3.84,
+          "escanos": 0
+        },
+        {
+          "partidoId": "pa",
+          "votos": 10453,
+          "porcentaje": 2.23,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "0000000000000000000005fa",
       "codigo": "15",
       "nombre": "A CORUÑA",
       "escanosEnJuego": 8,
+      "participacion": 62.37,
+      "votosValidos": 666317,
       "escanos": {
         "pp": 5,
         "bng": 1,
         "psoe": 2
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 343270,
+          "porcentaje": 51.52,
+          "escanos": 5
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 182056,
+          "porcentaje": 27.32,
+          "escanos": 2
+        },
+        {
+          "partidoId": "bng",
+          "votos": 77945,
+          "porcentaje": 11.7,
+          "escanos": 1
+        },
+        {
+          "partidoId": "iu",
+          "votos": 30557,
+          "porcentaje": 4.59,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 8812,
+          "porcentaje": 1.32,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "00000000000000000000065e",
       "codigo": "16",
       "nombre": "CUENCA",
       "escanosEnJuego": 3,
+      "participacion": 77.64,
+      "votosValidos": 125092,
       "escanos": {
         "pp": 2,
         "psoe": 1
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 69939,
+          "porcentaje": 55.91,
+          "escanos": 2
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 41293,
+          "porcentaje": 33.01,
+          "escanos": 1
+        },
+        {
+          "partidoId": "iu",
+          "votos": 5968,
+          "porcentaje": 4.77,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 4468,
+          "porcentaje": 3.57,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "0000000000000000000006c2",
       "codigo": "17",
       "nombre": "GIRONA",
       "escanosEnJuego": 6,
+      "participacion": 62.42,
+      "votosValidos": 306248,
       "escanos": {
         "ciu": 3,
         "erc": 1,
         "psoe": 1,
         "pp": 1
       },
-      "ganador": "ciu"
+      "ganador": "ciu",
+      "partidos": [
+        {
+          "partidoId": "ciu",
+          "votos": 120156,
+          "porcentaje": 39.23,
+          "escanos": 3
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 65674,
+          "porcentaje": 21.44,
+          "escanos": 1
+        },
+        {
+          "partidoId": "pp",
+          "votos": 49617,
+          "porcentaje": 16.2,
+          "escanos": 1
+        },
+        {
+          "partidoId": "erc",
+          "votos": 33000,
+          "porcentaje": 10.78,
+          "escanos": 1
+        },
+        {
+          "partidoId": "iu",
+          "votos": 16777,
+          "porcentaje": 5.48,
+          "escanos": 0
+        },
+        {
+          "partidoId": "escanos-en-blanco",
+          "votos": 5206,
+          "porcentaje": 1.7,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000726",
       "codigo": "18",
       "nombre": "GRANADA",
       "escanosEnJuego": 7,
+      "participacion": 69.92,
+      "votosValidos": 508782,
       "escanos": {
         "pp": 4,
         "psoe": 3
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 237785,
+          "porcentaje": 46.74,
+          "escanos": 4
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 185867,
+          "porcentaje": 36.53,
+          "escanos": 3
+        },
+        {
+          "partidoId": "iu",
+          "votos": 40360,
+          "porcentaje": 7.93,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 26255,
+          "porcentaje": 5.16,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "00000000000000000000078a",
       "codigo": "19",
       "nombre": "GUADALAJARA",
       "escanosEnJuego": 3,
+      "participacion": 74.82,
+      "votosValidos": 132154,
       "escanos": {
         "psoe": 1,
         "pp": 2
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 71362,
+          "porcentaje": 54,
+          "escanos": 2
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 36589,
+          "porcentaje": 27.69,
+          "escanos": 1
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 9947,
+          "porcentaje": 7.53,
+          "escanos": 0
+        },
+        {
+          "partidoId": "iu",
+          "votos": 9036,
+          "porcentaje": 6.84,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "0000000000000000000007ee",
       "codigo": "20",
       "nombre": "GIPUZKOA",
       "escanosEnJuego": 6,
+      "participacion": 65.55,
+      "votosValidos": 373967,
       "escanos": {
         "psoe": 1,
         "pp": 1,
         "amaiur": 3,
         "pnv": 1
       },
-      "ganador": "amaiur"
+      "ganador": "amaiur",
+      "partidos": [
+        {
+          "partidoId": "amaiur",
+          "votos": 130055,
+          "porcentaje": 34.78,
+          "escanos": 3
+        },
+        {
+          "partidoId": "pnv",
+          "votos": 83703,
+          "porcentaje": 22.38,
+          "escanos": 1
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 78462,
+          "porcentaje": 20.98,
+          "escanos": 1
+        },
+        {
+          "partidoId": "pp",
+          "votos": 51362,
+          "porcentaje": 13.73,
+          "escanos": 1
+        },
+        {
+          "partidoId": "iu",
+          "votos": 12595,
+          "porcentaje": 3.37,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 5734,
+          "porcentaje": 1.53,
+          "escanos": 0
+        },
+        {
+          "partidoId": "equo",
+          "votos": 4390,
+          "porcentaje": 1.17,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000852",
       "codigo": "21",
       "nombre": "HUELVA",
       "escanosEnJuego": 5,
+      "participacion": 67.93,
+      "votosValidos": 263507,
       "escanos": {
         "psoe": 2,
         "pp": 3
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 115651,
+          "porcentaje": 43.89,
+          "escanos": 3
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 106835,
+          "porcentaje": 40.54,
+          "escanos": 2
+        },
+        {
+          "partidoId": "iu",
+          "votos": 18532,
+          "porcentaje": 7.03,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 9048,
+          "porcentaje": 3.43,
+          "escanos": 0
+        },
+        {
+          "partidoId": "pa",
+          "votos": 4992,
+          "porcentaje": 1.89,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "0000000000000000000008b6",
       "codigo": "22",
       "nombre": "HUESCA",
       "escanosEnJuego": 3,
+      "participacion": 69.82,
+      "votosValidos": 120570,
       "escanos": {
         "psoe": 1,
         "pp": 2
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 58435,
+          "porcentaje": 48.47,
+          "escanos": 2
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 40721,
+          "porcentaje": 33.77,
+          "escanos": 1
+        },
+        {
+          "partidoId": "iu",
+          "votos": 9937,
+          "porcentaje": 8.24,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 5408,
+          "porcentaje": 4.49,
+          "escanos": 0
+        },
+        {
+          "partidoId": "equo",
+          "votos": 1471,
+          "porcentaje": 1.22,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "00000000000000000000091a",
       "codigo": "23",
       "nombre": "JAÉN",
       "escanosEnJuego": 6,
+      "participacion": 75.89,
+      "votosValidos": 403443,
       "escanos": {
         "pp": 3,
         "psoe": 3
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 183339,
+          "porcentaje": 45.44,
+          "escanos": 3
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 165348,
+          "porcentaje": 40.98,
+          "escanos": 3
+        },
+        {
+          "partidoId": "iu",
+          "votos": 28059,
+          "porcentaje": 6.95,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 13727,
+          "porcentaje": 3.4,
+          "escanos": 0
+        },
+        {
+          "partidoId": "pa",
+          "votos": 4920,
+          "porcentaje": 1.22,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "00000000000000000000097e",
       "codigo": "24",
       "nombre": "LEÓN",
       "escanosEnJuego": 5,
+      "participacion": 66.54,
+      "votosValidos": 293290,
       "escanos": {
         "psoe": 2,
         "pp": 3
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 152672,
+          "porcentaje": 52.05,
+          "escanos": 3
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 100210,
+          "porcentaje": 34.17,
+          "escanos": 2
+        },
+        {
+          "partidoId": "iu",
+          "votos": 15598,
+          "porcentaje": 5.32,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 13672,
+          "porcentaje": 4.66,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "0000000000000000000009e2",
       "codigo": "25",
       "nombre": "LLEIDA",
       "escanosEnJuego": 4,
+      "participacion": 62.54,
+      "votosValidos": 192439,
       "escanos": {
         "pp": 1,
         "psoe": 1,
         "ciu": 2
       },
-      "ganador": "ciu"
+      "ganador": "ciu",
+      "partidos": [
+        {
+          "partidoId": "ciu",
+          "votos": 79511,
+          "porcentaje": 41.32,
+          "escanos": 2
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 39157,
+          "porcentaje": 20.35,
+          "escanos": 1
+        },
+        {
+          "partidoId": "pp",
+          "votos": 37401,
+          "porcentaje": 19.44,
+          "escanos": 1
+        },
+        {
+          "partidoId": "erc",
+          "votos": 16529,
+          "porcentaje": 8.59,
+          "escanos": 0
+        },
+        {
+          "partidoId": "iu",
+          "votos": 7487,
+          "porcentaje": 3.89,
+          "escanos": 0
+        },
+        {
+          "partidoId": "escanos-en-blanco",
+          "votos": 2573,
+          "porcentaje": 1.34,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000a46",
       "codigo": "26",
       "nombre": "LA RIOJA",
       "escanosEnJuego": 4,
+      "participacion": 72.78,
+      "votosValidos": 173910,
       "escanos": {
         "pp": 3,
         "psoe": 1
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 95124,
+          "porcentaje": 54.7,
+          "escanos": 3
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 54066,
+          "porcentaje": 31.09,
+          "escanos": 1
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 10367,
+          "porcentaje": 5.96,
+          "escanos": 0
+        },
+        {
+          "partidoId": "iu",
+          "votos": 7995,
+          "porcentaje": 4.6,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000aaa",
       "codigo": "27",
       "nombre": "LUGO",
       "escanosEnJuego": 4,
+      "participacion": 62.81,
+      "votosValidos": 216435,
       "escanos": {
         "psoe": 1,
         "pp": 3
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 121422,
+          "porcentaje": 56.1,
+          "escanos": 3
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 61357,
+          "porcentaje": 28.35,
+          "escanos": 1
+        },
+        {
+          "partidoId": "bng",
+          "votos": 19811,
+          "porcentaje": 9.15,
+          "escanos": 0
+        },
+        {
+          "partidoId": "iu",
+          "votos": 6603,
+          "porcentaje": 3.05,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000b0e",
       "codigo": "28",
       "nombre": "MADRID",
       "escanosEnJuego": 36,
+      "participacion": 73.26,
+      "votosValidos": 3373805,
       "escanos": {
         "upyd": 4,
         "pp": 19,
         "iu": 3,
         "psoe": 10
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 1719709,
+          "porcentaje": 50.97,
+          "escanos": 19
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 878724,
+          "porcentaje": 26.05,
+          "escanos": 10
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 347354,
+          "porcentaje": 10.3,
+          "escanos": 4
+        },
+        {
+          "partidoId": "iu",
+          "votos": 271209,
+          "porcentaje": 8.04,
+          "escanos": 3
+        },
+        {
+          "partidoId": "equo",
+          "votos": 65169,
+          "porcentaje": 1.93,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000b72",
       "codigo": "29",
       "nombre": "MÁLAGA",
       "escanosEnJuego": 10,
+      "participacion": 65.12,
+      "votosValidos": 720031,
       "escanos": {
         "psoe": 3,
         "iu": 1,
         "pp": 6
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 357578,
+          "porcentaje": 49.66,
+          "escanos": 6
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 227463,
+          "porcentaje": 31.59,
+          "escanos": 3
+        },
+        {
+          "partidoId": "iu",
+          "votos": 64969,
+          "porcentaje": 9.02,
+          "escanos": 1
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 40407,
+          "porcentaje": 5.61,
+          "escanos": 0
+        },
+        {
+          "partidoId": "pa",
+          "votos": 7442,
+          "porcentaje": 1.03,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000bd6",
       "codigo": "30",
       "nombre": "MURCIA",
       "escanosEnJuego": 10,
+      "participacion": 74.11,
+      "votosValidos": 734686,
       "escanos": {
         "pp": 8,
         "psoe": 2
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 471851,
+          "porcentaje": 64.22,
+          "escanos": 8
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 154225,
+          "porcentaje": 20.99,
+          "escanos": 2
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 45984,
+          "porcentaje": 6.26,
+          "escanos": 0
+        },
+        {
+          "partidoId": "iu",
+          "votos": 41896,
+          "porcentaje": 5.7,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000c3a",
       "codigo": "31",
       "nombre": "NAVARRA",
       "escanosEnJuego": 5,
+      "participacion": 68.91,
+      "votosValidos": 331085,
       "escanos": {
         "amaiur": 1,
         "gbai": 1,
         "pp": 2,
         "psoe": 1
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 126516,
+          "porcentaje": 38.21,
+          "escanos": 2
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 72892,
+          "porcentaje": 22.02,
+          "escanos": 1
+        },
+        {
+          "partidoId": "amaiur",
+          "votos": 49208,
+          "porcentaje": 14.86,
+          "escanos": 1
+        },
+        {
+          "partidoId": "gbai",
+          "votos": 42415,
+          "porcentaje": 12.81,
+          "escanos": 1
+        },
+        {
+          "partidoId": "iu",
+          "votos": 18251,
+          "porcentaje": 5.51,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 6829,
+          "porcentaje": 2.06,
+          "escanos": 0
+        },
+        {
+          "partidoId": "equo",
+          "votos": 3656,
+          "porcentaje": 1.1,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000c9e",
       "codigo": "32",
       "nombre": "OURENSE",
       "escanosEnJuego": 4,
+      "participacion": 57.11,
+      "votosValidos": 204286,
       "escanos": {
         "pp": 3,
         "psoe": 1
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 115796,
+          "porcentaje": 56.68,
+          "escanos": 3
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 57340,
+          "porcentaje": 28.07,
+          "escanos": 1
+        },
+        {
+          "partidoId": "bng",
+          "votos": 19054,
+          "porcentaje": 9.33,
+          "escanos": 0
+        },
+        {
+          "partidoId": "iu",
+          "votos": 4757,
+          "porcentaje": 2.33,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000d02",
       "codigo": "33",
       "nombre": "ASTURIAS",
       "escanosEnJuego": 8,
+      "participacion": 64.57,
+      "votosValidos": 632436,
       "escanos": {
         "psoe": 3,
         "pp": 3,
         "fac": 1,
         "iu": 1
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 223906,
+          "porcentaje": 35.4,
+          "escanos": 3
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 185526,
+          "porcentaje": 29.34,
+          "escanos": 3
+        },
+        {
+          "partidoId": "fac",
+          "votos": 92828,
+          "porcentaje": 14.68,
+          "escanos": 1
+        },
+        {
+          "partidoId": "iu",
+          "votos": 83755,
+          "porcentaje": 13.24,
+          "escanos": 1
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 24721,
+          "porcentaje": 3.91,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000d66",
       "codigo": "34",
       "nombre": "PALENCIA",
       "escanosEnJuego": 3,
+      "participacion": 73.21,
+      "votosValidos": 106547,
       "escanos": {
         "psoe": 1,
         "pp": 2
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 58759,
+          "porcentaje": 55.15,
+          "escanos": 2
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 33328,
+          "porcentaje": 31.28,
+          "escanos": 1
+        },
+        {
+          "partidoId": "iu",
+          "votos": 6259,
+          "porcentaje": 5.87,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 4686,
+          "porcentaje": 4.4,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000dca",
       "codigo": "35",
       "nombre": "LAS PALMAS",
       "escanosEnJuego": 8,
+      "participacion": 60.49,
+      "votosValidos": 472088,
       "escanos": {
         "pp": 5,
         "psoe": 2,
         "cca": 1
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 240897,
+          "porcentaje": 51.03,
+          "escanos": 5
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 123486,
+          "porcentaje": 26.16,
+          "escanos": 2
+        },
+        {
+          "partidoId": "cca",
+          "votos": 53329,
+          "porcentaje": 11.3,
+          "escanos": 1
+        },
+        {
+          "partidoId": "iu",
+          "votos": 19971,
+          "porcentaje": 4.23,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 13208,
+          "porcentaje": 2.8,
+          "escanos": 0
+        },
+        {
+          "partidoId": "equo",
+          "votos": 5414,
+          "porcentaje": 1.15,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000e2e",
       "codigo": "36",
       "nombre": "PONTEVEDRA",
       "escanosEnJuego": 7,
+      "participacion": 63.87,
+      "votosValidos": 558779,
       "escanos": {
         "psoe": 2,
         "bng": 1,
         "pp": 4
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 284079,
+          "porcentaje": 50.84,
+          "escanos": 4
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 156880,
+          "porcentaje": 28.08,
+          "escanos": 2
+        },
+        {
+          "partidoId": "bng",
+          "votos": 67227,
+          "porcentaje": 12.03,
+          "escanos": 1
+        },
+        {
+          "partidoId": "iu",
+          "votos": 25834,
+          "porcentaje": 4.62,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 7460,
+          "porcentaje": 1.34,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000e92",
       "codigo": "37",
       "nombre": "SALAMANCA",
       "escanosEnJuego": 4,
+      "participacion": 69.73,
+      "votosValidos": 214666,
       "escanos": {
         "psoe": 1,
         "pp": 3
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 128887,
+          "porcentaje": 60.04,
+          "escanos": 3
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 56331,
+          "porcentaje": 26.24,
+          "escanos": 1
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 13276,
+          "porcentaje": 6.18,
+          "escanos": 0
+        },
+        {
+          "partidoId": "iu",
+          "votos": 9256,
+          "porcentaje": 4.31,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000ef6",
       "codigo": "38",
       "nombre": "SANTA CRUZ DE TENERIFE",
       "escanosEnJuego": 7,
+      "participacion": 58.71,
+      "votosValidos": 457822,
       "escanos": {
         "psoe": 2,
         "cca": 1,
         "pp": 4
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 205221,
+          "porcentaje": 44.83,
+          "escanos": 4
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 107600,
+          "porcentaje": 23.5,
+          "escanos": 2
+        },
+        {
+          "partidoId": "cca",
+          "votos": 90552,
+          "porcentaje": 19.78,
+          "escanos": 1
+        },
+        {
+          "partidoId": "iu",
+          "votos": 20152,
+          "porcentaje": 4.4,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 11316,
+          "porcentaje": 2.47,
+          "escanos": 0
+        },
+        {
+          "partidoId": "equo",
+          "votos": 10173,
+          "porcentaje": 2.22,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000f5a",
       "codigo": "39",
       "nombre": "CANTABRIA",
       "escanosEnJuego": 5,
+      "participacion": 71.56,
+      "votosValidos": 351249,
       "escanos": {
         "pp": 4,
         "psoe": 1
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 183244,
+          "porcentaje": 52.17,
+          "escanos": 4
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 88624,
+          "porcentaje": 25.23,
+          "escanos": 1
+        },
+        {
+          "partidoId": "prc",
+          "votos": 44010,
+          "porcentaje": 12.53,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 12614,
+          "porcentaje": 3.59,
+          "escanos": 0
+        },
+        {
+          "partidoId": "iu",
+          "votos": 12608,
+          "porcentaje": 3.59,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000000fbe",
       "codigo": "40",
       "nombre": "SEGOVIA",
       "escanosEnJuego": 3,
+      "participacion": 76.34,
+      "votosValidos": 92489,
       "escanos": {
         "pp": 2,
         "psoe": 1
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 52173,
+          "porcentaje": 56.41,
+          "escanos": 2
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 24780,
+          "porcentaje": 26.79,
+          "escanos": 1
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 6889,
+          "porcentaje": 7.45,
+          "escanos": 0
+        },
+        {
+          "partidoId": "iu",
+          "votos": 5237,
+          "porcentaje": 5.66,
+          "escanos": 0
+        },
+        {
+          "partidoId": "equo",
+          "votos": 981,
+          "porcentaje": 1.06,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000001022",
       "codigo": "41",
       "nombre": "SEVILLA",
       "escanosEnJuego": 12,
+      "participacion": 71.22,
+      "votosValidos": 1060182,
       "escanos": {
         "iu": 1,
         "psoe": 6,
         "pp": 5
       },
-      "ganador": "psoe"
+      "ganador": "psoe",
+      "partidos": [
+        {
+          "partidoId": "psoe",
+          "votos": 442267,
+          "porcentaje": 41.72,
+          "escanos": 6
+        },
+        {
+          "partidoId": "pp",
+          "votos": 410046,
+          "porcentaje": 38.68,
+          "escanos": 5
+        },
+        {
+          "partidoId": "iu",
+          "votos": 91519,
+          "porcentaje": 8.63,
+          "escanos": 1
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 58502,
+          "porcentaje": 5.52,
+          "escanos": 0
+        },
+        {
+          "partidoId": "pa",
+          "votos": 23302,
+          "porcentaje": 2.2,
+          "escanos": 0
+        },
+        {
+          "partidoId": "equo",
+          "votos": 11313,
+          "porcentaje": 1.07,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000001086",
       "codigo": "42",
       "nombre": "SORIA",
       "escanosEnJuego": 2,
+      "participacion": 67.55,
+      "votosValidos": 51091,
       "escanos": {
         "psoe": 1,
         "pp": 1
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 28063,
+          "porcentaje": 54.93,
+          "escanos": 1
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 16066,
+          "porcentaje": 31.45,
+          "escanos": 1
+        },
+        {
+          "partidoId": "iu",
+          "votos": 2385,
+          "porcentaje": 4.67,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 2190,
+          "porcentaje": 4.29,
+          "escanos": 0
+        },
+        {
+          "partidoId": "equo",
+          "votos": 559,
+          "porcentaje": 1.09,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "0000000000000000000010ea",
       "codigo": "43",
       "nombre": "TARRAGONA",
       "escanosEnJuego": 6,
+      "participacion": 63.67,
+      "votosValidos": 346708,
       "escanos": {
         "ciu": 2,
         "pp": 2,
         "psoe": 2
       },
-      "ganador": "ciu"
+      "ganador": "ciu",
+      "partidos": [
+        {
+          "partidoId": "ciu",
+          "votos": 105846,
+          "porcentaje": 30.53,
+          "escanos": 2
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 90496,
+          "porcentaje": 26.1,
+          "escanos": 2
+        },
+        {
+          "partidoId": "pp",
+          "votos": 81977,
+          "porcentaje": 23.64,
+          "escanos": 2
+        },
+        {
+          "partidoId": "erc",
+          "votos": 25724,
+          "porcentaje": 7.42,
+          "escanos": 0
+        },
+        {
+          "partidoId": "iu",
+          "votos": 18561,
+          "porcentaje": 5.35,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 3672,
+          "porcentaje": 1.06,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "00000000000000000000114e",
       "codigo": "44",
       "nombre": "TERUEL",
       "escanosEnJuego": 3,
+      "participacion": 70.28,
+      "votosValidos": 77229,
       "escanos": {
         "psoe": 1,
         "pp": 2
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 39993,
+          "porcentaje": 51.78,
+          "escanos": 2
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 25426,
+          "porcentaje": 32.92,
+          "escanos": 1
+        },
+        {
+          "partidoId": "iu",
+          "votos": 6103,
+          "porcentaje": 7.9,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 2656,
+          "porcentaje": 3.44,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "0000000000000000000011b2",
       "codigo": "45",
       "nombre": "TOLEDO",
       "escanosEnJuego": 6,
+      "participacion": 76.07,
+      "votosValidos": 384943,
       "escanos": {
         "pp": 4,
         "psoe": 2
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 220474,
+          "porcentaje": 57.27,
+          "escanos": 4
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 112568,
+          "porcentaje": 29.24,
+          "escanos": 2
+        },
+        {
+          "partidoId": "iu",
+          "votos": 22373,
+          "porcentaje": 5.81,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 19089,
+          "porcentaje": 4.96,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000001216",
       "codigo": "46",
       "nombre": "VALÈNCIA/VALENCIA",
       "escanosEnJuego": 16,
+      "participacion": 74.91,
+      "votosValidos": 1423386,
       "escanos": {
         "compromis": 1,
         "pp": 9,
@@ -673,74 +2187,292 @@
         "psoe": 4,
         "upyd": 1
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 743604,
+          "porcentaje": 52.24,
+          "escanos": 9
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 370499,
+          "porcentaje": 26.03,
+          "escanos": 4
+        },
+        {
+          "partidoId": "iu",
+          "votos": 96417,
+          "porcentaje": 6.77,
+          "escanos": 1
+        },
+        {
+          "partidoId": "compromis",
+          "votos": 85797,
+          "porcentaje": 6.03,
+          "escanos": 1
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 84394,
+          "porcentaje": 5.93,
+          "escanos": 1
+        }
+      ]
     },
     {
       "ambitoId": "00000000000000000000127a",
       "codigo": "47",
       "nombre": "VALLADOLID",
       "escanosEnJuego": 5,
+      "participacion": 75.96,
+      "votosValidos": 326333,
       "escanos": {
         "psoe": 2,
         "pp": 3
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 172671,
+          "porcentaje": 52.91,
+          "escanos": 3
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 94521,
+          "porcentaje": 28.96,
+          "escanos": 2
+        },
+        {
+          "partidoId": "iu",
+          "votos": 24223,
+          "porcentaje": 7.42,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 23536,
+          "porcentaje": 7.21,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "0000000000000000000012de",
       "codigo": "48",
       "nombre": "BIZKAIA",
       "escanosEnJuego": 8,
+      "participacion": 68.08,
+      "votosValidos": 639880,
       "escanos": {
         "pp": 1,
         "psoe": 2,
         "pnv": 3,
         "amaiur": 2
       },
-      "ganador": "pnv"
+      "ganador": "pnv",
+      "partidos": [
+        {
+          "partidoId": "pnv",
+          "votos": 208683,
+          "porcentaje": 32.61,
+          "escanos": 3
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 136853,
+          "porcentaje": 21.39,
+          "escanos": 2
+        },
+        {
+          "partidoId": "amaiur",
+          "votos": 122796,
+          "porcentaje": 19.19,
+          "escanos": 2
+        },
+        {
+          "partidoId": "pp",
+          "votos": 113401,
+          "porcentaje": 17.72,
+          "escanos": 1
+        },
+        {
+          "partidoId": "iu",
+          "votos": 24205,
+          "porcentaje": 3.78,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 10886,
+          "porcentaje": 1.7,
+          "escanos": 0
+        },
+        {
+          "partidoId": "equo",
+          "votos": 7387,
+          "porcentaje": 1.15,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "000000000000000000001342",
       "codigo": "49",
       "nombre": "ZAMORA",
       "escanosEnJuego": 3,
+      "participacion": 67.14,
+      "votosValidos": 118122,
       "escanos": {
         "psoe": 1,
         "pp": 2
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 68228,
+          "porcentaje": 57.76,
+          "escanos": 2
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 35059,
+          "porcentaje": 29.68,
+          "escanos": 1
+        },
+        {
+          "partidoId": "iu",
+          "votos": 6161,
+          "porcentaje": 5.22,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 4641,
+          "porcentaje": 3.93,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "0000000000000000000013a6",
       "codigo": "50",
       "nombre": "ZARAGOZA",
       "escanosEnJuego": 7,
+      "participacion": 71.38,
+      "votosValidos": 513893,
       "escanos": {
         "iu": 1,
         "pp": 4,
         "psoe": 2
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 241074,
+          "porcentaje": 46.91,
+          "escanos": 4
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 158167,
+          "porcentaje": 30.78,
+          "escanos": 2
+        },
+        {
+          "partidoId": "iu",
+          "votos": 58904,
+          "porcentaje": 11.46,
+          "escanos": 1
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 32968,
+          "porcentaje": 6.42,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "00000000000000000000140a",
       "codigo": "51",
       "nombre": "CEUTA",
       "escanosEnJuego": 1,
+      "participacion": 53.16,
+      "votosValidos": 31804,
       "escanos": {
         "pp": 1
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 20968,
+          "porcentaje": 65.93,
+          "escanos": 1
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 6445,
+          "porcentaje": 20.26,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 1061,
+          "porcentaje": 3.34,
+          "escanos": 0
+        },
+        {
+          "partidoId": "iu",
+          "votos": 576,
+          "porcentaje": 1.81,
+          "escanos": 0
+        }
+      ]
     },
     {
       "ambitoId": "00000000000000000000146e",
       "codigo": "52",
       "nombre": "MELILLA",
       "escanosEnJuego": 1,
+      "participacion": 49.43,
+      "votosValidos": 26726,
       "escanos": {
         "pp": 1
       },
-      "ganador": "pp"
+      "ganador": "pp",
+      "partidos": [
+        {
+          "partidoId": "pp",
+          "votos": 17828,
+          "porcentaje": 66.71,
+          "escanos": 1
+        },
+        {
+          "partidoId": "psoe",
+          "votos": 6766,
+          "porcentaje": 25.32,
+          "escanos": 0
+        },
+        {
+          "partidoId": "upyd",
+          "votos": 992,
+          "porcentaje": 3.71,
+          "escanos": 0
+        },
+        {
+          "partidoId": "equo",
+          "votos": 427,
+          "porcentaje": 1.6,
+          "escanos": 0
+        }
+      ]
     }
   ],
   "evolucion": {

@@ -76,6 +76,12 @@ export function detalleProvinciaDesdeAmbito(
   base: BaseCircunscripcion,
   actual: Pick<Resultado, "porcEscrutado" | "participacion" | "partidos" | "actualizadoEn">,
   anterior: Pick<Resultado, "participacion" | "partidos"> | null,
+  /**
+   * Agrupaciones de la convocatoria anterior que equivalen a una actual. Por defecto, la misma
+   * clave (simulación: ambas son de 2023). Con datos reales del 29N, los códigos cambian
+   * (PSOE es 1 en 2026 y 2 en 2023): pasa `agrupaciones2023De`.
+   */
+  equivalentesAnteriores: (agrupacion: string) => readonly string[] = (a) => [a],
 ): DetalleProvinciaDashboard {
   const antPorAgrup = new Map(
     (anterior?.partidos ?? []).map((p) => [
@@ -83,12 +89,22 @@ export function detalleProvinciaDesdeAmbito(
       { porcentaje: p.porcentaje, escanos: p.escanos },
     ]),
   );
+  const previoDe = (agrupacion: string) => {
+    const prev = equivalentesAnteriores(agrupacion)
+      .map((a) => antPorAgrup.get(a))
+      .filter((x): x is { porcentaje: number; escanos: number } => x !== undefined);
+    if (prev.length === 0) return undefined;
+    return {
+      porcentaje: Math.round(prev.reduce((s, x) => s + x.porcentaje, 0) * 100) / 100,
+      escanos: prev.reduce((s, x) => s + x.escanos, 0),
+    };
+  };
 
   const partidos: ResultadoPartidoProvincia[] = actual.partidos
     .filter((p) => p.escanos > 0 || p.porcentaje >= 1)
     .sort((a, b) => b.escanos - a.escanos || b.votos - a.votos)
     .map((p) => {
-      const prev = antPorAgrup.get(p.agrupacion);
+      const prev = previoDe(p.agrupacion);
       return {
         agrupacion: p.agrupacion,
         votos: p.votos,

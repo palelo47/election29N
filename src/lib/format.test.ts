@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { formatDelta, formatHora, formatNumero, formatPorcentaje } from "./format";
+import {
+  formatDelta,
+  formatHora,
+  formatNombreAmbito,
+  formatNumero,
+  formatPorcentaje,
+} from "./format";
 
 describe("formato", () => {
   it("números con separador de miles", () => {
@@ -23,5 +29,18 @@ describe("formato", () => {
 
   it("hora peninsular (invierno, UTC+1)", () => {
     expect(formatHora("2026-11-29T20:34:05Z")).toBe("21:34:05");
+  });
+});
+
+describe("formatNombreAmbito", () => {
+  it("escribe los nombres oficiales en mayúsculas como en las maquetas", () => {
+    expect(formatNombreAmbito("TOLEDO")).toBe("Toledo");
+    expect(formatNombreAmbito("SANTA CRUZ DE TENERIFE")).toBe("Santa Cruz de Tenerife");
+    expect(formatNombreAmbito("LAS PALMAS")).toBe("Las Palmas");
+    expect(formatNombreAmbito("LA RIOJA")).toBe("La Rioja");
+    expect(formatNombreAmbito("ARABA/ÁLAVA")).toBe("Araba/Álava");
+    expect(formatNombreAmbito("VALÈNCIA/VALENCIA")).toBe("València/Valencia");
+    expect(formatNombreAmbito("A CORUÑA")).toBe("A Coruña");
+    expect(formatNombreAmbito("ILLES BALEARS")).toBe("Illes Balears");
   });
 });

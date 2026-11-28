@@ -12,6 +12,22 @@ import { ELECCION_A_CODIGO, ESPANA_SCOPE_ID } from "./types";
 
 const DEFAULT_OFFICIAL_API_BASE = "https://resultados.29neleccionesgenerales.es";
 const DEFAULT_TIMEOUT_MS = 8_000;
+/**
+ * El CloudFront de la web oficial filtra por User-Agent: responde 403 al de Node («node»), a
+ * curl y a algunos genéricos, y la ingesta se quedaría sin datos. Se manda uno de navegador
+ * (cambiable con OFFICIAL_API_USER_AGENT) y, si aun así da 403, se reintenta una vez con el de
+ * un Chrome de escritorio.
+ */
+export const DEFAULT_OFFICIAL_USER_AGENT = "Mozilla/5.0 (compatible; ElectionNight29N/1.0)";
+export const FALLBACK_OFFICIAL_USER_AGENT =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36";
+
+function getUserAgents(): string[] {
+  const principal = process.env.OFFICIAL_API_USER_AGENT?.trim() || DEFAULT_OFFICIAL_USER_AGENT;
+  return principal === FALLBACK_OFFICIAL_USER_AGENT
+    ? [principal]
+    : [principal, FALLBACK_OFFICIAL_USER_AGENT];
+}
 
 export class SourceFetchError extends Error {
   readonly status?: number;
@@ -56,19 +72,26 @@ async function fetchValidatedJson<TSchema extends z.ZodType>(
   const fetchFn = options.fetchImpl ?? fetch;
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
 
-  let response: Response;
-  try {
-    response = await fetchFn(url, {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-      },
-      cache: "no-store",
-      signal: AbortSignal.timeout(timeoutMs),
-    });
-  } catch (err) {
-    const reason = err instanceof Error ? err.message : String(err);
-    throw new SourceFetchError(`No se pudo conectar con la fuente oficial: ${reason}`, url);
+  let response: Response | undefined;
+  for (const userAgent of getUserAgents()) {
+    try {
+      response = await fetchFn(url, {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+          "User-Agent": userAgent,
+        },
+        cache: "no-store",
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+    } catch (err) {
+      const reason = err instanceof Error ? err.message : String(err);
+      throw new SourceFetchError(`No se pudo conectar con la fuente oficial: ${reason}`, url);
+    }
+    if (response.status !== 403) break;
+  }
+  if (!response) {
+    throw new SourceFetchError("No se pudo conectar con la fuente oficial", url);
   }
 
   if (!response.ok) {

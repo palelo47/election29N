@@ -4,7 +4,8 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { href: "/", label: "Pactómetro" },
+  { href: "/", label: "Resultados" },
+  { href: "/pactometro", label: "Pactómetro" },
   { href: "/historico", label: "Históricos" },
   { href: "/mapa", label: "Mapa" },
 ] as const;

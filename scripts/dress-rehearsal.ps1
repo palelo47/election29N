@@ -8,7 +8,7 @@ Runs an automated local dress rehearsal following docs/howto/runbook-noche-elect
    - /api/live/estado reports `modo=simulacion`
    - /api/live/resumen advances cleanly from 0% -> 50% -> 100% (350 seats, PP 137 / PSOE 121)
    - /api/live/ambito/000000000000000000000082 returns 51 municipalities
-   - Public pages (/, /historico, /mapa, /porra, /estado) all return HTTP 200
+   - Public pages (/, /pactometro, /historico, /mapa, /porras/admin, /estado) all return HTTP 200
 2. Restarts with simulation disabled (`LIVE_SOURCE=api`) and verifies:
    - /api/estado-interno reports `modo=directo` (confirming simulation is cleanly off)
 #>
@@ -76,7 +76,7 @@ try {
     } -Checks {
         param($base)
 
-        foreach ($route in @("/", "/historico", "/mapa", "/porra", "/estado")) {
+        foreach ($route in @("/", "/pactometro", "/historico", "/mapa", "/porras/admin", "/estado")) {
             $res = Invoke-WebRequest -UseBasicParsing -Uri "$base$route" -TimeoutSec 10
             if ($res.StatusCode -ne 200) { throw "GET $route returned $($res.StatusCode)" }
             Write-Host "  OK GET $route -> 200"

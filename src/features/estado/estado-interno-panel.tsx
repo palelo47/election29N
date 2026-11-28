@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import {
+  Boton,
   Cargando,
   Cifra,
   EstadoError,
@@ -74,15 +75,13 @@ export function EstadoInternoPanel() {
             desactualizado={data.datos.stale}
           />
         </div>
-        <button
-          type="button"
+        <Boton
           onClick={() => {
             void query.refetch();
           }}
-          className="rounded-md border border-line px-3 py-1.5 text-xs font-medium hover:bg-surface-2"
         >
           Actualizar ahora
-        </button>
+        </Boton>
       </div>
 
       {data.datos.error && (
@@ -208,10 +207,10 @@ export function EstadoInternoPanel() {
                   <td className="py-3 pr-4 font-medium">{item.servicio}</td>
                   <td className="py-3 pr-4">{item.metrica}</td>
                   <td className="py-3 pr-4 tabular-nums">{item.limiteMensual}</td>
-                  <td className="py-3 pr-4 font-medium text-warning-ink tabular-nums">
+                  <td className="whitespace-nowrap py-3 pr-4 font-medium text-warning-ink tabular-nums">
                     {item.umbralAvisoPct} %
                   </td>
-                  <td className="py-3 pr-4 font-semibold text-critical-ink tabular-nums">
+                  <td className="whitespace-nowrap py-3 pr-4 font-semibold text-critical-ink tabular-nums">
                     {item.umbralCriticoPct} %
                   </td>
                   <td className="py-3 text-xs text-ink-muted">
