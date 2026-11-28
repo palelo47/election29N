@@ -81,9 +81,13 @@ test.describe("Formulario público de porra (/porras/[id]) en móvil 390 px", ()
     await expect(page.getByText("Reparto completo")).toBeVisible();
     await expect(submitBtn).toBeEnabled();
 
-    // Intento de doble clic rápido solo dispara un POST
-    await submitBtn.click();
-    await submitBtn.click({ force: true }).catch(() => {});
+    // Doble clic rápido: dos clics en el mismo tick, antes de que React desactive el botón.
+    await submitBtn.evaluate((btn: HTMLButtonElement) => {
+      btn.click();
+      btn.click();
+    });
+    // Un clic más mientras envía o redirige: el botón sigue bloqueado y no debe llegar.
+    await submitBtn.click({ timeout: 500 }).catch(() => {});
 
     await expect(page).toHaveURL(/\/$/);
     expect(postCount).toBe(1);
