@@ -104,7 +104,7 @@ export interface EvolucionEscrutinio {
 }
 ```
 
-**Acción pendiente para el humano (si se aprueba la Opción A):** descargar una única vez `02202307_MUNI.zip` desde Infoelectoral a `data/raw/infoelectoral/` para que 2023 tenga la misma reconstrucción municipal que 2011–2019N (los de 2011–2019N ya son descargables automáticamente desde el mirror de `.DAT` oficiales).
+**2023 sin descarga manual (HI-08):** si no está `02202307_MUNI.zip` en `data/raw/infoelectoral/`, `npm run data:historico` reconstruye 2023 con los votos de 2023 de cada municipio que publica la API oficial del 29N como resultado anterior (`escrutinioAnt` en el detalle de cada provincia). Guarda las 52 respuestas en `data/raw/api-29n/07-23-municipios/`, de modo que `--offline` las reutiliza. Si el zip está, se usa el zip.
 
 ---
 

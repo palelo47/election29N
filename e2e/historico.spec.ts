@@ -37,10 +37,21 @@ test.describe("Históricos: escaños según el voto escrutado (HI-06)", () => {
     });
   }
 
-  test("2023 no tiene serie: estado vacío con la nota metodológica", async ({ page }) => {
-    await page.goto("/historico?eleccion=07-23");
-    await expect(page.getByText("No hay serie de escrutinio para esta convocatoria")).toBeVisible();
-    await expect(page.getByRole("img", { name: /Evolución de escaños/ })).toHaveCount(0);
+  test("2023 (por defecto) tiene su serie reconstruida y acaba en el resultado oficial", async ({
+    page,
+  }) => {
+    await page.goto("/historico");
+    const seccion = page.locator("section", {
+      has: page.getByRole("heading", { name: "Escaños según el voto escrutado" }),
+    });
+    await expect(seccion.getByText("Reconstrucción con votos municipales")).toBeVisible();
+    await expect(page.getByText("No hay serie de escrutinio para esta convocatoria")).toHaveCount(
+      0,
+    );
+    await expect(seccion.getByRole("img", { name: /Evolución de escaños/ })).toHaveAttribute(
+      "aria-label",
+      /PP 137, PSOE 121/,
+    );
   });
 });
 

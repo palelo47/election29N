@@ -2402,9 +2402,370 @@
     }
   ],
   "evolucion": {
-    "origen": "no_disponible",
-    "notaMetodologica": "Infoelectoral solo publica los resultados definitivos al 100 % y el fichero municipal de 23J (02202307_MUNI.zip) requiere descarga manual por protección Cloudflare.",
-    "puntos": []
+    "origen": "reconstruida_municipal",
+    "notaMetodologica": "Serie reconstruida con los votos reales de 2023 de cada municipio (Ministerio del Interior, publicados como resultado anterior en la web oficial del 29N) ordenados por tamaño de escrutinio (municipios pequeños primero, capitales al final y retraso horario de Canarias) aplicando D'Hondt por provincia. El cierre al 100 % coincide exactamente con el resultado oficial definitivo.",
+    "puntos": [
+      {
+        "porcEscrutado": 5,
+        "escanos": {
+          "pp": 126,
+          "psoe": 114,
+          "vox": 25,
+          "sumar": 21,
+          "erc": 12,
+          "junts": 12,
+          "bildu": 11,
+          "pnv": 7,
+          "bng": 2,
+          "cca": 0,
+          "upn": 1,
+          "cup": 2,
+          "nc-bc": 0
+        }
+      },
+      {
+        "porcEscrutado": 10,
+        "escanos": {
+          "pp": 122,
+          "psoe": 117,
+          "vox": 29,
+          "sumar": 22,
+          "erc": 11,
+          "junts": 11,
+          "bildu": 9,
+          "pnv": 7,
+          "bng": 2,
+          "cca": 0,
+          "upn": 1,
+          "cup": 2,
+          "nc-bc": 0
+        }
+      },
+      {
+        "porcEscrutado": 15,
+        "escanos": {
+          "pp": 122,
+          "psoe": 118,
+          "vox": 30,
+          "sumar": 25,
+          "erc": 10,
+          "junts": 10,
+          "bildu": 8,
+          "pnv": 7,
+          "bng": 1,
+          "cca": 0,
+          "upn": 1,
+          "cup": 1,
+          "nc-bc": 0
+        }
+      },
+      {
+        "porcEscrutado": 20,
+        "escanos": {
+          "pp": 125,
+          "psoe": 117,
+          "vox": 30,
+          "sumar": 23,
+          "erc": 9,
+          "junts": 10,
+          "bildu": 8,
+          "pnv": 7,
+          "bng": 2,
+          "cca": 0,
+          "upn": 1,
+          "cup": 1,
+          "nc-bc": 0
+        }
+      },
+      {
+        "porcEscrutado": 25,
+        "escanos": {
+          "pp": 124,
+          "psoe": 119,
+          "vox": 30,
+          "sumar": 24,
+          "erc": 9,
+          "junts": 9,
+          "bildu": 9,
+          "pnv": 6,
+          "bng": 1,
+          "cca": 0,
+          "upn": 1,
+          "cup": 1,
+          "nc-bc": 0
+        }
+      },
+      {
+        "porcEscrutado": 30,
+        "escanos": {
+          "pp": 121,
+          "psoe": 117,
+          "vox": 32,
+          "sumar": 27,
+          "erc": 9,
+          "junts": 9,
+          "bildu": 9,
+          "pnv": 6,
+          "bng": 1,
+          "cca": 0,
+          "upn": 1,
+          "cup": 1,
+          "nc-bc": 0
+        }
+      },
+      {
+        "porcEscrutado": 35,
+        "escanos": {
+          "pp": 123,
+          "psoe": 116,
+          "vox": 33,
+          "sumar": 26,
+          "erc": 8,
+          "junts": 9,
+          "bildu": 9,
+          "pnv": 6,
+          "bng": 1,
+          "cca": 0,
+          "upn": 1,
+          "cup": 1,
+          "nc-bc": 0
+        }
+      },
+      {
+        "porcEscrutado": 40,
+        "escanos": {
+          "pp": 123,
+          "psoe": 115,
+          "vox": 34,
+          "sumar": 28,
+          "erc": 8,
+          "junts": 8,
+          "bildu": 8,
+          "pnv": 6,
+          "bng": 1,
+          "cca": 0,
+          "upn": 1,
+          "cup": 1,
+          "nc-bc": 0
+        }
+      },
+      {
+        "porcEscrutado": 45,
+        "escanos": {
+          "pp": 122,
+          "psoe": 117,
+          "vox": 34,
+          "sumar": 27,
+          "erc": 8,
+          "junts": 8,
+          "bildu": 8,
+          "pnv": 6,
+          "bng": 1,
+          "cca": 0,
+          "upn": 1,
+          "cup": 1,
+          "nc-bc": 0
+        }
+      },
+      {
+        "porcEscrutado": 50,
+        "escanos": {
+          "pp": 129,
+          "psoe": 120,
+          "vox": 35,
+          "sumar": 28,
+          "erc": 8,
+          "junts": 8,
+          "bildu": 8,
+          "pnv": 6,
+          "bng": 1,
+          "cca": 3,
+          "upn": 1,
+          "cup": 0,
+          "nc-bc": 1
+        }
+      },
+      {
+        "porcEscrutado": 55,
+        "escanos": {
+          "pp": 132,
+          "psoe": 122,
+          "vox": 34,
+          "sumar": 28,
+          "erc": 8,
+          "junts": 8,
+          "bildu": 8,
+          "pnv": 5,
+          "bng": 1,
+          "cca": 2,
+          "upn": 1,
+          "cup": 0,
+          "nc-bc": 1
+        }
+      },
+      {
+        "porcEscrutado": 60,
+        "escanos": {
+          "pp": 133,
+          "psoe": 123,
+          "vox": 35,
+          "sumar": 28,
+          "erc": 7,
+          "junts": 7,
+          "bildu": 8,
+          "pnv": 5,
+          "bng": 1,
+          "cca": 1,
+          "upn": 1,
+          "cup": 0,
+          "nc-bc": 1
+        }
+      },
+      {
+        "porcEscrutado": 65,
+        "escanos": {
+          "pp": 134,
+          "psoe": 123,
+          "vox": 35,
+          "sumar": 28,
+          "erc": 7,
+          "junts": 7,
+          "bildu": 7,
+          "pnv": 5,
+          "bng": 1,
+          "cca": 1,
+          "upn": 1,
+          "cup": 0,
+          "nc-bc": 1
+        }
+      },
+      {
+        "porcEscrutado": 70,
+        "escanos": {
+          "pp": 132,
+          "psoe": 124,
+          "vox": 35,
+          "sumar": 28,
+          "erc": 7,
+          "junts": 7,
+          "bildu": 7,
+          "pnv": 5,
+          "bng": 1,
+          "cca": 2,
+          "upn": 1,
+          "cup": 0,
+          "nc-bc": 1
+        }
+      },
+      {
+        "porcEscrutado": 75,
+        "escanos": {
+          "pp": 134,
+          "psoe": 122,
+          "vox": 35,
+          "sumar": 30,
+          "erc": 7,
+          "junts": 7,
+          "bildu": 6,
+          "pnv": 5,
+          "bng": 1,
+          "cca": 1,
+          "upn": 1,
+          "cup": 0,
+          "nc-bc": 1
+        }
+      },
+      {
+        "porcEscrutado": 80,
+        "escanos": {
+          "pp": 134,
+          "psoe": 123,
+          "vox": 35,
+          "sumar": 30,
+          "erc": 7,
+          "junts": 7,
+          "bildu": 6,
+          "pnv": 5,
+          "bng": 1,
+          "cca": 1,
+          "upn": 1,
+          "cup": 0,
+          "nc-bc": 0
+        }
+      },
+      {
+        "porcEscrutado": 85,
+        "escanos": {
+          "pp": 133,
+          "psoe": 123,
+          "vox": 35,
+          "sumar": 30,
+          "erc": 7,
+          "junts": 7,
+          "bildu": 6,
+          "pnv": 5,
+          "bng": 1,
+          "cca": 2,
+          "upn": 1,
+          "cup": 0,
+          "nc-bc": 0
+        }
+      },
+      {
+        "porcEscrutado": 90,
+        "escanos": {
+          "pp": 135,
+          "psoe": 122,
+          "vox": 34,
+          "sumar": 30,
+          "erc": 7,
+          "junts": 7,
+          "bildu": 6,
+          "pnv": 5,
+          "bng": 1,
+          "cca": 1,
+          "upn": 1,
+          "cup": 0,
+          "nc-bc": 1
+        }
+      },
+      {
+        "porcEscrutado": 95,
+        "escanos": {
+          "pp": 135,
+          "psoe": 122,
+          "vox": 33,
+          "sumar": 31,
+          "erc": 7,
+          "junts": 7,
+          "bildu": 6,
+          "pnv": 5,
+          "bng": 1,
+          "cca": 1,
+          "upn": 1,
+          "cup": 0,
+          "nc-bc": 1
+        }
+      },
+      {
+        "porcEscrutado": 100,
+        "escanos": {
+          "pp": 137,
+          "psoe": 121,
+          "vox": 33,
+          "sumar": 31,
+          "erc": 7,
+          "junts": 7,
+          "bildu": 6,
+          "pnv": 5,
+          "bng": 1,
+          "cca": 1,
+          "upn": 1,
+          "cup": 0,
+          "nc-bc": 0
+        }
+      }
+    ]
   },
   "anterior": "11-19"
 }
