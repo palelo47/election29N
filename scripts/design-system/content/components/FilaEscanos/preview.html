@@ -1,0 +1,50 @@
+<!-- @dsCard group="Formularios" height=170 -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>FilaEscanos</title>
+  </head>
+  <body class="bg-surface p-4">
+    <div id="root"></div>
+    <script>
+      var E = window.E29N,
+        h = React.createElement,
+        useState = React.useState;
+      var tema =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "oscuro" : "claro";
+      function color(o) {
+        return E.colorPartido(
+          o.agrupaciones === "resto" ? "resto" : o.agrupaciones[0],
+          o.colorOficial,
+          tema,
+        );
+      }
+      function Demo() {
+        var ops = E.TIPOS_PORRA.espana.opciones.slice(0, 3);
+        var s = useState({ pp: 141, psoe: 112, vox: 0 });
+        return h(
+          "div",
+          { className: "max-w-md divide-y divide-line" },
+          ops.map(function (o) {
+            return h(E.FilaEscanos, {
+              key: o.id,
+              id: o.id,
+              siglas: o.siglas,
+              nombre: o.nombre,
+              color: color(o),
+              valor: s[0][o.id],
+              max: 350,
+              onCambio: function (v) {
+                var n = Object.assign({}, s[0]);
+                n[o.id] = v;
+                s[1](n);
+              },
+            });
+          }),
+        );
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+    </script>
+  </body>
+</html>

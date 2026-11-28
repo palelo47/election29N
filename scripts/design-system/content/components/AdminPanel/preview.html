@@ -1,0 +1,147 @@
+<!-- @dsCard group="Pantallas · Admin" page=true width=1024 height=520 subtitle="/porras/admin con sesión · escritorio" -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Admin · panel</title>
+  </head>
+  <body class="bg-plane">
+    <div id="root"></div>
+    <script>
+      var E = window.E29N,
+        h = React.createElement,
+        useState = React.useState;
+      var tema =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "oscuro" : "claro";
+      function color(o) {
+        return E.colorPartido(
+          o.agrupaciones === "resto" ? "resto" : o.agrupaciones[0],
+          o.colorOficial,
+          tema,
+        );
+      }
+      var PORRAS = [
+        {
+          id: "3f6c1a52",
+          nombre: "Porra de la oficina",
+          tipo: "espana",
+          abierta: true,
+          participantes: 23,
+        },
+        {
+          id: "9b2e77d0",
+          nombre: "Porra del grup",
+          tipo: "catalunya",
+          abierta: true,
+          participantes: 8,
+        },
+        { id: "c41a0f9e", nombre: "Familia", tipo: "espana", abierta: false, participantes: 0 },
+      ];
+      function Panel() {
+        var borrar = useState(null),
+          copiado = useState(null);
+        return h(
+          "div",
+          { className: "mx-auto max-w-5xl space-y-4 px-4 py-6" },
+          h(
+            "div",
+            { className: "flex flex-wrap items-center justify-between gap-3" },
+            h("h1", { className: "text-2xl font-bold tracking-tight" }, "Porras"),
+            h(
+              "div",
+              { className: "flex gap-2" },
+              h(E.Boton, { variante: "fantasma" }, "Salir"),
+              h(E.Boton, { variante: "primario" }, "Nueva porra"),
+            ),
+          ),
+          h(
+            "ul",
+            { className: "space-y-3" },
+            PORRAS.map(function (p) {
+              var def = E.TIPOS_PORRA[p.tipo];
+              return h(
+                "li",
+                { key: p.id, className: "rounded-xl border border-line bg-surface p-4" },
+                h(
+                  "div",
+                  {
+                    className: "flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between",
+                  },
+                  h(
+                    "div",
+                    { className: "min-w-0 space-y-1" },
+                    h("p", { className: "truncate font-semibold" }, p.nombre),
+                    h(
+                      "div",
+                      { className: "flex flex-wrap items-center gap-2 text-sm text-ink-muted" },
+                      h(E.Insignia, null, def.nombre + " · " + def.escanosTotales),
+                      p.abierta
+                        ? h(E.Insignia, { tono: "bien" }, "Abierta")
+                        : h(E.Insignia, null, "Cerrada"),
+                      h(
+                        "span",
+                        { className: "tabular-nums" },
+                        E.formatNumero(p.participantes) +
+                          (p.participantes === 1 ? " participante" : " participantes"),
+                      ),
+                    ),
+                  ),
+                  borrar[0] === p.id
+                    ? h(
+                        "div",
+                        { className: "flex flex-wrap items-center gap-2", role: "alert" },
+                        h(
+                          "span",
+                          { className: "text-sm text-critical-ink" },
+                          "¿Eliminar la porra y sus " + p.participantes + " participaciones?",
+                        ),
+                        h(E.Boton, { tamano: "sm", variante: "peligro" }, "Eliminar"),
+                        h(
+                          E.Boton,
+                          {
+                            tamano: "sm",
+                            variante: "fantasma",
+                            onClick: function () {
+                              borrar[1](null);
+                            },
+                          },
+                          "Cancelar",
+                        ),
+                      )
+                    : h(
+                        "div",
+                        { className: "flex flex-wrap gap-2" },
+                        h(
+                          E.Boton,
+                          {
+                            tamano: "sm",
+                            onClick: function () {
+                              copiado[1](p.id);
+                            },
+                          },
+                          copiado[0] === p.id ? "Enlace copiado" : "Copiar enlace",
+                        ),
+                        h(E.Boton, { tamano: "sm" }, "Participaciones"),
+                        h(E.Boton, { tamano: "sm" }, "Editar"),
+                        h(
+                          E.Boton,
+                          {
+                            tamano: "sm",
+                            variante: "peligro",
+                            onClick: function () {
+                              borrar[1](p.id);
+                            },
+                          },
+                          "Eliminar",
+                        ),
+                      ),
+                ),
+              );
+            }),
+          ),
+        );
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(h(Panel));
+    </script>
+  </body>
+</html>

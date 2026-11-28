@@ -1,0 +1,37 @@
+<!-- @dsCard group="Formularios" height=120 subtitle="Primario, secundario, peligro, fantasma y cargando" -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Boton</title>
+  </head>
+  <body class="bg-surface p-4">
+    <div id="root" class="flex flex-wrap items-center gap-2"></div>
+    <script>
+      var E = window.E29N,
+        h = React.createElement,
+        useState = React.useState;
+      var tema =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "oscuro" : "claro";
+      function color(o) {
+        return E.colorPartido(
+          o.agrupaciones === "resto" ? "resto" : o.agrupaciones[0],
+          o.colorOficial,
+          tema,
+        );
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(
+        h(
+          React.Fragment,
+          null,
+          h(E.Boton, { variante: "primario" }, "Enviar participación"),
+          h(E.Boton, null, "Copiar enlace"),
+          h(E.Boton, { variante: "peligro" }, "Eliminar"),
+          h(E.Boton, { variante: "fantasma" }, "Cancelar"),
+          h(E.Boton, { variante: "primario", cargando: true }, "Enviar"),
+          h(E.Boton, { tamano: "sm" }, "Ver participaciones"),
+        ),
+      );
+    </script>
+  </body>
+</html>

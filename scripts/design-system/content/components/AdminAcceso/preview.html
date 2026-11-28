@@ -1,0 +1,63 @@
+<!-- @dsCard group="Pantallas · Admin" page=true width=390 height=520 subtitle="/porras/admin sin sesión · móvil" -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Admin · acceso</title>
+  </head>
+  <body class="bg-plane p-4">
+    <div id="root"></div>
+    <script>
+      var E = window.E29N,
+        h = React.createElement,
+        useState = React.useState;
+      var tema =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "oscuro" : "claro";
+      function color(o) {
+        return E.colorPartido(
+          o.agrupaciones === "resto" ? "resto" : o.agrupaciones[0],
+          o.colorOficial,
+          tema,
+        );
+      }
+      function Acceso() {
+        var c = useState("");
+        return h(
+          "div",
+          { className: "mx-auto max-w-sm space-y-4 pt-10" },
+          h("h1", { className: "text-2xl font-bold tracking-tight" }, "Administración de porras"),
+          h(
+            E.Tarjeta,
+            null,
+            h(
+              "form",
+              {
+                className: "space-y-4",
+                onSubmit: function (e) {
+                  e.preventDefault();
+                },
+              },
+              h(E.CampoTexto, {
+                id: "codigo",
+                etiqueta: "Código de acceso",
+                tipo: "password",
+                valor: c[0],
+                onCambio: c[1],
+                obligatorio: true,
+                autoComplete: "current-password",
+                error: "Código incorrecto. Te quedan 4 intentos antes de una pausa de 15 minutos.",
+              }),
+              h(E.Boton, { variante: "primario", anchoCompleto: true, type: "submit" }, "Entrar"),
+            ),
+          ),
+          h(
+            "p",
+            { className: "text-sm text-ink-muted" },
+            "Esta página no aparece en la navegación. El código lo da quien gestiona el proyecto.",
+          ),
+        );
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(h(Acceso));
+    </script>
+  </body>
+</html>

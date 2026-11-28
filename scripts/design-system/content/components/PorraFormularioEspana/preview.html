@@ -1,0 +1,130 @@
+<!-- @dsCard group="Pantallas · Porras" page=true width=390 height=1180 subtitle="/porras/[id] · España · móvil 390 px" -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Porra · formulario España</title>
+  </head>
+  <body class="bg-plane">
+    <div id="root"></div>
+    <script>
+      var E = window.E29N,
+        h = React.createElement,
+        useState = React.useState;
+      var tema =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "oscuro" : "claro";
+      function color(o) {
+        return E.colorPartido(
+          o.agrupaciones === "resto" ? "resto" : o.agrupaciones[0],
+          o.colorOficial,
+          tema,
+        );
+      }
+      var TIPO = "espana";
+      function Formulario() {
+        var def = E.TIPOS_PORRA[TIPO];
+        var inicial = { pp: 141, psoe: 112, vox: 38, fa: 21, regionalistas: 0 };
+        var esc = useState(inicial),
+          nom = useState("Marta"),
+          nota = useState(""),
+          env = useState(false);
+        var suma = E.sumaEscanosPorra(TIPO, esc[0]);
+        return h(
+          "div",
+          { className: "flex min-h-full flex-col" },
+          h(
+            "div",
+            { className: "flex-1 space-y-4 px-4 pt-6 pb-4" },
+            h(
+              "header",
+              { className: "space-y-1" },
+              h("p", { className: "text-sm text-ink-muted" }, "Porra · " + def.nombre),
+              h("h1", { className: "text-2xl font-bold tracking-tight" }, "Porra de la oficina"),
+              h(
+                "p",
+                { className: "text-sm text-ink-muted" },
+                "Reparte los " +
+                  def.escanosTotales +
+                  " escaños del " +
+                  def.ambito +
+                  ". Se cierra a las 20:00 del 29 de noviembre.",
+              ),
+            ),
+            h(
+              E.Tarjeta,
+              { titulo: "Tus datos" },
+              h(
+                "div",
+                { className: "space-y-4" },
+                h(E.CampoTexto, {
+                  id: "nombre",
+                  etiqueta: "Tu nombre",
+                  valor: nom[0],
+                  onCambio: nom[1],
+                  max: 40,
+                  obligatorio: true,
+                  autoComplete: "given-name",
+                }),
+                h(E.CampoTexto, {
+                  id: "nota",
+                  etiqueta: "Nota",
+                  tipo: "textarea",
+                  valor: nota[0],
+                  onCambio: nota[1],
+                  max: 280,
+                  ayuda: "Solo la verá quien organiza la porra.",
+                }),
+              ),
+            ),
+            h(
+              E.Tarjeta,
+              { titulo: "Escaños" },
+              h(
+                "div",
+                { className: "divide-y divide-line" },
+                def.opciones.map(function (o) {
+                  return h(E.FilaEscanos, {
+                    key: o.id,
+                    id: o.id,
+                    siglas: o.siglas,
+                    nombre: o.nombre,
+                    color: color(o),
+                    valor: esc[0][o.id],
+                    max: def.escanosTotales,
+                    onCambio: function (v) {
+                      var n = Object.assign({}, esc[0]);
+                      n[o.id] = v;
+                      esc[1](n);
+                    },
+                  });
+                }),
+              ),
+            ),
+          ),
+          h(
+            "div",
+            {
+              className:
+                "sticky bottom-0 space-y-3 border-t border-line bg-plane/95 px-4 py-3 backdrop-blur",
+            },
+            h(E.ContadorReparto, { asignados: suma, total: def.escanosTotales }),
+            h(
+              E.Boton,
+              {
+                variante: "primario",
+                anchoCompleto: true,
+                disabled: suma !== def.escanosTotales || nom[0].trim().length < 2,
+                cargando: env[0],
+                onClick: function () {
+                  env[1](true);
+                },
+              },
+              "Enviar participación",
+            ),
+          ),
+        );
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(h(Formulario));
+    </script>
+  </body>
+</html>

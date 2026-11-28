@@ -22,18 +22,25 @@ Tres tipos de dato:
   - `config:pollMs` con el intervalo de polling, que se puede cambiar en caliente;
   - las claves de la porra (ver el [modelo de datos](../architecture/data-model.md)).
 
-### Identidad en la porra: sin login
+### Identidad en las porras: admin con código, participantes sin login
 
-- Cualquiera **crea una porra** (un grupo) y obtiene un enlace para compartir: `/porra/{porraId}`.
-- Para **apostar** basta un **nick** único dentro de la porra. Al apostar, el servidor devuelve un **token secreto** que el navegador guarda en `localStorage`; con él se puede editar la apuesta hasta las 20:00.
-- Riesgos aceptados: alguien con el enlace puede crear nicks falsos (es una porra entre amigos) y, si se pierde el token, no se puede editar.
-- Mitigaciones: límite de apuestas por porra (p. ej. 200), nick de 2 a 24 caracteres y rate limit por IP en la creación.
-- **El cierre a las 20:00:00 Europe/Madrid lo comprueba el servidor**, nunca el reloj del navegador.
+*Revisado el 28/11/2026 (PR-01): sustituye al diseño inicial de porra creada por cualquiera con nick y token.*
+
+- **Solo el admin crea porras.** Entra en `/porras/admin` con un código único, guardado en Redis como hash con sal (PR-02). La sesión es una cookie `HttpOnly` firmada.
+- Cada porra tiene un **UUID v4** y se comparte como `/porras/<uuid>`. No aparece en la navegación pública.
+- **Participar no pide login:** nombre, nota y escaños, una vez y sin edición posterior. Nadie que no sea admin ve participantes, cuántos hay ni otras porras.
+- Mitigaciones de abuso:
+  - rate limit por IP (con la IP hasheada);
+  - un máximo de 500 participaciones por porra;
+  - validación estricta en servidor (PR-04).
+- Riesgo aceptado: alguien con el enlace puede enviar varias participaciones con nombres distintos (es una porra entre conocidos).
+- **El cierre a las 20:00:00 Europe/Madrid lo comprueba el servidor**, nunca el reloj del navegador. El admin puede cerrar antes.
+- Contrato y claves: `src/lib/porras/types.ts` y [modelo de datos](../architecture/data-model.md#porras-redis).
 
 ## Alternativas descartadas
 
 - **Neon Postgres:** más potente, pero hacen falta migraciones y un ORM, y la porra es clave-valor.
-- **Login (Auth.js o Clerk):** fricción para compartir por WhatsApp y más trabajo. No compensa para una noche.
+- **Login para participantes (Auth.js o Clerk):** fricción para compartir por WhatsApp y más trabajo. No compensa para una noche. El admin usa un código propio (PR-02).
 - **Vercel Blob para el último dato bueno:** las escrituras frecuentes cuentan como operaciones avanzadas en Hobby. Redis es más simple.
 
 ## Límites a vigilar (comprobar en el panel de Upstash)

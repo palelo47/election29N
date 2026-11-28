@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { isNavItemActive, NAV_ITEMS } from "@/components/nav-items";
 
 describe("NAV_ITEMS", () => {
-  it("exposes the four dashboard sections", () => {
-    expect(NAV_ITEMS.map((item) => item.href)).toEqual(["/", "/historico", "/mapa", "/porra"]);
+  it("exposes the three public dashboard sections (porras are reached only by direct link)", () => {
+    expect(NAV_ITEMS.map((item) => item.href)).toEqual(["/", "/historico", "/mapa"]);
   });
 });
 
@@ -17,7 +17,7 @@ describe("isNavItemActive", () => {
     expect(isNavItemActive("/historico", "/historico")).toBe(true);
     expect(isNavItemActive("/mapa", "/mapa")).toBe(true);
     expect(isNavItemActive("/mapa/madrid", "/mapa")).toBe(true);
-    expect(isNavItemActive("/porra", "/mapa")).toBe(false);
+    expect(isNavItemActive("/historico", "/mapa")).toBe(false);
     expect(isNavItemActive("/mapas", "/mapa")).toBe(false);
   });
 });

@@ -1,0 +1,177 @@
+<!-- @dsCard group="Pantallas · Admin" page=true width=1024 height=980 subtitle="Crear o editar una porra y ver sus participaciones" -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Admin · porra</title>
+  </head>
+  <body class="bg-plane">
+    <div id="root"></div>
+    <script>
+      var E = window.E29N,
+        h = React.createElement,
+        useState = React.useState;
+      var tema =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "oscuro" : "claro";
+      function color(o) {
+        return E.colorPartido(
+          o.agrupaciones === "resto" ? "resto" : o.agrupaciones[0],
+          o.colorOficial,
+          tema,
+        );
+      }
+      var PARTS = [
+        {
+          nombre: "Marta",
+          hora: "2026-11-29T17:02:11Z",
+          nota: "Remontada final.",
+          escanos: { pp: 141, psoe: 112, vox: 38, fa: 21, regionalistas: 38 },
+        },
+        {
+          nombre: "Luis",
+          hora: "2026-11-29T18:47:30Z",
+          nota: "",
+          escanos: { pp: 150, psoe: 105, vox: 44, fa: 15, regionalistas: 36 },
+        },
+      ];
+      function Editor() {
+        var n = useState("Porra de la oficina"),
+          tipo = useState("espana"),
+          cierre = useState("2026-11-29T20:00");
+        var def = E.TIPOS_PORRA.espana;
+        return h(
+          "div",
+          { className: "mx-auto max-w-5xl space-y-4 px-4 py-6" },
+          h("h1", { className: "text-2xl font-bold tracking-tight" }, "Editar porra"),
+          h(
+            E.Tarjeta,
+            { titulo: "Datos" },
+            h(
+              "div",
+              { className: "grid gap-4 sm:grid-cols-2" },
+              h(E.CampoTexto, {
+                id: "nombre",
+                etiqueta: "Nombre",
+                valor: n[0],
+                onCambio: n[1],
+                max: 80,
+                obligatorio: true,
+              }),
+              h(E.CampoTexto, {
+                id: "cierre",
+                etiqueta: "Cierre (hora de Madrid)",
+                tipo: "datetime-local",
+                valor: cierre[0],
+                onCambio: cierre[1],
+                obligatorio: true,
+                ayuda: "Por defecto, las 20:00 del 29 de noviembre.",
+              }),
+              h(
+                "fieldset",
+                { className: "space-y-2 sm:col-span-2" },
+                h("legend", { className: "text-sm font-medium" }, "Tipo"),
+                h(
+                  "div",
+                  { className: "grid gap-2 sm:grid-cols-2" },
+                  ["espana", "catalunya"].map(function (t) {
+                    var d = E.TIPOS_PORRA[t],
+                      activo = tipo[0] === t;
+                    return h(
+                      "label",
+                      {
+                        key: t,
+                        className:
+                          "flex cursor-pointer items-start gap-3 rounded-lg border p-3 " +
+                          (activo ? "border-ink bg-surface-2" : "border-line"),
+                      },
+                      h("input", {
+                        type: "radio",
+                        name: "tipo",
+                        checked: activo,
+                        onChange: function () {
+                          tipo[1](t);
+                        },
+                        className: "mt-1",
+                      }),
+                      h(
+                        "span",
+                        null,
+                        h(
+                          "span",
+                          { className: "block font-medium" },
+                          d.nombre + " · " + d.escanosTotales + " escaños",
+                        ),
+                        h(
+                          "span",
+                          { className: "block text-sm text-ink-muted" },
+                          d.opciones
+                            .map(function (o) {
+                              return o.siglas;
+                            })
+                            .join(" · "),
+                        ),
+                      ),
+                    );
+                  }),
+                ),
+                h(
+                  "p",
+                  { className: "text-sm text-ink-muted" },
+                  "No se puede cambiar el tipo cuando ya hay participaciones.",
+                ),
+              ),
+            ),
+            h(
+              "div",
+              { className: "mt-4 flex flex-wrap justify-end gap-2" },
+              h(E.Boton, { variante: "fantasma" }, "Cancelar"),
+              h(E.Boton, { variante: "primario" }, "Guardar"),
+            ),
+          ),
+          h(
+            E.Tarjeta,
+            {
+              titulo: "Participaciones",
+              extra: h("span", { className: "tabular-nums" }, PARTS.length + " participantes"),
+            },
+            h(
+              "ul",
+              { className: "divide-y divide-line" },
+              PARTS.map(function (p, i) {
+                return h(
+                  "li",
+                  { key: i, className: "space-y-2 py-3" },
+                  h(
+                    "div",
+                    { className: "flex flex-wrap items-baseline justify-between gap-2" },
+                    h("span", { className: "font-medium" }, p.nombre),
+                    h(
+                      "span",
+                      { className: "text-sm text-ink-muted tabular-nums" },
+                      E.formatHora(p.hora),
+                    ),
+                  ),
+                  p.nota
+                    ? h("p", { className: "text-sm text-ink-muted" }, "«" + p.nota + "»")
+                    : null,
+                  h(E.Leyenda, {
+                    titulo: "Escaños de " + p.nombre,
+                    elementos: def.opciones.map(function (o) {
+                      return {
+                        id: o.id,
+                        etiqueta: o.siglas,
+                        color: color(o),
+                        valor: String(p.escanos[o.id]),
+                      };
+                    }),
+                  }),
+                );
+              }),
+            ),
+          ),
+        );
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(h(Editor));
+    </script>
+  </body>
+</html>
