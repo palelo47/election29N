@@ -6,6 +6,7 @@ import { expect, test } from "@playwright/test";
  */
 const RUTAS = [
   "/",
+  "/pactometro",
   "/historico",
   "/mapa",
   "/porras/admin",
