@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { Cargando } from "@/components/ui";
-import { PARAMETRO_PROVINCIA, ProvinciasPortada } from "@/features/portada";
+import { ProvinciasPortada } from "@/features/portada";
+import { PARAMETRO_PROVINCIA } from "@/features/portada/parametros";
 
 interface MapaPageProps {
   params: Promise<{ ambito?: string[] }>;

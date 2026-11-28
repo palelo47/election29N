@@ -6,8 +6,9 @@ import { useQuery } from "@tanstack/react-query";
 import { MapaProvinciasLive } from "@/features/mapa";
 import type { EstadoEnDirecto, ResumenEnDirecto } from "@/lib/sources/types";
 import { DetalleProvincia, type ProvinciaElegida } from "./detalle-provincia";
+import { PARAMETRO_PROVINCIA } from "./parametros";
 
-export const PARAMETRO_PROVINCIA = "provincia";
+export { PARAMETRO_PROVINCIA };
 
 async function fetchJson<T>(url: string): Promise<T> {
   const response = await fetch(url);
