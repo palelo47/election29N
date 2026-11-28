@@ -101,6 +101,23 @@ Se ven en los dos temas con el selector de tema de la página. El contrato de da
   - Botones: Guardar (primario) y Cancelar (fantasma).
 - **Participaciones**: `Tarjeta` con el número de participantes en `extra`. Por cada una: nombre, hora (`formatHora`), nota entre comillas en `ink-muted` y una `Leyenda` con sigla y escaños de cada opción.
 
+### Scoring en el admin: seguir y finalizar porra (PR-08)
+
+Maquetas vivas en el grupo **Pantallas · Admin**: *Seguir porra* (escritorio, con el conmutador «Aún sin datos»), *Seguir porra · móvil*, *Finalizar porra* y *Resultados finales* (escritorio y móvil). Están hechas con las vistas reales de `src/features/porras/clasificacion-vistas.tsx` y la clasificación de `calcularClasificacion()`, así que lo que se ve es lo que pinta la app. Reglas del cálculo: `docs/architecture/data-model.md`, «Scoring de las porras».
+
+- **Puntos** como cifra principal: `100 · (1 − error total)`, con un decimal y «pts» («65,8 pts»). 100 = acierto perfecto; el peor de la porra en las dos partes saca 0. Debajo, en `ink-muted`, los dos errores: «Bloque 0,6 % · Partidos 5,3 esc.».
+- **Entrada** desde cada ficha del listado: «Seguir» (secundario) abre la pantalla; las porras finalizadas llevan la insignia «Finalizada» (bien) en vez de «Abierta»/«Cerrada», y «Resultados» en vez de «Seguir».
+- **Seguir porra**, de arriba abajo:
+  1. «← Porras» (fantasma), nombre como h1, insignias de tipo y «En directo» (aviso), y nº de participantes. «Finalizar porra» es el único botón primario, a la derecha (debajo en móvil); desactivado sin datos.
+  2. `UltimaActualizacion` con hora y % escrutado («Sin actualizar desde…» si el directo está `stale`).
+  3. Tres `Cifra`: Escrutado, Participantes y «Va ganando» (nombre + puntos). En móvil, 2 + 1 a lo ancho.
+  4. `Tarjeta` «Clasificación» (3/5 en escritorio): una fila por participante con puesto («1.º»), nombre, errores y puntos. Cada fila se despliega (`<details>`, 44 px) y muestra la nota, su apuesta por opción con sigla y color, la diferencia con el real («+9», «−3», «=») y el bloque predicho. Al pie, cómo se puntúa en una frase.
+  5. `Tarjeta` «Resultado ahora» (2/5): `Leyenda` con los escaños reales por opción y el bloque de la derecha («PP+VOX: 179 de 350»).
+  - **Aún sin datos**: `EstadoVacio` «Aún sin datos» en lugar de cifras y tarjetas; la página se refresca sola con el polling de la app.
+  - **Error de refresco**: `EstadoError` encima, sin quitar la última clasificación buena.
+- **Finalizar**: al pulsar, aparece bajo la cabecera una `Tarjeta` «¿Finalizar la porra ahora?» (nunca `confirm()`) con el % escrutado, «No se puede deshacer», un aviso (aviso) si el escrutinio no ha llegado al 100 %, y «Cancelar» (fantasma) / «Sí, finalizar» (primario, «Finalizando…» mientras envía).
+- **Resultados finales**: cabecera con «Finalizada» (bien) y «Resultado con el 99,8 % escrutado, congelado a las 00:58:40». Podio de tres tarjetas (el 1.º con borde `ink`) con puesto, nombre, puntos grandes y nota; debajo, «Clasificación final» (la misma lista) y «Resultado final». Empates: comparten puesto y se ven los dos en el podio.
+
 ### Reglas comunes
 
 - **Sin colores sueltos**: solo tokens. Los partidos llevan `colorPartido()` y siempre su sigla; «Regionalistas» y «Otros» van en el gris de `COLOR_OTROS`.

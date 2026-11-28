@@ -341,6 +341,7 @@ const piezas = css.match(themeInline).join("\n");
 const fuente = (p) => relative(AQUI, p).replaceAll("\\", "/");
 const entradaCss = `@import "tailwindcss" source(none);
 @source "${fuente(join(RAIZ, "src/components"))}";
+@source "${fuente(join(RAIZ, "src/features/porras"))}";
 @source "${fuente(join(PROYECTO, "components"))}";
 ${piezas}
 body { background-color: var(--plane); color: var(--ink); font-family: var(--font-sans); }
