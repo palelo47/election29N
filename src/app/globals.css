@@ -95,6 +95,11 @@ body {
   outline-offset: 2px;
 }
 
+/* Elementos que solo reciben el foco por programa (contenido de un diálogo): sin anillo. */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
