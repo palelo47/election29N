@@ -35,7 +35,7 @@ export function SiteNav() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center justify-center rounded-md px-2 text-center text-sm font-medium sm:min-h-9 sm:px-3 ${
+                className={`inline-flex min-h-11 items-center justify-center rounded-md px-1 text-center text-xs font-medium sm:min-h-9 sm:px-3 sm:text-sm ${
                   isActive
                     ? "bg-ink text-plane"
                     : "text-ink-muted hover:bg-surface-2 hover:text-ink"
