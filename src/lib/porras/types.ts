@@ -6,6 +6,9 @@
  * Ver docs/architecture/data-model.md («Porras») y docs/adr/0005-almacenamiento.md.
  */
 
+import type { ResultadoRealPorra } from "./resultado-real";
+import type { Clasificacion } from "./scoring";
+
 // ----------------------------------------------------------------------------- tipos de porra
 
 export type TipoPorra = "espana" | "catalunya";
@@ -272,6 +275,30 @@ export interface DatosPorraAdmin {
  * La clasificación se calcula al vuelo; solo se guarda al finalizar la porra.
  */
 
+/**
+ * Foto final de una porra (PR-12): se guarda al finalizarla y no cambia después.
+ * GET de la clasificación la devuelve en vez de la del directo.
+ */
+export interface FinalPorra {
+  porraId: string;
+  /** ISO 8601 del momento en que el admin la finalizó. */
+  finalizadaEn: string;
+  resultado: ResultadoRealPorra;
+  clasificacion: Clasificacion;
+}
+
+/** GET /api/porras/admin/porras/[id]/clasificacion (PR-11). */
+export interface ClasificacionPorraAdmin {
+  porra: { id: string; nombre: string; tipo: TipoPorra; abierta: boolean };
+  participantes: number;
+  /** "final": foto congelada al finalizar; "directo": calculada ahora con el escrutinio. */
+  fuente: "directo" | "final";
+  finalizadaEn: string | null;
+  resultado: ResultadoRealPorra;
+  /** null mientras no hay datos de escrutinio («Aún sin datos»). */
+  clasificacion: Clasificacion | null;
+}
+
 // ----------------------------------------------------------------------------- claves en Redis
 
 /** Esquema de claves en Upstash Redis (una base por entorno; ver ADR 0005). */
@@ -282,6 +309,8 @@ export const CLAVES_PORRAS = {
   porra: (id: string) => `porras:porra:${id}`,
   /** HASH participacionId → JSON de `Participacion`. HLEN = número de participantes. */
   participaciones: (id: string) => `porras:porra:${id}:participaciones`,
+  /** STRING JSON con la `FinalPorra` (PR-12). Existe solo si la porra está finalizada. */
+  final: (id: string) => `porras:porra:${id}:final`,
   /** STRING JSON con el hash con sal del código de admin (PR-02). */
   codigoAdmin: "porras:admin:code",
   /** Contador con TTL para el rate limit (hashIp = hash de la IP, nunca la IP en claro). */

@@ -156,6 +156,8 @@ Gana quien tenga **menos error total**. El error total pesa al 50 % dos errores,
 
 **Resultado real.** Sale de `/api/live/resumen` con `resultadoPorOpcion()`: en `espana`, los escaños nacionales; en `catalunya`, la suma de Barcelona, Girona, Lleida y Tarragona. Lo calcula `getResultadoRealPorra()` (`src/lib/porras/resultado-real.ts`, PR-10) sobre el mismo `getResumenEnDirecto()` que la portada; en Catalunya el % escrutado es la media de sus cuatro provincias ponderada por escaños. La simulación (`dev:mock`) usa las agrupaciones de 2023, así que se traducen a las de 2026 (PP, PSOE, VOX, SUMAR → FA, ERC, Junts) con `EQUIVALENCIA_SIMULACION_2023_A_2026`. Durante la noche son los escaños del escrutinio en curso, así que la clasificación «en directo» cambia; al **finalizar**, el admin congela el resultado y la clasificación de ese momento.
 
+**Seguir porra (PR-11):** `GET /api/porras/admin/porras/[id]/clasificacion` (solo admin) devuelve `ClasificacionPorraAdmin`: la porra, el número de participantes, `fuente` (`directo` o `final`), el resultado real con % escrutado y hora, y la clasificación (`null` mientras no hay datos). El servidor guarda el directo 10 s por tipo (`MEMO_RESULTADO_MS`) y el navegador 5 s (`private, max-age=5`), para que el polling del admin no llegue a la API oficial en cada petición.
+
 **Ejemplo (España, real PP 130 · PSOE 110 · VOX 50 · FA 25 · Reg. 35; derecha real 180):**
 
 | | PP | PSOE | VOX | FA | Reg. | Derecha | errorBloque | errorPartidos | nBloque | nPartidos | errorTotal | Puesto |
