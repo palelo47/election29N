@@ -32,6 +32,7 @@ Es el único sitio donde se decide el color de un partido.
 - **`colorPartido(agrupacion, colorOficial, tema)`:** garantiza un contraste de **3:1** con la superficie del tema, oscureciendo o aclarando lo mínimo. Lo necesitan, por ejemplo, VOX, EH Bildu y BNG en claro, y PP en oscuro.
 - **`colorTextoSobre(fondo)`:** devuelve texto blanco o negro para etiquetas sobre un relleno de color.
 - **Los colores oficiales no pasan los criterios de daltonismo** (por ejemplo, EH Bildu y ERC se confunden con deuteranopia). Por eso **la sigla acompaña siempre al color**, en leyenda o etiqueta directa, y cada gráfico tiene una vista en tabla.
+- **Siglas (`src/lib/partidos/siglas.ts`):** el normalizador cambia las siglas del catálogo oficial que no sirven como etiqueta corta («COMPROMIS-EUPV-PODEM-ERPV» → «Compromís», «JxCAT - JUNTS» → «Junts», «B.N.G.» → «BNG», «EH BILDU» → «EH Bildu»). Es el único sitio donde se cambian.
 
 Los gráficos de ECharts pintan en canvas y no ven las variables CSS. Obtienen el tema con `useTema()` (`src/components/theme/tema.ts`) y los colores con `colorPartido()`.
 
@@ -57,7 +58,7 @@ Formato (`src/lib/format.ts`): `formatNumero`, `formatPorcentaje`, `formatDelta`
 
 ## Layout
 
-- Cabecera fija. En móvil: la marca y el botón de tema arriba, y las tres secciones públicas (Pactómetro, Históricos, Mapa) en una fila de pestañas iguales. Desde `sm`, todo en una fila. Las porras no están en la navegación.
+- Cabecera fija. En móvil: la marca y el botón de tema arriba, y las cuatro secciones públicas (Resultados, Pactómetro, Históricos, Mapa) en una fila de pestañas iguales. Desde `sm`, todo en una fila. Las porras no están en la navegación.
 - El contenido tiene un ancho máximo de `6xl` con 16 px de margen lateral y nunca desplaza en horizontal (comprobado a 390 px).
 
 ## Porras y administración (PR-01)
@@ -225,7 +226,7 @@ Hemiciclo: `src/lib/historico/hemiciclo.ts`.
 ### Decisiones pendientes (para el humano)
 
 - **Nombre de la pestaña:** propuesta, «Resultados».
-- **`/mapa`:** propuesta, quitar la pestaña, porque el mapa ya está en la portada, y conservar la ruta para el detalle municipal (`/mapa/<provincia>`), enlazado desde el detalle de provincia.
+- **`/mapa`:** propuesta, quitar la pestaña, porque el mapa ya está en la portada, y conservar la ruta para el detalle municipal (`/mapa/<provincia>`), enlazado desde el detalle de provincia. *Estado (G-02):* la pestaña sigue; `/mapa` muestra el mismo mapa y el mismo detalle de provincia que la portada, y `/mapa/<código>` abre ese detalle. El detalle municipal no está hecho.
 - **Orden ideológico**, en `src/lib/partidos/orden.ts`: Podemos · FA · Compromís · UPC · EH Bildu · ERC · BNG · PSOE · Teruel Existe · EAJ-PNV · CCa · Junts · UPN-PP · PP · VOX · SALF. Es una convención editorial.
 
 ## Página 404 (G-01)

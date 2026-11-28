@@ -13,7 +13,7 @@ Investigado el 28/11/2026. Las muestras descargadas están en [`data/samples/29n
 | Histórico anterior (2019N, 2019A, 2016…) | Área de descargas de Infoelectoral | ZIP con ficheros de texto de ancho fijo | Estático | — |
 | Geometrías del mapa | TopoJSON oficiales de la misma web (`/shared-assets/maps/`) | TopoJSON / GeoJSON | Estático | CNIG/IGN (CC BY 4.0) o `es-atlas` |
 
-**Riesgo principal:** la API de la web oficial **no está documentada públicamente**. Funciona sin autenticación, pero su forma puede cambiar o puede bloquearse el acceso automatizado (el CloudFront ya devuelve 403 en rutas incorrectas). Por eso:
+**Riesgo principal:** la API de la web oficial **no está documentada públicamente**. Funciona sin autenticación, pero su forma puede cambiar o puede bloquearse el acceso automatizado (el CloudFront ya devuelve 403 en rutas incorrectas). **Además filtra por User-Agent:** da 403 al de Node (`node`) y a curl, así que el cliente (`official-client.ts`) manda uno de navegador y, si aun así recibe 403, reintenta con el de Chrome (`OFFICIAL_API_USER_AGENT` lo cambia; G-02). Por eso:
 
 - nuestro servidor la lee **una sola vez por intervalo**, no cada visitante (ver AR-03);
 - el código de ingesta valida el esquema y, si falla, sigue mostrando el último dato bueno;
