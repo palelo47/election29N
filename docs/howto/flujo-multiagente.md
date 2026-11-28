@@ -38,7 +38,7 @@ python "E:/Election Night 28N/.agents/skills/kanvas/kanvas.py" -b "E:/Election N
 
 ### Paso 3: merge a `dev`, push y limpieza
 
-Con todo commiteado en `task/DG-03` y las pruebas en verde:
+Con todo commiteado en `task/DG-03` y las pruebas en verde (`npm run lint`, `npm run typecheck`, `npm test`, `npm run format:check` y, si cambia la interfaz, `npm run test:e2e`). Antes, para cualquier `next dev` o `dev:mock` que hayas arrancado en el worktree: bloquea ficheros y el script no podría borrar la carpeta. Además, Next 16 no deja arrancar un segundo `next dev` en la misma carpeta, así que `test:e2e` (que arranca `dev:mock`) necesita el tuyo parado.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "E:/Election Night 28N/scripts/wt.ps1" merge DG-03
