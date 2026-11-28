@@ -32,10 +32,17 @@ function Invoke-Git {
         [string]$RepoPath,
         [string[]]$GitArgs
     )
-    $output = & git -C $RepoPath @GitArgs 2>&1
-    if ($LASTEXITCODE -ne 0) {
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        $output = & git -C $RepoPath @GitArgs 2>&1
+        $exitCode = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $prevEap
+    }
+    if ($exitCode -ne 0) {
         $msg = ($output | Out-String).Trim()
-        throw "git -C `"$RepoPath`" $($GitArgs -join ' ') failed (exit $LASTEXITCODE): $msg"
+        throw "git -C `"$RepoPath`" $($GitArgs -join ' ') failed (exit $exitCode): $msg"
     }
     return ($output | Out-String).Trim()
 }
