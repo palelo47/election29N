@@ -1,0 +1,841 @@
+<!-- @dsCard group="Pantallas · Históricos" page=true width=760 height=640 subtitle="Hemiciclo en vista de tabla (accesible)" -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Históricos · tabla</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  </head>
+  <body class="bg-plane p-4">
+    <div id="root"></div>
+    <script>
+      var E = window.E29N,
+        h = React.createElement,
+        useState = React.useState;
+      var tema =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "oscuro" : "claro";
+      var D = {
+        titulo: "Generales 23J 2023",
+        fuente: "Ministerio del Interior",
+        censo: 37469458,
+        participacion: 66.59,
+        participacionAnterior: 66.23,
+        votosValidos: 24688087,
+        votosBlancos: 200673,
+        votosNulos: 264360,
+        abstencion: 12517011,
+        partidos: [
+          {
+            id: "sumar",
+            siglas: "SUMAR",
+            nombre: "Sumar",
+            color: "#FF0B57",
+            orden: 0,
+            escanos: 31,
+            votos: 3044996,
+            porcentaje: 12.33,
+            tipo: "escision_o_reagrup",
+            agr26: ["13", "12", "77"],
+            etiqueta: "Hoy: FA + Podemos + Compromís",
+            anterior: null,
+          },
+          {
+            id: "erc",
+            siglas: "ERC",
+            nombre: "Esquerra Republicana De Catalunya",
+            color: "#FF4D5A",
+            orden: 1,
+            escanos: 7,
+            votos: 466020,
+            porcentaje: 1.89,
+            tipo: "continuidad",
+            agr26: ["43"],
+            etiqueta: "Hoy: ERC",
+            anterior: 13,
+          },
+          {
+            id: "bildu",
+            siglas: "EH Bildu",
+            nombre: "Euskal Herria Bildu",
+            color: "#B1C30E",
+            orden: 2,
+            escanos: 6,
+            votos: 335129,
+            porcentaje: 1.36,
+            tipo: "continuidad",
+            agr26: ["133"],
+            etiqueta: "Hoy: EH Bildu",
+            anterior: 5,
+          },
+          {
+            id: "bng",
+            siglas: "BNG",
+            nombre: "Bloque Nacionalista Galego",
+            color: "#76B2E1",
+            orden: 3,
+            escanos: 1,
+            votos: 153995,
+            porcentaje: 0.62,
+            tipo: "continuidad",
+            agr26: ["109"],
+            etiqueta: "Hoy: BNG",
+            anterior: 1,
+          },
+          {
+            id: "psoe",
+            siglas: "PSOE",
+            nombre: "Partido Socialista Obrero Español",
+            color: "#E11318",
+            orden: 4,
+            escanos: 121,
+            votos: 7821718,
+            porcentaje: 31.68,
+            tipo: "continuidad",
+            agr26: ["1"],
+            etiqueta: "Hoy: PSOE",
+            anterior: 120,
+          },
+          {
+            id: "pnv",
+            siglas: "EAJ-PNV",
+            nombre: "Euzko Alderdi Jeltzalea-Partido Nacionalista Vasco",
+            color: "#288A59",
+            orden: 5,
+            escanos: 5,
+            votos: 277289,
+            porcentaje: 1.12,
+            tipo: "continuidad",
+            agr26: ["70"],
+            etiqueta: "Hoy: EAJ-PNV",
+            anterior: 6,
+          },
+          {
+            id: "junts",
+            siglas: "Junts",
+            nombre: "Junts Per Catalunya - Junts",
+            color: "#00C5B3",
+            orden: 6,
+            escanos: 7,
+            votos: 395429,
+            porcentaje: 1.6,
+            tipo: "continuidad",
+            agr26: ["42"],
+            etiqueta: "Hoy: Junts",
+            anterior: 8,
+          },
+          {
+            id: "cca",
+            siglas: "CCa",
+            nombre: "Coalición Canaria",
+            color: "#FEEC75",
+            orden: 7,
+            escanos: 1,
+            votos: 116363,
+            porcentaje: 0.47,
+            tipo: "rebranding",
+            agr26: ["28"],
+            etiqueta: "Hoy: CCa-1ºCAN",
+            anterior: 2,
+          },
+          {
+            id: "upn",
+            siglas: "UPN",
+            nombre: "Union Del Pueblo Navarro",
+            color: "#0C007C",
+            orden: 8,
+            escanos: 1,
+            votos: 52188,
+            porcentaje: 0.21,
+            tipo: "alianza",
+            agr26: ["67"],
+            etiqueta: "Hoy: UPN-PP (coalición)",
+            anterior: null,
+          },
+          {
+            id: "pp",
+            siglas: "PP",
+            nombre: "Partido Popular",
+            color: "#0556A1",
+            orden: 9,
+            escanos: 137,
+            votos: 8160837,
+            porcentaje: 33.06,
+            tipo: "continuidad",
+            agr26: ["7"],
+            etiqueta: "Hoy: PP",
+            anterior: 89,
+          },
+          {
+            id: "vox",
+            siglas: "VOX",
+            nombre: "Vox",
+            color: "#1EC118",
+            orden: 10,
+            escanos: 33,
+            votos: 3057000,
+            porcentaje: 12.38,
+            tipo: "continuidad",
+            agr26: ["6"],
+            etiqueta: "Hoy: VOX",
+            anterior: 52,
+          },
+        ],
+        puntos: [
+          {
+            p: 13.31,
+            e: {
+              psoe: 121,
+              pp: 136,
+              vox: 33,
+              sumar: 33,
+              cca: 1,
+              erc: 7,
+              junts: 6,
+              bng: 1,
+              bildu: 6,
+              upn: 1,
+              pnv: 5,
+            },
+          },
+          {
+            p: 19.05,
+            e: {
+              psoe: 121,
+              pp: 136,
+              vox: 33,
+              sumar: 33,
+              cca: 1,
+              erc: 7,
+              junts: 6,
+              bng: 1,
+              bildu: 6,
+              upn: 1,
+              pnv: 5,
+            },
+          },
+          {
+            p: 24.78,
+            e: {
+              psoe: 122,
+              pp: 136,
+              vox: 33,
+              sumar: 32,
+              cca: 1,
+              erc: 7,
+              junts: 6,
+              bng: 1,
+              bildu: 6,
+              upn: 1,
+              pnv: 5,
+            },
+          },
+          {
+            p: 36.26,
+            e: {
+              psoe: 123,
+              pp: 136,
+              vox: 33,
+              sumar: 31,
+              cca: 1,
+              erc: 7,
+              junts: 6,
+              bng: 1,
+              bildu: 6,
+              upn: 1,
+              pnv: 5,
+            },
+          },
+          {
+            p: 47.74,
+            e: {
+              psoe: 123,
+              pp: 136,
+              vox: 33,
+              sumar: 31,
+              cca: 1,
+              erc: 7,
+              junts: 6,
+              bng: 1,
+              bildu: 6,
+              upn: 1,
+              pnv: 5,
+            },
+          },
+          {
+            p: 59.21,
+            e: {
+              psoe: 122,
+              pp: 136,
+              vox: 33,
+              sumar: 31,
+              cca: 1,
+              erc: 7,
+              junts: 7,
+              bng: 1,
+              bildu: 6,
+              upn: 1,
+              pnv: 5,
+            },
+          },
+          {
+            p: 70.69,
+            e: {
+              psoe: 122,
+              pp: 136,
+              vox: 33,
+              sumar: 31,
+              cca: 1,
+              erc: 7,
+              junts: 7,
+              bng: 1,
+              bildu: 6,
+              upn: 1,
+              pnv: 5,
+            },
+          },
+          {
+            p: 82.16,
+            e: {
+              psoe: 122,
+              pp: 136,
+              vox: 33,
+              sumar: 31,
+              cca: 1,
+              erc: 7,
+              junts: 7,
+              bng: 1,
+              bildu: 6,
+              upn: 1,
+              pnv: 5,
+            },
+          },
+          {
+            p: 93.56,
+            e: {
+              psoe: 122,
+              pp: 136,
+              vox: 33,
+              sumar: 31,
+              cca: 1,
+              erc: 7,
+              junts: 7,
+              bng: 1,
+              bildu: 6,
+              upn: 1,
+              pnv: 5,
+            },
+          },
+          {
+            p: 100,
+            e: {
+              psoe: 121,
+              pp: 137,
+              vox: 33,
+              sumar: 31,
+              cca: 1,
+              erc: 7,
+              junts: 7,
+              bng: 1,
+              bildu: 6,
+              upn: 1,
+              pnv: 5,
+            },
+          },
+        ],
+      };
+
+      var CONV = [
+        ["23J", "2023"],
+        ["10N", "2019"],
+        ["28A", "2019"],
+        ["26J", "2016"],
+        ["20D", "2015"],
+        ["20N", "2011"],
+      ];
+      function css(v) {
+        return getComputedStyle(document.documentElement)
+          .getPropertyValue("--" + v)
+          .trim();
+      }
+      function colorDe(p) {
+        return E.colorPartido(p.id, p.color, tema);
+      }
+      var ORDEN = D.partidos.slice().sort(function (a, b) {
+        return a.orden - b.orden;
+      });
+
+      function Selector(props) {
+        return h(
+          "div",
+          {
+            role: "radiogroup",
+            "aria-label": "Convocatoria",
+            className: "grid grid-cols-3 gap-1 sm:grid-cols-6",
+          },
+          CONV.map(function (c, i) {
+            var activo = props.activo === i;
+            return h(
+              "button",
+              {
+                key: i,
+                type: "button",
+                role: "radio",
+                "aria-checked": activo,
+                onClick: function () {
+                  props.onCambio(i);
+                },
+                className:
+                  "flex flex-col items-center rounded-md px-2 py-1.5 text-center " +
+                  (activo
+                    ? "bg-ink text-plane"
+                    : "border border-line bg-surface text-ink hover:bg-surface-2"),
+              },
+              h("span", { className: "text-xs " + (activo ? "" : "text-ink-muted") }, c[0]),
+              h("span", { className: "text-base font-semibold tabular-nums" }, c[1]),
+            );
+          }),
+        );
+      }
+
+      function Hemiciclo(props) {
+        var ref = React.useRef(null);
+        React.useEffect(
+          function () {
+            var el = ref.current;
+            var chart = echarts.init(el, null, { renderer: "svg" });
+            function pintar() {
+              var w = el.clientWidth;
+              var pos = E.posicionesHemiciclo(350);
+              var grupos = props.grupos;
+              var ids = E.asignarEscanos(
+                pos,
+                grupos.map(function (g) {
+                  return { id: g.id, escanos: g.escanos };
+                }),
+              );
+              var series = grupos.map(function (g) {
+                return {
+                  type: "scatter",
+                  name: g.siglas,
+                  symbolSize: Math.max(5, w * 0.022),
+                  itemStyle: { color: g.color, borderColor: css("surface"), borderWidth: 1 },
+                  data: pos
+                    .map(function (p, i) {
+                      return ids[i] === g.id ? [p.x, p.y] : null;
+                    })
+                    .filter(Boolean),
+                };
+              });
+              chart.setOption(
+                {
+                  animation: false,
+                  grid: { left: 0, right: 0, top: 0, bottom: 0 },
+                  xAxis: { min: -1.04, max: 1.04, show: false },
+                  yAxis: { min: -0.04, max: 1.04, show: false },
+                  tooltip: {
+                    trigger: "item",
+                    formatter: function (i) {
+                      var g = grupos[i.seriesIndex];
+                      return g.siglas + ": " + g.escanos + " escaños";
+                    },
+                  },
+                  graphic: [
+                    {
+                      type: "text",
+                      left: "center",
+                      bottom: 4,
+                      style: {
+                        text: "350 · mayoría 176",
+                        fill: css("ink-muted"),
+                        font: "12px " + css("font-sans"),
+                      },
+                    },
+                  ],
+                  series: series,
+                },
+                true,
+              );
+            }
+            pintar();
+            var ro = new ResizeObserver(function () {
+              chart.resize();
+              pintar();
+            });
+            ro.observe(el);
+            return function () {
+              ro.disconnect();
+              chart.dispose();
+            };
+          },
+          [props.grupos],
+        );
+        return h("div", {
+          ref: ref,
+          role: "img",
+          "aria-label":
+            "Hemiciclo: " +
+            props.grupos
+              .map(function (g) {
+                return g.siglas + " " + g.escanos;
+              })
+              .join(", "),
+          style: { width: "100%", aspectRatio: "2 / 1.08" },
+        });
+      }
+
+      function gruposComoEntonces() {
+        return ORDEN.map(function (p) {
+          return { id: p.id, siglas: p.siglas, escanos: p.escanos, color: colorDe(p) };
+        });
+      }
+      function gruposComoHoy() {
+        var m = {},
+          orden = [];
+        ORDEN.forEach(function (p) {
+          var k = p.agr26.slice().sort().join("+");
+          if (!m[k]) {
+            m[k] = {
+              id: k,
+              siglas: p.etiqueta.replace("Hoy: ", ""),
+              escanos: 0,
+              color: colorDe(p),
+            };
+            orden.push(k);
+          }
+          m[k].escanos += p.escanos;
+        });
+        return orden.map(function (k) {
+          return m[k];
+        });
+      }
+
+      function TarjetaHemiciclo() {
+        var vista = useState("entonces"),
+          tabla = useState(false);
+        var grupos = vista[0] === "entonces" ? gruposComoEntonces() : gruposComoHoy();
+        var cambio = function (v) {
+          return h(
+            "button",
+            {
+              type: "button",
+              "aria-pressed": vista[0] === v,
+              onClick: function () {
+                vista[1](v);
+              },
+              className:
+                "rounded-md px-3 py-1.5 text-sm font-medium " +
+                (vista[0] === v ? "bg-ink text-plane" : "text-ink-muted hover:bg-surface-2"),
+            },
+            v === "entonces" ? "Como en 2023" : "Agrupado como hoy",
+          );
+        };
+        return h(
+          E.Tarjeta,
+          {
+            titulo: "Escaños en el Congreso",
+            extra: h(
+              E.Boton,
+              {
+                tamano: "sm",
+                variante: "fantasma",
+                onClick: function () {
+                  tabla[1](!tabla[0]);
+                },
+              },
+              tabla[0] ? "Ver hemiciclo" : "Ver tabla",
+            ),
+          },
+          h(
+            "div",
+            { className: "space-y-3" },
+            h(
+              "div",
+              { className: "inline-flex gap-1 rounded-lg border border-line p-1" },
+              cambio("entonces"),
+              cambio("hoy"),
+            ),
+            tabla[0]
+              ? h(Tabla)
+              : h(
+                  React.Fragment,
+                  null,
+                  h(Hemiciclo, { grupos: grupos }),
+                  h(E.Leyenda, {
+                    titulo: "Escaños por partido",
+                    elementos: grupos.map(function (g) {
+                      return {
+                        id: g.id,
+                        etiqueta: g.siglas,
+                        color: g.color,
+                        valor: String(g.escanos),
+                      };
+                    }),
+                  }),
+                ),
+            vista[0] === "hoy"
+              ? h(
+                  "p",
+                  { className: "text-sm text-ink-muted" },
+                  "Suma los escaños de 2023 según el partido o coalición que los representa hoy. SUMAR se reparte hoy entre FA, Podemos y Compromís; aquí se muestra junto.",
+                )
+              : null,
+          ),
+        );
+      }
+
+      function Tabla() {
+        var filas = D.partidos.slice().sort(function (a, b) {
+          return b.escanos - a.escanos || b.votos - a.votos;
+        });
+        var th = "py-2 pr-3 text-left font-medium",
+          td = "py-2 pr-3";
+        return h(
+          "div",
+          { className: "overflow-x-auto" },
+          h(
+            "table",
+            { className: "w-full border-collapse text-sm tabular-nums" },
+            h(
+              "thead",
+              null,
+              h(
+                "tr",
+                { className: "border-b border-line text-xs text-ink-muted" },
+                h("th", { className: th }, "Partido"),
+                h("th", { className: th + " text-right" }, "Escaños"),
+                h("th", { className: th + " text-right" }, "Var."),
+                h("th", { className: th + " text-right" }, "% voto"),
+                h("th", { className: "py-2 text-left font-medium" }, "Hoy"),
+              ),
+            ),
+            h(
+              "tbody",
+              { className: "divide-y divide-line" },
+              filas.map(function (p) {
+                var v = p.anterior === null ? "nuevo" : E.formatDelta(p.escanos - p.anterior);
+                return h(
+                  "tr",
+                  { key: p.id },
+                  h(
+                    "td",
+                    { className: td },
+                    h(
+                      "span",
+                      { className: "inline-flex items-center gap-2 font-medium" },
+                      h("span", {
+                        "aria-hidden": "true",
+                        className: "inline-block size-2.5 rounded-full ring-1 ring-line",
+                        style: { backgroundColor: colorDe(p) },
+                      }),
+                      p.siglas,
+                    ),
+                  ),
+                  h("td", { className: td + " text-right font-semibold" }, p.escanos),
+                  h("td", { className: td + " text-right text-ink-muted" }, v),
+                  h(
+                    "td",
+                    { className: td + " text-right text-ink-muted" },
+                    E.formatPorcentaje(p.porcentaje),
+                  ),
+                  h(
+                    "td",
+                    { className: "py-2" },
+                    h(E.Insignia, null, p.etiqueta.replace("Hoy: ", "")),
+                  ),
+                );
+              }),
+            ),
+          ),
+        );
+      }
+
+      function TarjetaDatos() {
+        var masVotado = D.partidos.slice().sort(function (a, b) {
+          return b.escanos - a.escanos;
+        })[0];
+        var falta = 176 - masVotado.escanos;
+        return h(
+          E.Tarjeta,
+          { titulo: "La convocatoria en cifras" },
+          h(
+            "div",
+            { className: "grid grid-cols-2 gap-4" },
+            h(E.Cifra, {
+              etiqueta: "Participación",
+              valor: E.formatPorcentaje(D.participacion),
+              delta: E.formatDelta(D.participacion - D.participacionAnterior, { pct: true }),
+              detalle: "vs. 10N 2019",
+            }),
+            h(E.Cifra, { etiqueta: "Abstención", valor: E.formatNumero(D.abstencion) }),
+            h(E.Cifra, { etiqueta: "Censo", valor: E.formatNumero(D.censo) }),
+            h(E.Cifra, { etiqueta: "Votos válidos", valor: E.formatNumero(D.votosValidos) }),
+            h(E.Cifra, { etiqueta: "En blanco", valor: E.formatNumero(D.votosBlancos) }),
+            h(E.Cifra, { etiqueta: "Nulos", valor: E.formatNumero(D.votosNulos) }),
+          ),
+          h(
+            "p",
+            { className: "mt-4 border-t border-line pt-3 text-sm" },
+            h(
+              "span",
+              { className: "font-semibold" },
+              masVotado.siglas + " " + masVotado.escanos + " escaños",
+            ),
+            h(
+              "span",
+              { className: "text-ink-muted" },
+              falta > 0
+                ? " · le faltaron " + falta + " para la mayoría absoluta (176)"
+                : " · mayoría absoluta",
+            ),
+          ),
+        );
+      }
+
+      function Evolucion(props) {
+        var ref = React.useRef(null);
+        var top = ORDEN.slice()
+          .sort(function (a, b) {
+            return b.escanos - a.escanos;
+          })
+          .slice(0, 4);
+        var resto = ORDEN.filter(function (p) {
+          return top.indexOf(p) < 0;
+        });
+        var principales = top.concat([{ id: "resto", siglas: "Resto", color: null, resto: resto }]);
+        function valor(pt, p) {
+          return p.resto
+            ? p.resto.reduce(function (s, r) {
+                return s + (pt.e[r.id] || 0);
+              }, 0) + (pt.e.otros || 0)
+            : pt.e[p.id] || 0;
+        }
+        React.useEffect(
+          function () {
+            if (props.origen === "no_disponible") return;
+            var el = ref.current;
+            var chart = echarts.init(el, null, { renderer: "svg" });
+            var series = principales.map(function (p, i) {
+              return {
+                type: "line",
+                name: p.siglas,
+                showSymbol: false,
+                lineStyle: { width: 2, color: colorDe(p) },
+                itemStyle: { color: colorDe(p) },
+                endLabel: {
+                  show: true,
+                  color: css("ink"),
+                  fontSize: 12,
+                  formatter: function (x) {
+                    return x.seriesName + " " + x.value[1];
+                  },
+                },
+                labelLayout: { moveOverlap: "shiftY" },
+                data: D.puntos.map(function (pt) {
+                  return [pt.p, valor(pt, p)];
+                }),
+                markLine:
+                  i === 0
+                    ? {
+                        symbol: "none",
+                        silent: true,
+                        lineStyle: { type: "dashed", color: css("ink-muted"), width: 1 },
+                        label: {
+                          formatter: "Mayoría 176",
+                          color: css("ink-muted"),
+                          position: "insideEndTop",
+                        },
+                        data: [{ yAxis: 176 }],
+                      }
+                    : undefined,
+              };
+            });
+            chart.setOption({
+              animation: false,
+              grid: { left: 36, right: 86, top: 16, bottom: 32 },
+              tooltip: {
+                trigger: "axis",
+                axisPointer: { type: "line", lineStyle: { color: css("line") } },
+                valueFormatter: function (v) {
+                  return v + " esc.";
+                },
+              },
+              xAxis: {
+                type: "value",
+                min: 0,
+                max: 100,
+                axisLabel: {
+                  color: css("ink-muted"),
+                  formatter: function (v) {
+                    return v + " %";
+                  },
+                },
+                axisLine: { lineStyle: { color: css("line") } },
+                splitLine: { show: false },
+              },
+              yAxis: {
+                type: "value",
+                min: 0,
+                max: 200,
+                axisLabel: { color: css("ink-muted") },
+                splitLine: { lineStyle: { color: css("line") } },
+              },
+              series: series,
+            });
+            var ro = new ResizeObserver(function () {
+              chart.resize();
+            });
+            ro.observe(el);
+            return function () {
+              ro.disconnect();
+              chart.dispose();
+            };
+          },
+          [props.origen],
+        );
+        var insignia =
+          props.origen === "real"
+            ? h(E.Insignia, { tono: "bien" }, "Datos reales de la noche")
+            : props.origen === "reconstruida_municipal"
+              ? h(E.Insignia, { tono: "aviso" }, "Reconstrucción con votos municipales")
+              : null;
+        return h(
+          E.Tarjeta,
+          { titulo: "Escaños según el voto escrutado", extra: insignia },
+          props.origen === "no_disponible"
+            ? h(
+                E.EstadoVacio,
+                { titulo: "No hay serie de escrutinio para esta convocatoria" },
+                "Solo se conserva el resultado final. Las elecciones a partir del 29N 2026 tienen la serie real de la noche.",
+              )
+            : h(
+                "div",
+                { className: "space-y-3" },
+                h("div", {
+                  ref: ref,
+                  role: "img",
+                  "aria-label": "Evolución de escaños por partido del 0 al 100 % escrutado",
+                  style: { width: "100%", height: "300px" },
+                }),
+                h(E.Leyenda, {
+                  titulo: "Partidos",
+                  elementos: principales.map(function (p) {
+                    return { id: p.id, etiqueta: p.siglas, color: colorDe(p) };
+                  }),
+                }),
+                h(
+                  "p",
+                  { className: "text-sm text-ink-muted" },
+                  props.origen === "real"
+                    ? "Escaños asignados en cada momento de la noche, tal como los publicó el Ministerio del Interior."
+                    : "Estimación: ordena los municipios como suele llegar el recuento (pequeños primero, capitales al final; Canarias una hora después) y reparte con D'Hondt los votos reales de cada corte. Al 100 % coincide con el resultado oficial.",
+                ),
+              ),
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(
+        h(E.Tarjeta, { titulo: "Escaños en el Congreso" }, h(Tabla)),
+      );
+    </script>
+  </body>
+</html>
