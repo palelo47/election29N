@@ -2,13 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-const NAV_ITEMS = [
-  { href: "/", label: "Pactómetro" },
-  { href: "/historico", label: "Históricos" },
-  { href: "/mapa", label: "Mapa" },
-  { href: "/porra", label: "Porra" },
-] as const;
+import { isNavItemActive, NAV_ITEMS } from "@/components/nav-items";
 
 export function SiteNav() {
   const pathname = usePathname();
@@ -21,10 +15,7 @@ export function SiteNav() {
         </Link>
         <nav aria-label="Navegación principal" className="flex flex-wrap items-center gap-1">
           {NAV_ITEMS.map((item) => {
-            const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const isActive = isNavItemActive(pathname, item.href);
 
             return (
               <Link
