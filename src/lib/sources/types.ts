@@ -1,5 +1,9 @@
 import type { Eleccion, Escanos, Partido, Resultado } from "@/lib/electoral";
-import type { CabeceraDashboard, ProvinciaDashboard } from "@/lib/dashboard/types";
+import type {
+  CabeceraDashboard,
+  DetalleProvinciaDashboard,
+  ProvinciaDashboard,
+} from "@/lib/dashboard/types";
 
 export const ESPANA_SCOPE_ID = "00000000000000000000000b";
 
@@ -69,6 +73,8 @@ export interface DetalleAmbito {
   };
   actual: Resultado;
   anterior: Resultado | null;
+  /** Vista de provincia lista para el modal/hoja inferior de DS-06. */
+  detalleProvincia?: DetalleProvinciaDashboard;
   municipios: DetalleMunicipio[];
   partidos: Record<string, MetaPartido>;
   stale: boolean;

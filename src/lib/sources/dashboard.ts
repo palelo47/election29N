@@ -4,7 +4,12 @@
  * fuentes entreguen exactamente los mismos campos.
  */
 import type { Escanos, Resultado } from "@/lib/electoral";
-import { liderProvincia, type CabeceraDashboard } from "@/lib/dashboard/types";
+import {
+  liderProvincia,
+  type CabeceraDashboard,
+  type DetalleProvinciaDashboard,
+  type ResultadoPartidoProvincia,
+} from "@/lib/dashboard/types";
 import type { ResumenCircunscripcion } from "./types";
 
 export interface BaseCircunscripcion {
@@ -60,5 +65,48 @@ export function cabeceraDesdeResumen(
     participacion2023: anterior?.participacion ?? 0,
     escanos,
     actualizadoEn: nacional.actualizadoEn,
+  };
+}
+
+/**
+ * Detalle de provincia (contrato DS-01) a partir de los resultados actual y anterior (2023).
+ * Ordenado por escaños y luego votos; incluye partidos con escaño o con ≥ 1 % del voto.
+ */
+export function detalleProvinciaDesdeAmbito(
+  base: BaseCircunscripcion,
+  actual: Pick<Resultado, "porcEscrutado" | "participacion" | "partidos" | "actualizadoEn">,
+  anterior: Pick<Resultado, "participacion" | "partidos"> | null,
+): DetalleProvinciaDashboard {
+  const antPorAgrup = new Map(
+    (anterior?.partidos ?? []).map((p) => [
+      p.agrupacion,
+      { porcentaje: p.porcentaje, escanos: p.escanos },
+    ]),
+  );
+
+  const partidos: ResultadoPartidoProvincia[] = actual.partidos
+    .filter((p) => p.escanos > 0 || p.porcentaje >= 1)
+    .sort((a, b) => b.escanos - a.escanos || b.votos - a.votos)
+    .map((p) => {
+      const prev = antPorAgrup.get(p.agrupacion);
+      return {
+        agrupacion: p.agrupacion,
+        votos: p.votos,
+        porcentaje: p.porcentaje,
+        escanos: p.escanos,
+        porcentaje2023: prev ? prev.porcentaje : null,
+        escanos2023: prev ? prev.escanos : null,
+      };
+    });
+
+  return {
+    ambitoId: base.ambitoId,
+    nombre: base.nombre,
+    escanosEnJuego: base.escanosEnJuego,
+    porcEscrutado: actual.porcEscrutado,
+    participacion: actual.porcEscrutado > 0 ? actual.participacion : 0,
+    participacion2023: anterior?.participacion ?? 0,
+    partidos,
+    actualizadoEn: actual.actualizadoEn,
   };
 }

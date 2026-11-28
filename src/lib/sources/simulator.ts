@@ -8,7 +8,11 @@ import {
   type Resultado,
   type ResultadoPartido,
 } from "@/lib/electoral";
-import { cabeceraDesdeResumen, circunscripcionDesdeResultado } from "./dashboard";
+import {
+  cabeceraDesdeResumen,
+  circunscripcionDesdeResultado,
+  detalleProvinciaDesdeAmbito,
+} from "./dashboard";
 import { buildCatalogoPartidos, normalizeEscrutinio } from "./normalizer";
 import {
   rawPartidosColorAgrupSchema,
@@ -34,6 +38,11 @@ export const DEFAULT_SIMULATION_SPEED = 60;
 export const DEFAULT_SIMULATION_POLL_MS = 2_000;
 
 const ALAVA_SCOPE_ID = "000000000000000000000082";
+/** Provincias canarias (cierre de colegios una hora más tarde: 21:00 peninsular). */
+const CANARIAS_DELAY_BY_CODE: Readonly<Record<string, number>> = {
+  "35": 0.36, // Las Palmas
+  "38": 0.39, // Santa Cruz de Tenerife
+};
 
 export interface SimulationConfig {
   /** Multiplicador de velocidad respecto al tiempo real (p. ej. 60 => 3,5 h en 3,5 min). */
@@ -48,9 +57,13 @@ interface ProvinceBaseline {
   ambitoId: string;
   codigo: string;
   nombre: string;
+  /** Escaños en juego en 2026 (escrutinio.cargos; suma exacta 350). */
   escanos: number;
+  /** Resultado simulado al 100 % proyectado sobre el reparto de escaños de 2026. */
   resultadoFinal: Resultado;
-  /** Offset de arranque [0..0.18] para simular circunscripciones que empiezan más tarde. */
+  /** Resultado oficial definitivo de 2023 (para comparativa `anterior`). */
+  resultadoAnterior2023: Resultado;
+  /** Offset de arranque [0..0.39] para simular circunscripciones que empiezan más tarde. */
   phaseDelay: number;
   /** Velocidad relativa de escrutinio de la provincia (las pequeñas escrutan antes). */
   speedFactor: number;
@@ -185,14 +198,16 @@ function getSimulationDataset(): SimulationDataset {
     throw new Error("Fixture de simulación sin escrutinioAnt nacional");
   }
 
+  const endSimIso = new Date(
+    SIMULATION_NIGHT_START_MS + SIMULATION_NIGHT_DURATION_SECONDS * 1000,
+  ).toISOString();
+
   const nacionalFinal = normalizeEscrutinio(rawNacAnt, catalogo2023, {
     eleccion: "congreso",
     convocatoria: "07-23",
     ambitoId: ESPANA_SCOPE_ID,
     source: "def",
-    actualizadoEn: new Date(
-      SIMULATION_NIGHT_START_MS + SIMULATION_NIGHT_DURATION_SECONDS * 1000,
-    ).toISOString(),
+    actualizadoEn: endSimIso,
   });
 
   const provincias: ProvinceBaseline[] = (rawProvincias.mapa ?? []).map((item) => {
@@ -200,24 +215,48 @@ function getSimulationDataset(): SimulationDataset {
     if (!rawAnt) {
       throw new Error(`Fixture de simulación sin escrutinioAnt para ${item.nombre}`);
     }
-    const resultadoFinal = normalizeEscrutinio(rawAnt, catalogo2023, {
+    const resultadoAnterior2023 = normalizeEscrutinio(rawAnt, catalogo2023, {
       eleccion: "congreso",
       convocatoria: "07-23",
       ambitoId: item.id.scopeId,
       source: "def",
+      actualizadoEn: endSimIso,
     });
 
-    const escanosFinales = resultadoFinal.partidos.reduce((sum, p) => sum + p.escanos, 0);
-    // La simulación reproduce 2023, así que debe usar los escaños de 2023 (rawAnt),
-    // no los de 2026 (item.escrutinio.cargos), para no descuadrar los 350 escaños al 100 %.
+    const escanos2023 = resultadoAnterior2023.partidos.reduce((sum, p) => sum + p.escanos, 0);
+    // Usamos el reparto oficial de escaños en juego de 2026 (Madrid 38, Cádiz 8; suma exacta 350).
     const escanos =
-      rawAnt.cargos ?? (escanosFinales > 0 ? escanosFinales : (item.escrutinio.cargos ?? 0));
+      typeof item.escrutinio.cargos === "number" && item.escrutinio.cargos > 0
+        ? item.escrutinio.cargos
+        : (rawAnt.cargos ?? escanos2023);
 
-    // Circunscripciones más grandes (más escaños) arrancan ligeramente más tarde y escrutan algo más despacio
-    const sizeNorm = Math.min(1, escanos / 37);
-    const jitter = deterministicHash(item.id.scopeId) * 0.08;
-    const phaseDelay = Math.round((sizeNorm * 0.12 + jitter) * 1000) / 1000;
-    const speedFactor = 1.15 - sizeNorm * 0.25;
+    // Si la circunscripción cambió de escaños entre 2023 y 2026 (Madrid 37->38, Cádiz 9->8),
+    // recalculamos los escaños finales con D'Hondt para que el 100 % cuadre exactamente a 350.
+    let resultadoFinal = resultadoAnterior2023;
+    if (escanos !== escanos2023 && escanos > 0 && resultadoAnterior2023.votosValidos > 0) {
+      const reparto2026 = repartoDHondt(
+        resultadoAnterior2023.partidos.map((p) => ({ id: p.agrupacion, votos: p.votos })),
+        escanos,
+        { votosValidos: resultadoAnterior2023.votosValidos, umbral: UMBRAL_CONGRESO },
+      );
+      resultadoFinal = {
+        ...resultadoAnterior2023,
+        partidos: resultadoAnterior2023.partidos
+          .map((p) => ({
+            ...p,
+            escanos: reparto2026[p.agrupacion] ?? 0,
+          }))
+          .sort((a, b) => b.escanos - a.escanos || b.votos - a.votos),
+      };
+    }
+
+    // Circunscripciones más grandes arrancan más tarde y escrutan más despacio;
+    // Canarias (35, 38) arranca tras el primer tercio porque cierra una hora más tarde.
+    const sizeNorm = Math.min(1, escanos / 38);
+    const jitter = deterministicHash(item.id.scopeId) * 0.12;
+    const canariasDelay = CANARIAS_DELAY_BY_CODE[item.codigo];
+    const phaseDelay = canariasDelay ?? Math.round((0.01 + sizeNorm * 0.16 + jitter) * 1000) / 1000;
+    const speedFactor = canariasDelay !== undefined ? 1.15 : 1.18 - sizeNorm * 0.28;
 
     return {
       ambitoId: item.id.scopeId,
@@ -225,6 +264,7 @@ function getSimulationDataset(): SimulationDataset {
       nombre: item.nombre,
       escanos,
       resultadoFinal,
+      resultadoAnterior2023,
       phaseDelay,
       speedFactor,
     };
@@ -240,6 +280,7 @@ function getSimulationDataset(): SimulationDataset {
     convocatoria: "07-23",
     ambitoId: rawAlava.scope.id.scopeId,
     source: "def",
+    actualizadoEn: endSimIso,
   });
 
   const municipiosFinal = (rawAlava.mapa ?? []).map((m) => {
@@ -253,6 +294,7 @@ function getSimulationDataset(): SimulationDataset {
         convocatoria: "07-23",
         ambitoId: m.id.scopeId,
         source: "def",
+        actualizadoEn: endSimIso,
       }),
       phaseDelay: Math.round(deterministicHash(m.id.scopeId) * 0.16 * 1000) / 1000,
     };
@@ -515,7 +557,7 @@ export function simulateDetalleAmbito(
   );
   const globalFrac = globalProgressPct / 100;
 
-  const prov = dataset.provincias.find((p) => p.ambitoId === scopeId);
+  const prov = dataset.provincias.find((p) => p.ambitoId === scopeId || p.codigo === scopeId);
   if (!prov) return null;
 
   const localFrac = computeLocalProgress(globalFrac, prov.phaseDelay, prov.speedFactor);
@@ -528,13 +570,13 @@ export function simulateDetalleAmbito(
   );
 
   const partidosMeta: Record<string, MetaPartido> = {};
-  for (const p of [...actual.partidos, ...prov.resultadoFinal.partidos]) {
+  for (const p of [...actual.partidos, ...prov.resultadoAnterior2023.partidos]) {
     const meta = dataset.catalogo2023.porAgrupacion[p.agrupacion];
     if (meta) partidosMeta[p.agrupacion] = meta;
   }
 
   let municipios: DetalleMunicipio[] = [];
-  if (scopeId === ALAVA_SCOPE_ID) {
+  if (prov.ambitoId === ALAVA_SCOPE_ID) {
     municipios = dataset.alavaDetalleFinal.municipiosFinal.map((m) => {
       const mFrac = computeLocalProgress(globalFrac, m.phaseDelay, 1.05);
       const resM = interpolateResultado(m.resultado, mFrac, null, simulatedAtIso, m.ambitoId);
@@ -560,14 +602,28 @@ export function simulateDetalleAmbito(
     });
   }
 
+  const actualConEleccion: Resultado = { ...actual, eleccion };
+  const anteriorConEleccion: Resultado = { ...prov.resultadoAnterior2023, eleccion };
+  const detalleProvincia = detalleProvinciaDesdeAmbito(
+    {
+      ambitoId: prov.ambitoId,
+      codigo: prov.codigo,
+      nombre: prov.nombre,
+      escanosEnJuego: prov.escanos,
+    },
+    actualConEleccion,
+    anteriorConEleccion,
+  );
+
   return {
     ambito: {
       id: prov.ambitoId,
       codigo: prov.codigo,
       nombre: prov.nombre,
     },
-    actual: { ...actual, eleccion },
-    anterior: { ...prov.resultadoFinal, eleccion },
+    actual: actualConEleccion,
+    anterior: anteriorConEleccion,
+    detalleProvincia,
     municipios,
     partidos: partidosMeta,
     stale: false,
