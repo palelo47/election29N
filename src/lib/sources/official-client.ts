@@ -12,6 +12,16 @@ import { ELECCION_A_CODIGO, ESPANA_SCOPE_ID } from "./types";
 
 const DEFAULT_OFFICIAL_API_BASE = "https://resultados.29neleccionesgenerales.es";
 const DEFAULT_TIMEOUT_MS = 8_000;
+/**
+ * El CloudFront de la web oficial responde 403 al User-Agent por defecto de Node
+ * («node»), y la ingesta se quedaría sin datos. Con un User-Agent de navegador responde
+ * 200. Se puede cambiar con OFFICIAL_API_USER_AGENT si lo bloquean.
+ */
+export const DEFAULT_OFFICIAL_USER_AGENT = "Mozilla/5.0 (compatible; ElectionNight29N/1.0)";
+
+function getUserAgent(): string {
+  return process.env.OFFICIAL_API_USER_AGENT?.trim() || DEFAULT_OFFICIAL_USER_AGENT;
+}
 
 export class SourceFetchError extends Error {
   readonly status?: number;
@@ -62,6 +72,7 @@ async function fetchValidatedJson<TSchema extends z.ZodType>(
       method: "GET",
       headers: {
         Accept: "application/json",
+        "User-Agent": getUserAgent(),
       },
       cache: "no-store",
       signal: AbortSignal.timeout(timeoutMs),
