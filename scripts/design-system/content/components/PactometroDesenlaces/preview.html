@@ -1,0 +1,496 @@
+<!-- @dsCard group="Pantallas · Pactómetro" page=true width=900 height=900 subtitle="Primera votación, segunda, no sale y sin decidir" -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Pactómetro · desenlaces</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  </head>
+  <body class="bg-plane p-4">
+    <div id="root"></div>
+    <script>
+      var E = window.E29N,
+        h = React.createElement,
+        useState = React.useState;
+      var tema =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "oscuro" : "claro";
+      var PARTIDOS = [
+        { clave: "7", siglas: "PP", color: "#0556A1", escanos: 137 },
+        { clave: "1", siglas: "PSOE", color: "#E11318", escanos: 121 },
+        { clave: "6", siglas: "VOX", color: "#1EC118", escanos: 33 },
+        { clave: "13", siglas: "SUMAR", color: "#FF0B57", escanos: 31 },
+        { clave: "43", siglas: "ERC", color: "#FF4D5A", escanos: 7 },
+        { clave: "42", siglas: "Junts", color: "#00C5B3", escanos: 7 },
+        { clave: "133", siglas: "EH Bildu", color: "#B1C30E", escanos: 6 },
+        { clave: "70", siglas: "EAJ-PNV", color: "#288A59", escanos: 5 },
+        { clave: "109", siglas: "BNG", color: "#76B2E1", escanos: 1 },
+        { clave: "28", siglas: "CC", color: "#FEEC75", escanos: 1 },
+        { clave: "67", siglas: "UPN", color: "#0C007C", escanos: 1 },
+      ];
+
+      var PACTOS = [
+        {
+          id: "investidura-2023",
+          nombre: "Investidura de 2023",
+          si: ["1", "13", "12", "43", "42", "133", "70", "109", "28"],
+        },
+        { id: "pp-vox", nombre: "PP + VOX", si: ["7", "6"] },
+        { id: "pp-vox-upn-cc", nombre: "PP + VOX + UPN + CC", si: ["7", "6", "67", "28"] },
+        { id: "gran-coalicion", nombre: "PSOE + PP", si: ["1", "7"] },
+      ];
+      var reducir =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function css(v) {
+        return getComputedStyle(document.documentElement)
+          .getPropertyValue("--" + v)
+          .trim();
+      }
+      function color(p) {
+        return E.colorPartido(p.clave, p.color, tema);
+      }
+      var ORDEN = E.ordenarIdeologicamente(PARTIDOS, function (p) {
+        return p.clave;
+      });
+
+      function calcular(sel) {
+        var r = { si: 0, no: 0, abstencion: 0, sinDecidir: 0 };
+        PARTIDOS.forEach(function (p) {
+          var v = sel[p.clave];
+          if (v === "si") r.si += p.escanos;
+          else if (v === "no") r.no += p.escanos;
+          else if (v === "abstencion") r.abstencion += p.escanos;
+          else r.sinDecidir += p.escanos;
+        });
+        r.faltan = Math.max(0, 176 - r.si);
+        r.desenlace = r.si >= 176 ? "primera" : r.si > r.no ? "segunda" : "no-sale";
+        return r;
+      }
+
+      function Medidor(props) {
+        var ref = React.useRef(null),
+          chart = React.useRef(null);
+        React.useEffect(function () {
+          chart.current = echarts.init(ref.current, null, { renderer: "svg" });
+          var ro = new ResizeObserver(function () {
+            chart.current.resize();
+            pintar();
+          });
+          ro.observe(ref.current);
+          return function () {
+            ro.disconnect();
+            chart.current.dispose();
+          };
+        }, []);
+        function pintar() {
+          if (!chart.current) return;
+          var sel = props.seleccion,
+            r = calcular(sel),
+            w = ref.current.clientWidth,
+            h = ref.current.clientHeight;
+          var si = ORDEN.filter(function (p) {
+            return sel[p.clave] === "si";
+          });
+          var no = ORDEN.filter(function (p) {
+            return sel[p.clave] === "no";
+          }).reverse();
+          var datos = si.map(function (p) {
+            return { name: p.siglas, value: p.escanos, itemStyle: { color: color(p) } };
+          });
+          datos.push({
+            name: "Resto",
+            value: 350 - r.si - r.no,
+            itemStyle: { color: css("surface-2") },
+            tooltip: { show: false },
+          });
+          no.slice()
+            .reverse()
+            .forEach(function (p) {
+              datos.push({
+                name: p.siglas,
+                value: p.escanos,
+                itemStyle: { color: color(p), opacity: 0.55 },
+              });
+            });
+          var cx = w / 2,
+            cy = h * 0.94,
+            rExt = Math.min(w / 2 - 4, cy - 30),
+            rInt = rExt * 0.62;
+          chart.current.setOption(
+            {
+              animation: !reducir,
+              animationDuration: 400,
+              animationDurationUpdate: 400,
+              tooltip: {
+                trigger: "item",
+                formatter: function (i) {
+                  return i.name + ": " + i.value + " escaños";
+                },
+              },
+              series: [
+                {
+                  type: "pie",
+                  startAngle: 180,
+                  endAngle: 0,
+                  clockwise: true,
+                  center: [cx, cy],
+                  radius: [rInt, rExt],
+                  label: { show: false },
+                  labelLine: { show: false },
+                  itemStyle: { borderColor: css("surface"), borderWidth: 2 },
+                  emphasis: { scale: false },
+                  data: datos,
+                },
+              ],
+              graphic: [
+                {
+                  type: "line",
+                  shape: { x1: cx, y1: cy - rExt - 8, x2: cx, y2: cy - rInt + 6 },
+                  style: { stroke: css("ink"), lineWidth: 2 },
+                },
+                {
+                  type: "text",
+                  left: "center",
+                  top: Math.max(0, cy - rExt - 28),
+                  style: { text: "176", fill: css("ink"), font: "600 13px " + css("font-sans") },
+                },
+              ],
+            },
+            true,
+          );
+        }
+        React.useEffect(pintar, [props.seleccion]);
+        var r = calcular(props.seleccion);
+        return h(
+          "div",
+          { className: "relative" },
+          h("div", {
+            ref: ref,
+            role: "img",
+            "aria-label":
+              "Pactómetro: " +
+              r.si +
+              " síes, " +
+              r.no +
+              " noes, " +
+              r.abstencion +
+              " abstenciones; mayoría absoluta 176",
+            style: { width: "100%", aspectRatio: props.grande ? "2 / 1.02" : "2 / 1.05" },
+          }),
+          h(
+            "div",
+            {
+              className:
+                "pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center pb-1 text-center",
+            },
+            h(
+              "span",
+              {
+                className:
+                  "font-semibold tabular-nums tracking-tight " +
+                  (props.grande ? "text-7xl" : "text-4xl sm:text-5xl"),
+              },
+              r.si,
+            ),
+            h(
+              "span",
+              {
+                className: "tabular-nums text-ink-muted " + (props.grande ? "text-2xl" : "text-sm"),
+              },
+              "síes · " + r.no + " noes · " + r.abstencion + " abst.",
+            ),
+          ),
+        );
+      }
+
+      function Desenlace(props) {
+        var r = calcular(props.seleccion);
+        if (r.si === 0 && r.no === 0)
+          return h(
+            "p",
+            { className: "text-sm text-ink-muted" },
+            "Elige qué vota cada partido o prueba un pacto rápido.",
+          );
+        var ins =
+          r.desenlace === "primera"
+            ? h(E.Insignia, { tono: "bien" }, "Investidura en primera votación")
+            : r.desenlace === "segunda"
+              ? h(E.Insignia, { tono: "aviso" }, "Solo en segunda votación")
+              : h(E.Insignia, { tono: "error" }, "No sale la investidura");
+        var txt =
+          r.desenlace === "primera"
+            ? r.si + " síes: mayoría absoluta (176)."
+            : r.desenlace === "segunda"
+              ? "Faltan " +
+                r.faltan +
+                " para 176, pero hay más síes (" +
+                r.si +
+                ") que noes (" +
+                r.no +
+                ")."
+              : "Faltan " +
+                r.faltan +
+                " para 176 y los noes (" +
+                r.no +
+                ") igualan o superan a los síes (" +
+                r.si +
+                ").";
+        return h(
+          "div",
+          { className: "space-y-1", role: "status", "aria-live": "polite" },
+          ins,
+          h("p", { className: "text-sm " + (props.grande ? "text-xl" : "") }, txt),
+        );
+      }
+
+      function FilaVoto(props) {
+        var p = props.partido,
+          v = props.voto;
+        function boton(valor, texto) {
+          var activo = v === valor;
+          return h(
+            "button",
+            {
+              type: "button",
+              role: "radio",
+              "aria-checked": activo,
+              onClick: function () {
+                props.onVoto(activo ? null : valor);
+              },
+              className:
+                "h-11 min-w-0 flex-1 rounded-md px-2 text-sm font-medium " +
+                (activo ? "bg-ink text-plane" : "text-ink-muted hover:bg-surface-2 hover:text-ink"),
+            },
+            texto,
+          );
+        }
+        return h(
+          "div",
+          { className: "flex items-center gap-3 py-2" },
+          h(
+            "span",
+            { className: "flex min-w-0 flex-1 items-center gap-2" },
+            h("span", {
+              "aria-hidden": "true",
+              className: "inline-block size-3 shrink-0 rounded-full ring-1 ring-line",
+              style: { backgroundColor: color(p) },
+            }),
+            h("span", { className: "truncate font-medium" }, p.siglas),
+            h("span", { className: "text-sm text-ink-muted tabular-nums" }, p.escanos),
+          ),
+          h(
+            "div",
+            {
+              role: "radiogroup",
+              "aria-label": "Voto de " + p.siglas,
+              className: "flex w-48 shrink-0 gap-1 rounded-lg border border-line p-0.5 sm:w-56",
+            },
+            boton("si", "Sí"),
+            boton("abstencion", "Abst."),
+            boton("no", "No"),
+          ),
+        );
+      }
+
+      function Pactometro(props) {
+        var sel = useState(props.inicial || {}),
+          origen = useState("2023");
+        function aplicar(p) {
+          var s = {};
+          p.si.forEach(function (c) {
+            s[c] = "si";
+          });
+          PARTIDOS.forEach(function (x) {
+            if (!s[x.clave]) s[x.clave] = "no";
+          });
+          sel[1](s);
+        }
+        function votar(clave, v) {
+          var s = Object.assign({}, sel[0]);
+          if (v) s[clave] = v;
+          else delete s[clave];
+          sel[1](s);
+        }
+        var opcion = function (v, t) {
+          return h(
+            "button",
+            {
+              type: "button",
+              "aria-pressed": origen[0] === v,
+              onClick: function () {
+                origen[1](v);
+              },
+              className:
+                "rounded-md px-3 py-1.5 text-sm font-medium " +
+                (origen[0] === v ? "bg-ink text-plane" : "text-ink-muted hover:bg-surface-2"),
+            },
+            t,
+          );
+        };
+        return h(
+          "div",
+          { className: "mx-auto max-w-6xl space-y-4 px-4 py-6" },
+          h(
+            "header",
+            { className: "flex flex-wrap items-end justify-between gap-3" },
+            h(
+              "div",
+              { className: "space-y-1" },
+              h("h1", { className: "text-2xl font-bold tracking-tight" }, "Pactómetro"),
+              h(
+                "p",
+                { className: "text-sm text-ink-muted" },
+                "¿Quién suma 176? Elige qué vota cada partido en la investidura.",
+              ),
+            ),
+            h(E.Boton, { tamano: "sm" }, "Pantalla grande"),
+          ),
+          h(
+            "div",
+            { className: "inline-flex gap-1 rounded-lg border border-line p-1" },
+            opcion("directo", "Escrutinio en directo"),
+            opcion("2023", "Resultado de 2023"),
+          ),
+          origen[0] === "directo"
+            ? h(
+                "p",
+                { className: "text-sm" },
+                h(E.Insignia, { tono: "aviso" }, "Provisional · 62,4 % escrutado"),
+                h(
+                  "span",
+                  { className: "ml-2 text-ink-muted" },
+                  "Los escaños pueden cambiar hasta el final del escrutinio.",
+                ),
+              )
+            : null,
+          h(
+            "div",
+            { className: "grid gap-4 lg:grid-cols-5" },
+            h(
+              "div",
+              { className: "space-y-4 lg:col-span-3" },
+              h(
+                E.Tarjeta,
+                null,
+                h(
+                  "div",
+                  { className: "space-y-4" },
+                  h(Medidor, { seleccion: sel[0] }),
+                  h(Desenlace, { seleccion: sel[0] }),
+                ),
+              ),
+              h(
+                E.Tarjeta,
+                { titulo: "Pactos rápidos" },
+                h(
+                  "div",
+                  { className: "flex flex-wrap gap-2" },
+                  PACTOS.map(function (p) {
+                    return h(
+                      E.Boton,
+                      {
+                        key: p.id,
+                        tamano: "sm",
+                        onClick: function () {
+                          aplicar(p);
+                        },
+                      },
+                      p.nombre,
+                    );
+                  }),
+                  h(
+                    E.Boton,
+                    {
+                      tamano: "sm",
+                      variante: "fantasma",
+                      onClick: function () {
+                        sel[1]({});
+                      },
+                    },
+                    "Reiniciar",
+                  ),
+                ),
+              ),
+            ),
+            h(
+              "div",
+              { className: "lg:col-span-2" },
+              h(
+                E.Tarjeta,
+                { titulo: "Partidos", extra: "Toca Sí, Abst. o No" },
+                h(
+                  "div",
+                  { className: "divide-y divide-line" },
+                  ORDEN.map(function (p) {
+                    return h(FilaVoto, {
+                      key: p.clave,
+                      partido: p,
+                      voto: sel[0][p.clave],
+                      onVoto: function (v) {
+                        votar(p.clave, v);
+                      },
+                    });
+                  }),
+                ),
+              ),
+            ),
+          ),
+          h(
+            "p",
+            { className: "text-xs text-ink-muted" },
+            "Datos de ejemplo: resultado de 2023. El enlace guarda la selección (?si=PSOE,FA&no=PP,VOX). Fuente: Ministerio del Interior.",
+          ),
+        );
+      }
+
+      function inicialDe(id) {
+        var p = PACTOS.filter(function (x) {
+          return x.id === id;
+        })[0];
+        var s = {};
+        p.si.forEach(function (c) {
+          s[c] = "si";
+        });
+        PARTIDOS.forEach(function (x) {
+          if (!s[x.clave]) s[x.clave] = "no";
+        });
+        return s;
+      }
+
+      function Caso(props) {
+        return h(
+          E.Tarjeta,
+          { titulo: props.titulo },
+          h(
+            "div",
+            { className: "space-y-3" },
+            h(Medidor, { seleccion: props.sel }),
+            h(Desenlace, { seleccion: props.sel }),
+          ),
+        );
+      }
+      var segunda = {
+        7: "si",
+        6: "si",
+        67: "si",
+        28: "si",
+        1: "abstencion",
+        13: "abstencion",
+        43: "no",
+        42: "abstencion",
+        133: "no",
+        70: "abstencion",
+        109: "no",
+      };
+      ReactDOM.createRoot(document.getElementById("root")).render(
+        h(
+          "div",
+          { className: "grid gap-4 sm:grid-cols-2" },
+          h(Caso, { titulo: "Primera votación", sel: inicialDe("investidura-2023") }),
+          h(Caso, { titulo: "Segunda votación", sel: segunda }),
+          h(Caso, { titulo: "No sale", sel: inicialDe("pp-vox-upn-cc") }),
+          h(Caso, { titulo: "Sin decidir", sel: {} }),
+        ),
+      );
+    </script>
+  </body>
+</html>

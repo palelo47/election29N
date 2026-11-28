@@ -235,3 +235,50 @@ Hemiciclo: `src/lib/historico/hemiciclo.ts`.
 - Un único primario, «Ir a <portada>», a ancho completo en móvil. La etiqueta sale de `NAV_ITEMS`, así que sigue al nombre de la pestaña.
 - Debajo, separadas por `line`, el resto de secciones de `NAV_ITEMS` como enlaces secundarios de 44 px.
 - Solo componente de servidor: Next la envía con todas las rutas.
+
+## Pactómetro (PM-01)
+
+Módulo propio en `/pactometro`, separado de la portada. Toma el **formato** de los pactómetros televisivos de las noches electorales: un semicírculo con la mayoría absoluta marcada en el centro, que se llena con los escaños de los partidos que suman. No usa marca, logos, tipografías ni colores de ninguna cadena.
+
+Maquetas vivas con ECharts y el resultado de 2023, en el grupo **Pantallas · Pactómetro** del sistema de diseño en Claude (https://claude.ai/artifact/UEDzHaZWpPiECSjeV4MNw2): escritorio, 390 px, pantalla grande y los cuatro desenlaces. Contrato de estado: `src/lib/pactometro/types.ts`. La lógica es PM-02 y la página, PM-03.
+
+### Pantalla
+
+1. **Cabecera:**
+   - h1 «Pactómetro» y la línea «¿Quién suma 176? Elige qué vota cada partido en la investidura.»;
+   - botón secundario «Pantalla grande»;
+   - **origen de los escaños** con un conmutador de dos botones: «Escrutinio en directo» / «Resultado de 2023».
+   - En directo se añade una `Insignia` de aviso «Provisional · 62,4 % escrutado» con «Los escaños pueden cambiar hasta el final del escrutinio.».
+2. **Medidor** (`Tarjeta`, 3/5 del ancho en escritorio): semidonut de ECharts (`pie` de 180° a 0°, radio interior 62 %), con 2 px de separación en el color de `surface` entre partidos.
+   - **Sí** se llena **desde el extremo izquierdo** hacia el centro.
+   - **No** se llena **desde el extremo derecho** hacia el centro, con los colores al 55 % de opacidad para distinguir bloques.
+   - Ambos van en orden ideológico (`ordenarIdeologicamente`).
+   - Abstenciones y sin decidir quedan en el hueco central, en `surface-2`.
+   - **Marca de 176:** línea vertical `ink` de 2 px en lo alto del arco, con «176» encima.
+   - En el centro, los **síes** en grande (`cifra-principal`) y debajo «síes · N noes · N abst.».
+   - Debajo, el **desenlace** (`role="status"`), siempre con insignia y frase:
+     - **primera votación** (sí ≥ 176): `Insignia` bien;
+     - **segunda votación** (no llega a 176, pero sí > no): `Insignia` aviso, con cuántos faltan;
+     - **no sale** (sí ≤ no): `Insignia` error.
+   - Sin nada decidido: «Elige qué vota cada partido o prueba un pacto rápido.»
+3. **Pactos rápidos** (`Tarjeta`): botones secundarios `sm` con los pactos de `PACTOS_PREDEFINIDOS` y «Reiniciar» (fantasma). Un pacto pone a sus partidos en Sí y al resto en No.
+4. **Partidos** (`Tarjeta`, 2/5 del ancho; debajo en móvil), con el `extra` «Toca Sí, Abst. o No»:
+   - una fila por partido en orden ideológico: punto de color, sigla y escaños;
+   - **un grupo de tres botones** (`radiogroup`) «Sí · Abst. · No», de 44 px de alto. El activo va en `ink` con texto `plane`; **volver a tocarlo lo deja sin decidir**.
+   - Nada se arrastra: todo es con un toque.
+5. Pie con «Datos de…», la nota del enlace compartible y la fuente.
+
+### Pantalla grande (para proyectar)
+
+Se activa con `?pantalla=1` o con el botón. Sin controles ni navegación:
+- título «Pactómetro · <pacto o selección>» e `Insignia` con el origen;
+- medidor de hasta 1024 px de ancho, con los síes en 72 px;
+- el desenlace en 20 px;
+- debajo, dos columnas: «Sí · N» con sus partidos a la izquierda y «No · N» a la derecha.
+
+### Comportamiento
+
+- **Animación:** el arco cambia en 400 ms; con `prefers-reduced-motion` no hay animación.
+- **URL compartible:** `?si=PSOE,FA&no=PP,VOX&abs=JUNTS&origen=2023&pantalla=1`, con las siglas de `SIGLAS_URL`. Las desconocidas se ignoran (PM-02).
+- **En directo**, si cambian los escaños, la selección se mantiene y el medidor se recalcula. Un partido que se queda sin escaños sigue en la lista con 0.
+- La accesibilidad del medidor es un `aria-label` con síes, noes y abstenciones; la lista de partidos es la alternativa en texto.
