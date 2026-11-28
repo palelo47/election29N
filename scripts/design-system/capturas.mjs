@@ -24,7 +24,6 @@ const PANTALLAS = [
   ["portada", "/"],
   ["pactometro", "/pactometro"],
   ["historicos", "/historico"],
-  ["mapa", "/mapa"],
   ["porra", "/porras/11111111-1111-4111-8111-111111111111"],
   ["admin", "/porras/admin"],
   ["estado", "/estado"],

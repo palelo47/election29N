@@ -5,8 +5,8 @@ import { expect, test, type Page } from "@playwright/test";
  * `npm run dev:mock` (simulación de 2023 y porras de ejemplo; ver playwright.config.ts).
  *
  * 1. Ninguna página pública ni del admin lanza errores de JavaScript, tiene título y cabe a 390 px.
- * 2. Una noche de punta a punta: portada → detalle de provincia → pactómetro → históricos → mapa
- *    → porra → admin, en escritorio con tema claro y en móvil con tema oscuro.
+ * 2. Una noche de punta a punta: portada → detalle de provincia → pactómetro → históricos
+ *    → enlace antiguo /mapa/<código> → porra → admin, en escritorio con tema claro y en móvil con tema oscuro.
  */
 
 const PORRA_ESPANA = "/porras/11111111-1111-4111-8111-111111111111";
@@ -18,7 +18,6 @@ const PAGINAS: readonly { ruta: string; titulo: RegExp; estado?: number }[] = [
   { ruta: "/pactometro?si=PSOE,FA&no=PP,VOX&origen=2023", titulo: /^Pactómetro$/ },
   { ruta: "/historico", titulo: /^Históricos$/ },
   { ruta: "/historico?eleccion=11-19", titulo: /^Históricos$/ },
-  { ruta: "/mapa", titulo: /^Mapa$/ },
   { ruta: "/estado", titulo: /^Estado interno/ },
   { ruta: "/muestra", titulo: /./ },
   { ruta: "/porras/admin", titulo: /^Administración de porras$/ },
@@ -125,22 +124,11 @@ for (const variante of VARIANTES) {
         await expect(page.getByText("Reconstrucción con votos municipales")).toBeVisible();
       });
 
-      await test.step("mapa: abre el detalle de provincia, también por enlace /mapa/<código>", async () => {
-        await nav.getByRole("link", { name: "Mapa" }).click();
-        await expect(page.getByRole("heading", { level: 1, name: "Mapa" })).toBeVisible();
-        await page.getByRole("button", { name: "Ver tabla" }).click();
-        await page
-          .getByRole("table")
-          .getByRole("row")
-          .filter({ hasText: /TOLEDO/i })
-          .first()
-          .click();
-        await expect(page.getByRole("dialog", { name: /Toledo/i })).toBeVisible();
-        await page.getByRole("button", { name: "Cerrar" }).click();
-        await expect(page.getByRole("dialog")).toBeHidden();
-
+      await test.step("enlace antiguo /mapa/<código>: abre ese detalle en la portada", async () => {
+        // DS-07: la pestaña «Mapa» ya no está; el mapa vive en la portada.
+        await expect(nav.getByRole("link", { name: "Mapa" })).toHaveCount(0);
         await page.goto("/mapa/28");
-        await expect(page).toHaveURL(/\/mapa\?provincia=28$/);
+        await expect(page).toHaveURL(/\/\?provincia=28$/);
         await expect(page.getByRole("dialog", { name: /Madrid/i })).toBeVisible();
       });
 

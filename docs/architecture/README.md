@@ -1,6 +1,6 @@
 # Arquitectura: Election Night 29N
 
-Dashboard para la noche electoral de las generales del **29/11/2026**, centrado en los resultados de las **21:00 en adelante**. Tiene cuatro secciones públicas: **resultados** (portada con hemiciclo, cifras y mapa con el detalle de cada provincia), **pactómetro**, **históricos** y **mapa**. Aparte, las **porras**: un formulario por enlace que se cierra a las **20:00** y un panel de administración para seguirlas y finalizarlas.
+Dashboard para la noche electoral de las generales del **29/11/2026**, centrado en los resultados de las **21:00 en adelante**. Tiene tres secciones públicas: **resultados** (portada con hemiciclo, cifras y mapa con el detalle de cada provincia), **pactómetro** e **históricos**; `/mapa` solo redirige a la portada. Aparte, las **porras**: un formulario por enlace que se cierra a las **20:00** y un panel de administración para seguirlas y finalizarlas.
 
 ## Componentes
 
@@ -22,7 +22,7 @@ flowchart LR
     DB[("Almacenamiento free tier<br/>(porra + último dato bueno)<br/>Upstash Redis, ADR 0005")]
 
     subgraph Navegador
-        UI["App React<br/>resultados · pactómetro · históricos · mapa · porras<br/>polling cada 30 s"]
+        UI["App React<br/>resultados · pactómetro · históricos · porras<br/>polling cada 30 s"]
     end
 
     API -->|1 lectura por intervalo| ING
@@ -54,7 +54,7 @@ flowchart LR
 
 ```
 src/
-  app/                  rutas: / (resultados), /pactometro, /historico, /mapa/[[...ambito]],
+  app/                  rutas: / (resultados), /pactometro, /historico, /mapa/[[...ambito]] (redirige a /),
                         /porras/[id], /porras/admin, /estado, /muestra, /api/*
   components/           UI compartida (sistema de diseño, DG-02) y gráficos
   features/             portada/, pactometro/, historico/, mapa/, porra/ (formulario), porras/ (admin), estado/
