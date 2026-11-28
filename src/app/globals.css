@@ -25,6 +25,7 @@
   --warning-ink: #8a5a00;
   --critical: #dc3c3d;
   --critical-ink: #b42318;
+  --scrim: rgba(0, 0, 0, 0.45); /* fondo tras un modal u hoja inferior */
   color-scheme: light;
 }
 
@@ -42,6 +43,7 @@
   --warning-ink: #fbb315;
   --critical: #dc3c3d;
   --critical-ink: #ff7b7b;
+  --scrim: rgba(0, 0, 0, 0.65);
   color-scheme: dark;
 }
 
@@ -57,6 +59,7 @@
     --good-ink: #4cd964;
     --warning-ink: #fbb315;
     --critical-ink: #ff7b7b;
+    --scrim: rgba(0, 0, 0, 0.65);
     color-scheme: dark;
   }
 }
@@ -75,6 +78,7 @@
   --color-warning-ink: var(--warning-ink);
   --color-critical: var(--critical);
   --color-critical-ink: var(--critical-ink);
+  --color-scrim: var(--scrim);
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     "Noto Sans", sans-serif;

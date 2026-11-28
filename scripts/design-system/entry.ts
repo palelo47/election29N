@@ -19,3 +19,5 @@ export { colorPartido, colorTextoSobre, contraste } from "@/lib/partidos/colores
 export { formatNumero, formatPorcentaje, formatDelta, formatHora } from "@/lib/format";
 export { TIPOS_PORRA, escanosIniciales, sumaEscanosPorra } from "@/lib/porras/types";
 export { posicionesHemiciclo, asignarEscanos } from "@/lib/historico/hemiciclo";
+export { opacidadPorVoto, liderProvincia, ESCALA_OPACIDAD } from "@/lib/dashboard/types";
+export { ordenarIdeologicamente, ORDEN_IDEOLOGICO_29N } from "@/lib/partidos/orden";

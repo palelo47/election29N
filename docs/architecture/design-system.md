@@ -16,6 +16,7 @@ Son variables CSS con el mismo nombre en Tailwind: `bg-surface`, `text-ink-muted
 | `line` | Bordes, rejilla | `#e7e7e7` | `#303030` |
 | `good` / `warning` / `critical` | Estado (relleno de iconos) | | |
 | `good-ink` / `warning-ink` / `critical-ink` | Estado (texto) | | |
+| `scrim` | Fondo tras un modal u hoja inferior (`bg-scrim`) | `rgba(0,0,0,.45)` | `rgba(0,0,0,.65)` |
 
 Reglas:
 - **Neutral a propósito:** el acento es la tinta (`ink`), no un color. Cualquier color de marca se confundiría con un partido.
@@ -152,3 +153,58 @@ De arriba abajo:
 - Las siglas y colores son **los de cada convocatoria**: SUMAR en 2023, Unidas Podemos en 2019. La relación con hoy se dice con texto («Hoy: …»), no cambiando el color.
 - El orden del hemiciclo es una **convención editorial fija** (`ordenHemiciclo` en `linajes.json`) y no se ordena por resultado.
 - ECharts se carga solo en el cliente y con renderer SVG, para que el texto sea nítido y accesible. Cada gráfico lleva `role="img"` con un `aria-label` que resume los datos.
+
+## Portada: dashboard general (DS-01)
+
+La portada (`/`) deja de ser el pactómetro y pasa a ser el resumen de la noche. Maquetas vivas con ECharts, la geometría oficial y datos de ejemplo (2023 por provincia, 50 de 52 con datos), en el grupo **Pantallas · Portada** del sistema de diseño en Claude (https://claude.ai/artifact/UEDzHaZWpPiECSjeV4MNw2):
+- escritorio y 390 px;
+- detalle de provincia como modal y como hoja inferior;
+- provincia sin datos;
+- tabla accesible.
+
+Contrato:
+- `src/lib/dashboard/types.ts`: cabecera, provincia con líder, detalle de provincia, `liderProvincia()`, `opacidadPorVoto()` y `ESCALA_OPACIDAD`.
+- `src/lib/partidos/orden.ts`: orden ideológico del 29N, el único sitio de configuración.
+
+Hemiciclo: `src/lib/historico/hemiciclo.ts`.
+
+### De arriba abajo
+
+1. **Cabecera de la página**: h1 «Resultados», la línea «Elecciones generales · 29 de noviembre de 2026» y `UltimaActualizacion` a la derecha (debajo en móvil).
+2. **Congreso** (`Tarjeta`, 3/5 del ancho en escritorio):
+   - Hemiciclo de 350 puntos (igual que en Históricos), con los partidos en **orden ideológico** (`ordenarIdeologicamente`). Los escaños aún sin asignar van en `surface-2` con borde `line`.
+   - Una **línea discontinua vertical en el centro** marca dónde cae el escaño 176, con el texto «Mayoría: 176» debajo.
+   - En el `extra`, «335 de 350 asignados».
+   - `Leyenda` ordenada por escaños (sigla + número).
+3. **Escrutinio** (`Tarjeta`, 2/5 del ancho; en móvil, rejilla de 2 columnas):
+   - `Cifra` grande «Escrutado»;
+   - «Circunscripciones: 50 de 52 con datos»;
+   - «Participación» con la variación en puntos frente a 2023.
+4. **Provincias** (`Tarjeta` a todo el ancho; el mapa, con un máximo de 768 px y centrado):
+   - **Mapa** ECharts `series-map` con el TopoJSON oficial (`properties.name` = `scopeId`).
+     - Color: el del **partido con más escaños** en la provincia. Si empatan en escaños, el más votado (`liderProvincia`, que marca `empateEnEscanos`).
+     - **Opacidad** según su % de voto, en **4 escalones**: < 30 % (0,4) · 30–40 % (0,6) · 40–50 % (0,8) · ≥ 50 % (1).
+     - Escalones discretos para que la leyenda se lea, con muestras en `ink` a esas opacidades más «Sin datos».
+   - **Sin datos** (antes de su primer voto, como Canarias en la primera hora): relleno `surface-2` con borde `ink-muted`, para que se vea en los dos temas.
+   - **Ceuta y Melilla** (1 escaño cada una) se pintan igual que el resto. En el mapa son pequeñas, así que la tabla es el acceso garantizado.
+   - **Canarias** va en el recuadro de los mapas oficiales.
+   - Tooltip: provincia, partido, «escaños de N» y % de voto, más «Empate en escaños: desempata por votos» cuando toca.
+   - **«Ver tabla»** (alternativa accesible): provincia, quién lidera (punto + sigla + %), escaños del líder sobre los que hay en juego y % escrutado. Cada fila se abre con clic o con Intro.
+   - Pie con la regla de color y «Fuente: Ministerio del Interior».
+   - En móvil el mapa no hace zoom ni arrastra (`roam: false`), así que el dedo sigue desplazando la página.
+5. **Detalle de provincia** (al pulsar provincia o fila):
+   - **Modal centrado** en escritorio (`max-w-lg`, `radius-xl`); **hoja inferior** en móvil (esquinas superiores `radius-2xl`, asa de 40×4 px, como máximo el 85 % del alto). Fondo `bg-scrim`.
+   - Contenido:
+     - nombre (h2) e `Insignia` «37 escaños en juego»;
+     - botón cerrar de 44 px;
+     - `Cifra` «Escrutado» y «Participación» (con la variación frente a 2023);
+     - tabla: partido, votos, %, escaños y «vs. 2023» (variación de escaños o «nuevo»);
+     - pie con la fuente.
+   - Sin datos: `EstadoVacio` «Aún no hay votos escrutados», que en Canarias explica que cierran una hora más tarde.
+   - Comportamiento (DS-06): foco atrapado, Esc cierra y `?provincia=<código>` en la URL, de modo que «atrás» lo cierra.
+
+### Decisiones pendientes (para el humano)
+
+- **Nombre de la pestaña:** propuesta, «Resultados».
+- **`/mapa`:** propuesta, quitar la pestaña, porque el mapa ya está en la portada, y conservar la ruta para el detalle municipal (`/mapa/<provincia>`), enlazado desde el detalle de provincia.
+- **Orden ideológico**, en `src/lib/partidos/orden.ts`: Podemos · FA · Compromís · UPC · EH Bildu · ERC · BNG · PSOE · Teruel Existe · EAJ-PNV · CCa · Junts · UPN-PP · PP · VOX · SALF. Es una convención editorial.

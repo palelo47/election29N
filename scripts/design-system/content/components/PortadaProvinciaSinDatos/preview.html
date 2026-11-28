@@ -1,0 +1,1326 @@
+<!-- @dsCard group="Pantallas · Portada" page=true width=390 height=844 subtitle="Provincia sin datos (Canarias, cierra una hora más tarde)" -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Portada · sin datos</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  </head>
+  <body class="bg-plane">
+    <div id="root"></div>
+    <script>
+      var E = window.E29N,
+        h = React.createElement,
+        useState = React.useState;
+      var tema =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "oscuro" : "claro";
+      var D = {
+        partidos: {
+          2: { siglas: "PSOE", color: "#E11318", a26: "1" },
+          6: { siglas: "VOX", color: "#1EC118", a26: "6" },
+          10: { siglas: "SUMAR", color: "#FF0B57", a26: "13" },
+          65: { siglas: "BNG", color: "#76B2E1", a26: "109" },
+          5: { siglas: "PP", color: "#0556A1", a26: "7" },
+          75: { siglas: "EAJ-PNV", color: "#288A59", a26: "70" },
+          71: { siglas: "EH Bildu", color: "#B1C30E", a26: "133" },
+          35: { siglas: "XAV", color: "#FFD800", a26: "35" },
+          57: { siglas: "Junts", color: "#00C5B3", a26: "42" },
+          50: { siglas: "ERC", color: "#FF4D5A", a26: "43" },
+          7: { siglas: "PACMA", color: "#00D752", a26: "7" },
+          53: { siglas: "CUP-PR", color: "#E0C900", a26: "53" },
+          12: { siglas: "ADELANTE ANDALUCÍA", color: "#28CA7E", a26: "12" },
+          55: { siglas: "PDeCAT-E-CiU", color: "#E3B000", a26: "55" },
+          23: { siglas: "EXISTE", color: "#008050", a26: "23" },
+          18: { siglas: "JM+", color: "#C0A833", a26: "18" },
+          32: { siglas: "NC-bc", color: "#81C03B", a26: "32" },
+          31: { siglas: "CCa", color: "#FEEC75", a26: "28" },
+          39: { siglas: "U.P.L.", color: "#B81967", a26: "39" },
+          84: { siglas: "CpM", color: "#6E9696", a26: "84" },
+          73: { siglas: "GBAI", color: "#FA8278", a26: "73" },
+          74: { siglas: "UPN", color: "#0C007C", a26: "67" },
+          40: { siglas: "VP", color: "#6667AE", a26: "40" },
+          43: { siglas: "SY", color: "#B09481", a26: "43" },
+          46: { siglas: "Zsi", color: "#FE8A98", a26: "46" },
+        },
+        provincias: [
+          {
+            id: "0000000000000000000005fa",
+            codigo: "15",
+            nombre: "A Coruña",
+            escanosEnJuego: 8,
+            escrutado: 81.0,
+            participacion: 62.92,
+            votos: { 5: 292272, 2: 190897, 10: 82618, 65: 67653, 6: 34410 },
+            pct: { 5: 43.13, 2: 28.17, 10: 12.19, 65: 9.98, 6: 5.08 },
+            esc: { 5: 4, 2: 2, 10: 1, 65: 1 },
+          },
+          {
+            id: "00000000000000000000014a",
+            codigo: "03",
+            nombre: "Alacant / Alicante",
+            escanosEnJuego: 12,
+            escrutado: 92.4,
+            participacion: 69.57,
+            votos: { 5: 330293, 2: 287737, 6: 146133, 10: 115787 },
+            pct: { 5: 36.73, 2: 32.0, 6: 16.25, 10: 12.88 },
+            esc: { 5: 5, 2: 4, 6: 2, 10: 1 },
+          },
+          {
+            id: "0000000000000000000000e6",
+            codigo: "02",
+            nombre: "Albacete",
+            escanosEnJuego: 4,
+            escrutado: 27.1,
+            participacion: 72.7,
+            votos: { 5: 88299, 2: 76322, 6: 36750, 10: 15834 },
+            pct: { 5: 39.92, 2: 34.51, 6: 16.61, 10: 7.16 },
+            esc: { 5: 2, 2: 2 },
+          },
+          {
+            id: "0000000000000000000001ae",
+            codigo: "04",
+            nombre: "Almería",
+            escanosEnJuego: 6,
+            escrutado: 51.3,
+            participacion: 62.85,
+            votos: { 5: 131524, 2: 93282, 6: 68364, 10: 21485 },
+            pct: { 5: 40.94, 2: 29.04, 6: 21.28, 10: 6.69 },
+            esc: { 5: 3, 2: 2, 6: 1 },
+          },
+          {
+            id: "000000000000000000000082",
+            codigo: "01",
+            nombre: "Araba / Álava",
+            escanosEnJuego: 4,
+            escrutado: 56.0,
+            participacion: 65.53,
+            votos: { 2: 46775, 71: 32987, 5: 30212, 75: 28075, 10: 21561, 6: 6573 },
+            pct: { 2: 27.66, 71: 19.51, 5: 17.87, 75: 16.6, 10: 12.75, 6: 3.89 },
+            esc: { 2: 1, 71: 1, 5: 1, 75: 1 },
+          },
+          {
+            id: "000000000000000000000d02",
+            codigo: "33",
+            nombre: "Asturias",
+            escanosEnJuego: 7,
+            escrutado: 51.5,
+            participacion: 62.89,
+            votos: { 5: 212816, 2: 205049, 10: 88630, 6: 74571 },
+            pct: { 5: 35.65, 2: 34.34, 10: 14.85, 6: 12.49 },
+            esc: { 5: 3, 2: 2, 10: 1, 6: 1 },
+          },
+          {
+            id: "000000000000000000000212",
+            codigo: "05",
+            nombre: "Ávila",
+            escanosEnJuego: 3,
+            escrutado: 37.2,
+            participacion: 72.52,
+            votos: { 5: 42369, 2: 26828, 6: 15068, 35: 7362, 10: 5027 },
+            pct: { 5: 43.25, 2: 27.39, 6: 15.38, 35: 7.52, 10: 5.13 },
+            esc: { 5: 2, 2: 1 },
+          },
+          {
+            id: "000000000000000000000276",
+            codigo: "06",
+            nombre: "Badajoz",
+            escanosEnJuego: 5,
+            escrutado: 64.5,
+            participacion: 72.31,
+            votos: { 2: 153473, 5: 148068, 6: 53492, 10: 26778 },
+            pct: { 2: 39.21, 5: 37.82, 6: 13.66, 10: 6.84 },
+            esc: { 2: 2, 5: 2, 6: 1 },
+          },
+          {
+            id: "00000000000000000000033e",
+            codigo: "08",
+            nombre: "Barcelona",
+            escanosEnJuego: 32,
+            escrutado: 30.9,
+            participacion: 63.36,
+            votos: {
+              2: 952347,
+              10: 405993,
+              5: 367519,
+              50: 328697,
+              57: 258159,
+              6: 201775,
+              53: 67266,
+              7: 28201,
+            },
+            pct: { 2: 35.7, 10: 15.22, 5: 13.78, 50: 12.32, 57: 9.68, 6: 7.56, 53: 2.52, 7: 1.06 },
+            esc: { 2: 13, 10: 5, 5: 5, 50: 4, 57: 3, 6: 2 },
+          },
+          {
+            id: "0000000000000000000012de",
+            codigo: "48",
+            nombre: "Bizkaia",
+            escanosEnJuego: 8,
+            escrutado: 53.6,
+            participacion: 65.21,
+            votos: { 75: 164188, 2: 157448, 71: 125867, 5: 70533, 10: 66592, 6: 16069 },
+            pct: { 75: 26.93, 2: 25.82, 71: 20.64, 5: 11.57, 10: 10.92, 6: 2.64 },
+            esc: { 75: 2, 2: 2, 71: 2, 5: 1, 10: 1 },
+          },
+          {
+            id: "0000000000000000000003a2",
+            codigo: "09",
+            nombre: "Burgos",
+            escanosEnJuego: 4,
+            escrutado: 65.5,
+            participacion: 69.12,
+            votos: { 5: 82329, 2: 69775, 6: 25858, 10: 17508 },
+            pct: { 5: 40.64, 2: 34.45, 6: 12.77, 10: 8.64 },
+            esc: { 5: 2, 2: 2 },
+          },
+          {
+            id: "000000000000000000000406",
+            codigo: "10",
+            nombre: "Cáceres",
+            escanosEnJuego: 4,
+            escrutado: 93.2,
+            participacion: 70.61,
+            votos: { 2: 91692, 5: 89633, 6: 32076, 10: 16354 },
+            pct: { 2: 38.88, 5: 38.0, 6: 13.6, 10: 6.93 },
+            esc: { 2: 2, 5: 2 },
+          },
+          {
+            id: "00000000000000000000046a",
+            codigo: "11",
+            nombre: "Cádiz",
+            escanosEnJuego: 9,
+            escrutado: 81.5,
+            participacion: 63.34,
+            votos: { 5: 221703, 2: 211200, 6: 96720, 10: 82115, 12: 9191 },
+            pct: { 5: 34.8, 2: 33.15, 6: 15.18, 10: 12.89, 12: 1.44 },
+            esc: { 5: 4, 2: 3, 6: 1, 10: 1 },
+          },
+          {
+            id: "000000000000000000000f5a",
+            codigo: "39",
+            nombre: "Cantabria",
+            escanosEnJuego: 5,
+            escrutado: 70.6,
+            participacion: 69.93,
+            votos: { 5: 147326, 2: 116596, 6: 49243, 10: 29713 },
+            pct: { 5: 42.08, 2: 33.3, 6: 14.06, 10: 8.49 },
+            esc: { 5: 2, 2: 2, 6: 1 },
+          },
+          {
+            id: "0000000000000000000004ce",
+            codigo: "12",
+            nombre: "Castelló / Castellón",
+            escanosEnJuego: 5,
+            escrutado: 86.1,
+            participacion: 72.32,
+            votos: { 5: 108302, 2: 100530, 6: 48913, 10: 44187 },
+            pct: { 5: 35.17, 2: 32.65, 6: 15.88, 10: 14.35 },
+            esc: { 5: 2, 2: 2, 6: 1 },
+          },
+          {
+            id: "00000000000000000000140a",
+            codigo: "51",
+            nombre: "Ceuta",
+            escanosEnJuego: 1,
+            escrutado: 100.0,
+            participacion: 53.18,
+            votos: { 5: 12918, 2: 11332, 6: 7752, 10: 821 },
+            pct: { 5: 38.77, 2: 34.01, 6: 23.26, 10: 2.46 },
+            esc: { 5: 1 },
+          },
+          {
+            id: "000000000000000000000532",
+            codigo: "13",
+            nombre: "Ciudad Real",
+            escanosEnJuego: 5,
+            escrutado: 63.7,
+            participacion: 73.28,
+            votos: { 5: 114709, 2: 100102, 6: 46046, 10: 17405 },
+            pct: { 5: 40.54, 2: 35.37, 6: 16.27, 10: 6.15 },
+            esc: { 5: 2, 2: 2, 6: 1 },
+          },
+          {
+            id: "000000000000000000000596",
+            codigo: "14",
+            nombre: "Córdoba",
+            escanosEnJuego: 6,
+            escrutado: 75.4,
+            participacion: 70.59,
+            votos: { 5: 169976, 2: 144080, 6: 62526, 10: 61594 },
+            pct: { 5: 37.89, 2: 32.12, 6: 13.94, 10: 13.73 },
+            esc: { 5: 2, 2: 2, 6: 1, 10: 1 },
+          },
+          {
+            id: "00000000000000000000065e",
+            codigo: "16",
+            nombre: "Cuenca",
+            escanosEnJuego: 3,
+            escrutado: 86.0,
+            participacion: 75.49,
+            votos: { 5: 45255, 2: 42528, 6: 17700, 10: 6325 },
+            pct: { 5: 39.76, 2: 37.37, 6: 15.55, 10: 5.56 },
+            esc: { 5: 2, 2: 1 },
+          },
+          {
+            id: "0000000000000000000007ee",
+            codigo: "20",
+            nombre: "Gipuzkoa",
+            escanosEnJuego: 6,
+            escrutado: 33.0,
+            participacion: 64.68,
+            votos: { 71: 117321, 2: 87709, 75: 85026, 10: 40081, 5: 32721, 6: 7877 },
+            pct: { 71: 31.15, 2: 23.29, 75: 22.58, 10: 10.64, 5: 8.69, 6: 2.09 },
+            esc: { 71: 2, 2: 2, 75: 2 },
+          },
+          {
+            id: "0000000000000000000006c2",
+            codigo: "17",
+            nombre: "Girona",
+            escanosEnJuego: 6,
+            escrutado: 92.5,
+            participacion: 59.87,
+            votos: {
+              2: 93448,
+              57: 63251,
+              50: 47531,
+              10: 35344,
+              5: 31341,
+              6: 22706,
+              53: 18229,
+              7: 3531,
+              55: 3388,
+            },
+            pct: {
+              2: 28.93,
+              57: 19.58,
+              50: 14.72,
+              10: 10.94,
+              5: 9.7,
+              6: 7.03,
+              53: 5.64,
+              7: 1.09,
+              55: 1.05,
+            },
+            esc: { 2: 2, 57: 2, 50: 1, 10: 1 },
+          },
+          {
+            id: "000000000000000000000726",
+            codigo: "18",
+            nombre: "Granada",
+            escanosEnJuego: 7,
+            escrutado: 83.0,
+            participacion: 66.55,
+            votos: { 5: 185996, 2: 165862, 6: 81080, 10: 58567 },
+            pct: { 5: 36.99, 2: 32.98, 6: 16.12, 10: 11.65 },
+            esc: { 5: 3, 2: 2, 6: 1, 10: 1 },
+          },
+          {
+            id: "00000000000000000000078a",
+            codigo: "19",
+            nombre: "Guadalajara",
+            escanosEnJuego: 3,
+            escrutado: 50.3,
+            participacion: 72.46,
+            votos: { 5: 51195, 2: 46479, 6: 27126, 10: 12907 },
+            pct: { 5: 36.33, 2: 32.98, 6: 19.25, 10: 9.16 },
+            esc: { 5: 1, 2: 1, 6: 1 },
+          },
+          {
+            id: "000000000000000000000852",
+            codigo: "21",
+            nombre: "Huelva",
+            escanosEnJuego: 5,
+            escrutado: 70.6,
+            participacion: 64.8,
+            votos: { 5: 93565, 2: 92326, 6: 37572, 10: 26752 },
+            pct: { 5: 36.43, 2: 35.95, 6: 14.63, 10: 10.42 },
+            esc: { 5: 2, 2: 2, 6: 1 },
+          },
+          {
+            id: "0000000000000000000008b6",
+            codigo: "22",
+            nombre: "Huesca",
+            escanosEnJuego: 3,
+            escrutado: 34.0,
+            participacion: 69.86,
+            votos: { 5: 45783, 2: 40307, 6: 15155, 10: 13774, 23: 1312 },
+            pct: { 5: 38.19, 2: 33.62, 6: 12.64, 10: 11.49, 23: 1.09 },
+            esc: { 5: 2, 2: 1 },
+          },
+          {
+            id: "0000000000000000000002da",
+            codigo: "07",
+            nombre: "Illes Balears",
+            escanosEnJuego: 8,
+            escrutado: 60.4,
+            participacion: 61.32,
+            votos: { 5: 179303, 2: 151786, 10: 83487, 6: 76547 },
+            pct: { 5: 35.63, 2: 30.16, 10: 16.59, 6: 15.21 },
+            esc: { 5: 3, 2: 3, 10: 1, 6: 1 },
+          },
+          {
+            id: "00000000000000000000091a",
+            codigo: "23",
+            nombre: "Jaén",
+            escanosEnJuego: 5,
+            escrutado: 90.1,
+            participacion: 72.08,
+            votos: { 5: 137617, 2: 133819, 6: 54400, 10: 29461, 18: 8293 },
+            pct: { 5: 37.32, 2: 36.29, 6: 14.75, 10: 7.99, 18: 2.25 },
+            esc: { 5: 2, 2: 2, 6: 1 },
+          },
+          {
+            id: "000000000000000000000a46",
+            codigo: "26",
+            nombre: "La Rioja",
+            escanosEnJuego: 4,
+            escrutado: 34.6,
+            participacion: 70.19,
+            votos: { 5: 79715, 2: 62322, 6: 17056, 10: 11470 },
+            pct: { 5: 45.64, 2: 35.68, 6: 9.77, 10: 6.57 },
+            esc: { 5: 2, 2: 2 },
+          },
+          {
+            id: "000000000000000000000dca",
+            codigo: "35",
+            nombre: "Las Palmas",
+            escanosEnJuego: 8,
+            escrutado: 0.0,
+            participacion: 59.5,
+            votos: { 2: 175671, 5: 136857, 6: 77343, 10: 54369, 32: 42430, 31: 33558 },
+            pct: {},
+            esc: {},
+          },
+          {
+            id: "00000000000000000000097e",
+            codigo: "24",
+            nombre: "León",
+            escanosEnJuego: 4,
+            escrutado: 52.2,
+            participacion: 65.66,
+            votos: { 5: 101605, 2: 92578, 6: 35451, 39: 22675, 10: 18577 },
+            pct: { 5: 36.92, 2: 33.64, 6: 12.88, 39: 8.24, 10: 6.75 },
+            esc: { 5: 2, 2: 2 },
+          },
+          {
+            id: "0000000000000000000009e2",
+            codigo: "25",
+            nombre: "Lleida",
+            escanosEnJuego: 4,
+            escrutado: 42.2,
+            participacion: 58.92,
+            votos: {
+              2: 54414,
+              50: 34331,
+              57: 33228,
+              5: 23699,
+              10: 14561,
+              6: 12560,
+              53: 5449,
+              55: 1865,
+            },
+            pct: { 2: 29.49, 50: 18.6, 57: 18.01, 5: 12.84, 10: 7.89, 6: 6.81, 53: 2.95, 55: 1.01 },
+            esc: { 2: 2, 50: 1, 57: 1 },
+          },
+          {
+            id: "000000000000000000000aaa",
+            codigo: "27",
+            nombre: "Lugo",
+            escanosEnJuego: 4,
+            escrutado: 48.3,
+            participacion: 59.42,
+            votos: { 5: 99769, 2: 60163, 65: 17197, 10: 10287, 6: 8643 },
+            pct: { 5: 50.24, 2: 30.3, 65: 8.66, 10: 5.18, 6: 4.35 },
+            esc: { 5: 3, 2: 1 },
+          },
+          {
+            id: "000000000000000000000b0e",
+            codigo: "28",
+            nombre: "Madrid",
+            escanosEnJuego: 37,
+            escrutado: 51.6,
+            participacion: 69.66,
+            votos: { 5: 1463183, 2: 1004599, 10: 557780, 6: 506164 },
+            pct: { 5: 40.55, 2: 27.84, 10: 15.46, 6: 14.03 },
+            esc: { 5: 16, 2: 10, 10: 6, 6: 5 },
+          },
+          {
+            id: "000000000000000000000b72",
+            codigo: "29",
+            nombre: "Málaga",
+            escanosEnJuego: 11,
+            escrutado: 72.5,
+            participacion: 64.4,
+            votos: { 5: 302000, 2: 239172, 6: 129758, 10: 96652, 7: 8487 },
+            pct: { 5: 38.31, 2: 30.34, 6: 16.46, 10: 12.26, 7: 1.08 },
+            esc: { 5: 5, 2: 3, 6: 2, 10: 1 },
+          },
+          {
+            id: "00000000000000000000146e",
+            codigo: "52",
+            nombre: "Melilla",
+            escanosEnJuego: 1,
+            escrutado: 100.0,
+            participacion: 45.23,
+            votos: { 5: 13446, 2: 6943, 6: 4359, 84: 1298, 10: 827 },
+            pct: { 5: 49.16, 2: 25.39, 6: 15.94, 84: 4.75, 10: 3.02 },
+            esc: { 5: 1 },
+          },
+          {
+            id: "000000000000000000000bd6",
+            codigo: "30",
+            nombre: "Murcia",
+            escanosEnJuego: 10,
+            escrutado: 60.4,
+            participacion: 68.67,
+            votos: { 5: 307972, 2: 189210, 6: 163124, 10: 71578 },
+            pct: { 5: 41.18, 2: 25.3, 6: 21.81, 10: 9.57 },
+            esc: { 5: 4, 2: 3, 6: 2, 10: 1 },
+          },
+          {
+            id: "000000000000000000000c3a",
+            codigo: "31",
+            nombre: "Navarra",
+            escanosEnJuego: 5,
+            escrutado: 64.0,
+            participacion: 66.37,
+            votos: { 2: 93553, 71: 58954, 5: 57134, 74: 52188, 10: 43922, 6: 19491, 73: 9938 },
+            pct: { 2: 27.37, 71: 17.25, 5: 16.71, 74: 15.27, 10: 12.85, 6: 5.7, 73: 2.91 },
+            esc: { 2: 2, 71: 1, 5: 1, 74: 1 },
+          },
+          {
+            id: "000000000000000000000c9e",
+            codigo: "32",
+            nombre: "Ourense",
+            escanosEnJuego: 4,
+            escrutado: 33.1,
+            participacion: 52.86,
+            votos: { 5: 93182, 2: 56035, 65: 15317, 10: 10171, 6: 9080 },
+            pct: { 5: 50.02, 2: 30.08, 65: 8.22, 10: 5.46, 6: 4.87 },
+            esc: { 5: 3, 2: 1 },
+          },
+          {
+            id: "000000000000000000000d66",
+            codigo: "34",
+            nombre: "Palencia",
+            escanosEnJuego: 3,
+            escrutado: 91.1,
+            participacion: 71.25,
+            votos: { 5: 40709, 2: 33613, 6: 12504, 10: 5877, 40: 1917 },
+            pct: { 5: 41.98, 2: 34.67, 6: 12.9, 10: 6.06, 40: 1.98 },
+            esc: { 5: 2, 2: 1 },
+          },
+          {
+            id: "000000000000000000000e2e",
+            codigo: "36",
+            nombre: "Pontevedra",
+            escanosEnJuego: 7,
+            escrutado: 81.5,
+            participacion: 63.67,
+            votos: { 5: 227658, 2: 179737, 10: 75615, 65: 53828, 6: 27539 },
+            pct: { 5: 39.72, 2: 31.36, 10: 13.19, 65: 9.39, 6: 4.81 },
+            esc: { 5: 3, 2: 3, 10: 1 },
+          },
+          {
+            id: "000000000000000000000e92",
+            codigo: "37",
+            nombre: "Salamanca",
+            escanosEnJuego: 4,
+            escrutado: 75.5,
+            participacion: 67.02,
+            votos: { 5: 93318, 2: 60718, 6: 29203, 10: 11012 },
+            pct: { 5: 46.87, 2: 30.49, 6: 14.67, 10: 5.53 },
+            esc: { 5: 3, 2: 1 },
+          },
+          {
+            id: "000000000000000000000ef6",
+            codigo: "38",
+            nombre: "Santa Cruz De Tenerife",
+            escanosEnJuego: 7,
+            escrutado: 0.0,
+            participacion: 56.82,
+            votos: { 5: 174770, 2: 165590, 31: 82805, 10: 53632, 7: 6147 },
+            pct: {},
+            esc: {},
+          },
+          {
+            id: "000000000000000000000fbe",
+            codigo: "40",
+            nombre: "Segovia",
+            escanosEnJuego: 3,
+            escrutado: 42.0,
+            participacion: 75.29,
+            votos: { 5: 39894, 2: 27113, 6: 12510, 10: 7137 },
+            pct: { 5: 45.02, 2: 30.6, 6: 14.12, 10: 8.05 },
+            esc: { 5: 2, 2: 1 },
+          },
+          {
+            id: "000000000000000000001022",
+            codigo: "41",
+            nombre: "Sevilla",
+            escanosEnJuego: 12,
+            escrutado: 60.2,
+            participacion: 68.73,
+            votos: { 2: 387760, 5: 353663, 10: 148745, 6: 141087 },
+            pct: { 2: 36.6, 5: 33.38, 10: 14.04, 6: 13.32 },
+            esc: { 2: 5, 5: 4, 10: 2, 6: 1 },
+          },
+          {
+            id: "000000000000000000001086",
+            codigo: "42",
+            nombre: "Soria",
+            escanosEnJuego: 2,
+            escrutado: 86.7,
+            participacion: 67.51,
+            votos: { 5: 18895, 2: 14966, 43: 9697, 6: 4978, 10: 1711 },
+            pct: { 5: 37.22, 2: 29.48, 43: 19.1, 6: 9.81, 10: 3.37 },
+            esc: { 5: 1, 2: 1 },
+          },
+          {
+            id: "0000000000000000000010ea",
+            codigo: "43",
+            nombre: "Tarragona",
+            escanosEnJuego: 6,
+            escrutado: 30.6,
+            participacion: 62.41,
+            votos: {
+              2: 121126,
+              50: 55461,
+              5: 51061,
+              10: 41719,
+              57: 40791,
+              6: 38039,
+              53: 8700,
+              7: 3797,
+            },
+            pct: {
+              2: 32.91,
+              50: 15.07,
+              5: 13.87,
+              10: 11.34,
+              57: 11.08,
+              6: 10.34,
+              53: 2.36,
+              7: 1.03,
+            },
+            esc: { 2: 2, 50: 1, 5: 1, 10: 1, 57: 1 },
+          },
+          {
+            id: "00000000000000000000114e",
+            codigo: "44",
+            nombre: "Teruel",
+            escanosEnJuego: 3,
+            escrutado: 66.8,
+            participacion: 71.98,
+            votos: { 5: 26586, 2: 22226, 23: 11348, 6: 9932, 10: 4126 },
+            pct: { 5: 35.02, 2: 29.28, 23: 14.95, 6: 13.08, 10: 5.44 },
+            esc: { 5: 2, 2: 1 },
+          },
+          {
+            id: "0000000000000000000011b2",
+            codigo: "45",
+            nombre: "Toledo",
+            escanosEnJuego: 6,
+            escrutado: 27.1,
+            participacion: 72.43,
+            votos: { 5: 146533, 2: 126072, 6: 76044, 10: 31876 },
+            pct: { 5: 37.84, 2: 32.56, 6: 19.64, 10: 8.23 },
+            esc: { 5: 3, 2: 2, 6: 1 },
+          },
+          {
+            id: "000000000000000000001216",
+            codigo: "46",
+            nombre: "València / Valencia",
+            escanosEnJuego: 16,
+            escrutado: 79.0,
+            participacion: 72.58,
+            votos: { 5: 483469, 2: 461353, 10: 242839, 6: 218657 },
+            pct: { 5: 33.64, 2: 32.1, 10: 16.9, 6: 15.21 },
+            esc: { 5: 6, 2: 5, 10: 3, 6: 2 },
+          },
+          {
+            id: "00000000000000000000127a",
+            codigo: "47",
+            nombre: "Valladolid",
+            escanosEnJuego: 5,
+            escrutado: 84.5,
+            participacion: 74.02,
+            votos: { 5: 129170, 2: 103596, 6: 47948, 10: 28049 },
+            pct: { 5: 40.84, 2: 32.75, 6: 15.16, 10: 8.87 },
+            esc: { 5: 2, 2: 2, 6: 1 },
+          },
+          {
+            id: "000000000000000000001342",
+            codigo: "49",
+            nombre: "Zamora",
+            escanosEnJuego: 3,
+            escrutado: 86.1,
+            participacion: 64.21,
+            votos: { 5: 46196, 2: 33601, 6: 13652, 10: 5839, 46: 1843 },
+            pct: { 5: 44.67, 2: 32.49, 6: 13.2, 10: 5.65, 46: 1.78 },
+            esc: { 5: 2, 2: 1 },
+          },
+          {
+            id: "0000000000000000000013a6",
+            codigo: "50",
+            nombre: "Zaragoza",
+            escanosEnJuego: 7,
+            escrutado: 60.1,
+            participacion: 70.72,
+            votos: { 5: 186776, 2: 159858, 6: 79376, 10: 69925, 23: 7780 },
+            pct: { 5: 36.01, 2: 30.82, 6: 15.3, 10: 13.48, 23: 1.5 },
+            esc: { 5: 3, 2: 2, 6: 1, 10: 1 },
+          },
+        ],
+      };
+
+      function css(v) {
+        return getComputedStyle(document.documentElement)
+          .getPropertyValue("--" + v)
+          .trim();
+      }
+      function color(a) {
+        var p = D.partidos[a];
+        return E.colorPartido(a, p ? p.color : null, tema);
+      }
+      function sigla(a) {
+        return D.partidos[a] ? D.partidos[a].siglas : a;
+      }
+      function rgba(hex, al) {
+        var n = parseInt(hex.slice(1), 16);
+        return (
+          "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + al + ")"
+        );
+      }
+      D.provincias.forEach(function (p) {
+        p.lider = p.escrutado > 0 ? E.liderProvincia(p.esc, p.pct) : null;
+      });
+      var CON_DATOS = D.provincias.filter(function (p) {
+        return p.escrutado > 0;
+      });
+      var NAC = {};
+      CON_DATOS.forEach(function (p) {
+        Object.keys(p.esc).forEach(function (a) {
+          NAC[a] = (NAC[a] || 0) + p.esc[a];
+        });
+      });
+      var ASIGNADOS = Object.keys(NAC).reduce(function (s, a) {
+        return s + NAC[a];
+      }, 0);
+      var ESCRUTADO =
+        CON_DATOS.reduce(function (s, p) {
+          return s + p.escrutado * p.escanosEnJuego;
+        }, 0) / 350;
+      var GRUPOS = E.ordenarIdeologicamente(Object.keys(NAC), function (a) {
+        return D.partidos[a] ? D.partidos[a].a26 : a;
+      }).map(function (a) {
+        return { id: a, siglas: sigla(a), escanos: NAC[a], color: color(a) };
+      });
+
+      function Hemiciclo(props) {
+        var ref = React.useRef(null);
+        React.useEffect(function () {
+          var el = ref.current,
+            chart = echarts.init(el, null, { renderer: "svg" });
+          function pintar() {
+            var w = el.clientWidth,
+              pos = E.posicionesHemiciclo(350);
+            var ids = E.asignarEscanos(
+              pos,
+              props.grupos.map(function (g) {
+                return { id: g.id, escanos: g.escanos };
+              }),
+            );
+            var series = props.grupos.map(function (g) {
+              return {
+                type: "scatter",
+                name: g.siglas,
+                symbolSize: Math.max(5, w * 0.022),
+                itemStyle: { color: g.color, borderColor: css("surface"), borderWidth: 1 },
+                data: pos
+                  .map(function (p, i) {
+                    return ids[i] === g.id ? [p.x, p.y] : null;
+                  })
+                  .filter(Boolean),
+              };
+            });
+            series.push({
+              type: "scatter",
+              name: "Por asignar",
+              symbolSize: Math.max(5, w * 0.022),
+              itemStyle: { color: css("surface-2"), borderColor: css("line"), borderWidth: 1 },
+              data: pos
+                .map(function (p, i) {
+                  return ids[i] === null ? [p.x, p.y] : null;
+                })
+                .filter(Boolean),
+            });
+            chart.setOption(
+              {
+                animation: false,
+                grid: { left: 0, right: 0, top: 0, bottom: 0 },
+                xAxis: { min: -1.04, max: 1.04, show: false },
+                yAxis: { min: -0.04, max: 1.04, show: false },
+                tooltip: {
+                  trigger: "item",
+                  formatter: function (i) {
+                    var g = props.grupos[i.seriesIndex];
+                    return g ? g.siglas + ": " + g.escanos + " escaños" : "Escaños por asignar";
+                  },
+                },
+                graphic: [
+                  {
+                    type: "line",
+                    shape: { x1: w / 2, y1: 0, x2: w / 2, y2: el.clientHeight * 0.55 },
+                    style: { stroke: css("ink"), lineWidth: 1.5, lineDash: [4, 3] },
+                  },
+                  {
+                    type: "text",
+                    left: "center",
+                    bottom: 4,
+                    style: {
+                      text: "Mayoría: 176",
+                      fill: css("ink-muted"),
+                      font: (w < 500 ? "11px " : "12px ") + css("font-sans"),
+                    },
+                  },
+                ],
+                series: series,
+              },
+              true,
+            );
+          }
+          pintar();
+          var ro = new ResizeObserver(function () {
+            chart.resize();
+            pintar();
+          });
+          ro.observe(el);
+          return function () {
+            ro.disconnect();
+            chart.dispose();
+          };
+        }, []);
+        return h("div", {
+          ref: ref,
+          role: "img",
+          "aria-label":
+            "Hemiciclo: " +
+            props.grupos
+              .map(function (g) {
+                return g.siglas + " " + g.escanos;
+              })
+              .join(", "),
+          style: { width: "100%", aspectRatio: "2 / 1.08" },
+        });
+      }
+
+      function Cabecera() {
+        return h(
+          "div",
+          { className: "grid gap-4 lg:grid-cols-5" },
+          h(
+            "div",
+            { className: "lg:col-span-3" },
+            h(
+              E.Tarjeta,
+              { titulo: "Congreso", extra: E.formatNumero(ASIGNADOS) + " de 350 asignados" },
+              h(
+                "div",
+                { className: "space-y-3" },
+                h(Hemiciclo, { grupos: GRUPOS }),
+                h(E.Leyenda, {
+                  titulo: "Escaños por partido",
+                  elementos: GRUPOS.slice()
+                    .sort(function (a, b) {
+                      return b.escanos - a.escanos;
+                    })
+                    .map(function (g) {
+                      return {
+                        id: g.id,
+                        etiqueta: g.siglas,
+                        color: g.color,
+                        valor: String(g.escanos),
+                      };
+                    }),
+                }),
+              ),
+            ),
+          ),
+          h(
+            "div",
+            { className: "lg:col-span-2" },
+            h(
+              E.Tarjeta,
+              { titulo: "Escrutinio" },
+              h(
+                "div",
+                { className: "grid grid-cols-2 gap-4 lg:grid-cols-1" },
+                h(E.Cifra, {
+                  etiqueta: "Escrutado",
+                  valor: E.formatPorcentaje(ESCRUTADO),
+                  tamano: "lg",
+                }),
+                h(E.Cifra, {
+                  etiqueta: "Circunscripciones",
+                  valor: CON_DATOS.length + " de 52",
+                  detalle: "con datos",
+                }),
+                h(E.Cifra, {
+                  etiqueta: "Participación",
+                  valor: E.formatPorcentaje(64.3),
+                  delta: E.formatDelta(64.3 - 66.59, { pct: true }),
+                  detalle: "vs. 2023",
+                }),
+              ),
+            ),
+          ),
+        );
+      }
+
+      var mapaListo = null;
+      function cargarMapa() {
+        if (!mapaListo)
+          mapaListo = fetch("../../assets/Mapas/espana-provincias.json")
+            .then(function (r) {
+              return r.json();
+            })
+            .then(function (topo) {
+              var geo = topojson.feature(topo, topo.objects.collection);
+              geo.features = geo.features.filter(function (f) {
+                return f.properties.name !== "line";
+              });
+              echarts.registerMap("espana", geo);
+            });
+        return mapaListo;
+      }
+
+      function Mapa(props) {
+        var ref = React.useRef(null);
+        React.useEffect(function () {
+          var chart,
+            ro,
+            vivo = true;
+          cargarMapa().then(function () {
+            if (!vivo) return;
+            chart = echarts.init(ref.current, null, { renderer: "svg" });
+            chart.setOption({
+              animation: false,
+              tooltip: {
+                trigger: "item",
+                formatter: function (i) {
+                  var p = i.data && i.data.prov;
+                  if (!p) return "";
+                  return p.lider
+                    ? "<b>" +
+                        p.nombre +
+                        "</b><br>" +
+                        sigla(p.lider.agrupacion) +
+                        ": " +
+                        p.lider.escanos +
+                        " de " +
+                        p.escanosEnJuego +
+                        " escaños · " +
+                        E.formatPorcentaje(p.lider.porcentaje) +
+                        (p.lider.empateEnEscanos
+                          ? "<br>Empate en escaños: desempata por votos"
+                          : "")
+                    : "<b>" + p.nombre + "</b><br>Sin datos todavía";
+                },
+              },
+              series: [
+                {
+                  type: "map",
+                  map: "espana",
+                  roam: false,
+                  selectedMode: false,
+                  aspectScale: 0.8,
+                  layoutCenter: ["50%", "50%"],
+                  layoutSize: "104%",
+                  itemStyle: { borderColor: css("surface"), borderWidth: 0.6 },
+                  emphasis: {
+                    label: { show: false },
+                    itemStyle: { borderColor: css("ink"), borderWidth: 1.5, areaColor: null },
+                  },
+                  data: D.provincias.map(function (p) {
+                    return {
+                      name: p.id,
+                      prov: p,
+                      itemStyle: p.lider
+                        ? {
+                            areaColor: rgba(
+                              color(p.lider.agrupacion),
+                              E.opacidadPorVoto(p.lider.porcentaje),
+                            ),
+                          }
+                        : {
+                            areaColor: css("surface-2"),
+                            borderColor: css("ink-muted"),
+                            borderWidth: 0.6,
+                          },
+                    };
+                  }),
+                },
+              ],
+            });
+            chart.on("click", function (e) {
+              if (e.data) props.onElegir(e.data.prov);
+            });
+            ro = new ResizeObserver(function () {
+              chart.resize();
+            });
+            ro.observe(ref.current);
+          });
+          return function () {
+            vivo = false;
+            if (ro) ro.disconnect();
+            if (chart) chart.dispose();
+          };
+        }, []);
+        return h("div", {
+          ref: ref,
+          role: "img",
+          "aria-label":
+            "Mapa de España por provincias coloreado por el partido con más escaños. Hay una tabla con los mismos datos.",
+          className: "mx-auto max-w-3xl",
+          style: { width: "100%", aspectRatio: "1.45 / 1" },
+        });
+      }
+
+      function LeyendaOpacidad() {
+        return h(
+          "div",
+          { className: "flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-muted" },
+          h("span", null, "% de voto del que más escaños tiene:"),
+          E.ESCALA_OPACIDAD.map(function (t) {
+            return h(
+              "span",
+              { key: t.etiqueta, className: "inline-flex items-center gap-1.5" },
+              h("span", {
+                "aria-hidden": "true",
+                className: "inline-block h-3 w-5 rounded-sm ring-1 ring-line",
+                style: { backgroundColor: css("ink"), opacity: t.opacidad },
+              }),
+              t.etiqueta,
+            );
+          }),
+          h(
+            "span",
+            { className: "inline-flex items-center gap-1.5" },
+            h("span", {
+              "aria-hidden": "true",
+              className: "inline-block h-3 w-5 rounded-sm bg-surface-2 ring-1 ring-line",
+            }),
+            "Sin datos",
+          ),
+        );
+      }
+
+      function TablaProvincias(props) {
+        var filas = D.provincias.slice().sort(function (a, b) {
+          return a.nombre.localeCompare(b.nombre, "es");
+        });
+        var th = "py-2 pr-3 text-left font-medium";
+        return h(
+          "div",
+          { className: "overflow-x-auto" },
+          h(
+            "table",
+            { className: "w-full border-collapse text-sm tabular-nums" },
+            h(
+              "thead",
+              null,
+              h(
+                "tr",
+                { className: "border-b border-line text-xs text-ink-muted" },
+                h("th", { className: th }, "Provincia"),
+                h("th", { className: th }, "Lidera"),
+                h("th", { className: th + " text-right" }, "Escaños"),
+                h("th", { className: "py-2 text-right font-medium" }, "Escrutado"),
+              ),
+            ),
+            h(
+              "tbody",
+              { className: "divide-y divide-line" },
+              filas.map(function (p) {
+                return h(
+                  "tr",
+                  {
+                    key: p.id,
+                    className: "cursor-pointer hover:bg-surface-2",
+                    tabIndex: 0,
+                    onClick: function () {
+                      props.onElegir(p);
+                    },
+                    onKeyDown: function (e) {
+                      if (e.key === "Enter") props.onElegir(p);
+                    },
+                  },
+                  h("td", { className: "py-2 pr-3 font-medium" }, p.nombre),
+                  h(
+                    "td",
+                    { className: "py-2 pr-3" },
+                    p.lider
+                      ? h(
+                          "span",
+                          { className: "inline-flex items-center gap-1.5" },
+                          h("span", {
+                            "aria-hidden": "true",
+                            className: "inline-block size-2.5 rounded-full ring-1 ring-line",
+                            style: { backgroundColor: color(p.lider.agrupacion) },
+                          }),
+                          sigla(p.lider.agrupacion) +
+                            " · " +
+                            E.formatPorcentaje(p.lider.porcentaje),
+                        )
+                      : h("span", { className: "text-ink-muted" }, "Sin datos"),
+                  ),
+                  h(
+                    "td",
+                    { className: "py-2 pr-3 text-right" },
+                    (p.lider ? p.lider.escanos : 0) + "/" + p.escanosEnJuego,
+                  ),
+                  h(
+                    "td",
+                    { className: "py-2 text-right text-ink-muted" },
+                    E.formatPorcentaje(p.escrutado),
+                  ),
+                );
+              }),
+            ),
+          ),
+        );
+      }
+
+      function TarjetaMapa(props) {
+        var tabla = useState(props.tabla || false);
+        return h(
+          E.Tarjeta,
+          {
+            titulo: "Provincias",
+            extra: h(
+              E.Boton,
+              {
+                tamano: "sm",
+                variante: "fantasma",
+                onClick: function () {
+                  tabla[1](!tabla[0]);
+                },
+              },
+              tabla[0] ? "Ver mapa" : "Ver tabla",
+            ),
+          },
+          h(
+            "div",
+            { className: "space-y-3" },
+            tabla[0]
+              ? h(TablaProvincias, { onElegir: props.onElegir })
+              : h(React.Fragment, null, h(Mapa, { onElegir: props.onElegir }), h(LeyendaOpacidad)),
+            h(
+              "p",
+              { className: "text-xs text-ink-muted" },
+              "Color: partido con más escaños en la provincia (si empatan, el más votado). Pulsa una provincia para ver su detalle. Fuente: Ministerio del Interior.",
+            ),
+          ),
+        );
+      }
+
+      function Detalle(props) {
+        var p = props.prov;
+        var filas = Object.keys(p.pct).sort(function (a, b) {
+          return (p.esc[b] || 0) - (p.esc[a] || 0) || p.pct[b] - p.pct[a];
+        });
+        var movil = props.movil;
+        return h(
+          "div",
+          {
+            className:
+              "fixed inset-0 z-30 flex " +
+              (movil ? "items-end" : "items-center justify-center p-4"),
+            role: "dialog",
+            "aria-modal": "true",
+            "aria-labelledby": "titulo-prov",
+          },
+          h("div", { className: "absolute inset-0 bg-scrim", onClick: props.onCerrar }),
+          h(
+            "div",
+            {
+              className:
+                "relative w-full overflow-y-auto bg-surface " +
+                (movil
+                  ? "max-h-[85vh] rounded-t-2xl border-t border-line px-4 pt-2 pb-6"
+                  : "max-h-[85vh] max-w-lg rounded-xl border border-line p-5"),
+            },
+            movil
+              ? h("div", {
+                  "aria-hidden": "true",
+                  className: "mx-auto mb-3 h-1 w-10 rounded-full bg-line",
+                })
+              : null,
+            h(
+              "div",
+              { className: "flex items-start justify-between gap-3" },
+              h(
+                "div",
+                { className: "space-y-1" },
+                h(
+                  "h2",
+                  { id: "titulo-prov", className: "text-xl font-bold tracking-tight" },
+                  p.nombre,
+                ),
+                h(
+                  E.Insignia,
+                  null,
+                  p.escanosEnJuego +
+                    (p.escanosEnJuego === 1 ? " escaño en juego" : " escaños en juego"),
+                ),
+              ),
+              h(
+                "button",
+                {
+                  type: "button",
+                  "aria-label": "Cerrar",
+                  onClick: props.onCerrar,
+                  className:
+                    "inline-flex size-11 shrink-0 items-center justify-center rounded-md text-ink-muted hover:bg-surface-2 hover:text-ink",
+                },
+                "✕",
+              ),
+            ),
+            p.escrutado === 0
+              ? h(
+                  "div",
+                  { className: "mt-4" },
+                  h(
+                    E.EstadoVacio,
+                    { titulo: "Aún no hay votos escrutados" },
+                    "En Canarias los colegios cierran una hora más tarde.",
+                  ),
+                )
+              : h(
+                  React.Fragment,
+                  null,
+                  h(
+                    "div",
+                    { className: "mt-4 grid grid-cols-2 gap-4" },
+                    h(E.Cifra, { etiqueta: "Escrutado", valor: E.formatPorcentaje(p.escrutado) }),
+                    h(E.Cifra, {
+                      etiqueta: "Participación",
+                      valor: E.formatPorcentaje(p.participacion),
+                      delta: "=",
+                      detalle: "vs. 2023",
+                    }),
+                  ),
+                  h(
+                    "table",
+                    { className: "mt-4 w-full border-collapse text-sm tabular-nums" },
+                    h(
+                      "thead",
+                      null,
+                      h(
+                        "tr",
+                        { className: "border-b border-line text-xs text-ink-muted" },
+                        h("th", { className: "py-2 pr-2 text-left font-medium" }, "Partido"),
+                        h("th", { className: "py-2 pr-2 text-right font-medium" }, "Votos"),
+                        h("th", { className: "py-2 pr-2 text-right font-medium" }, "%"),
+                        h("th", { className: "py-2 pr-2 text-right font-medium" }, "Esc."),
+                        h("th", { className: "py-2 text-right font-medium" }, "vs. 2023"),
+                      ),
+                    ),
+                    h(
+                      "tbody",
+                      { className: "divide-y divide-line" },
+                      filas.map(function (a) {
+                        return h(
+                          "tr",
+                          { key: a },
+                          h(
+                            "td",
+                            { className: "py-2 pr-2" },
+                            h(
+                              "span",
+                              { className: "inline-flex items-center gap-1.5 font-medium" },
+                              h("span", {
+                                "aria-hidden": "true",
+                                className: "inline-block size-2.5 rounded-full ring-1 ring-line",
+                                style: { backgroundColor: color(a) },
+                              }),
+                              sigla(a),
+                            ),
+                          ),
+                          h(
+                            "td",
+                            { className: "py-2 pr-2 text-right text-ink-muted" },
+                            E.formatNumero(p.votos[a]),
+                          ),
+                          h(
+                            "td",
+                            { className: "py-2 pr-2 text-right" },
+                            E.formatPorcentaje(p.pct[a]),
+                          ),
+                          h(
+                            "td",
+                            { className: "py-2 pr-2 text-right font-semibold" },
+                            p.esc[a] || 0,
+                          ),
+                          h("td", { className: "py-2 text-right text-ink-muted" }, "="),
+                        );
+                      }),
+                    ),
+                  ),
+                  h(
+                    "p",
+                    { className: "mt-3 text-xs text-ink-muted" },
+                    "Datos de ejemplo (2023). Fuente: Ministerio del Interior.",
+                  ),
+                ),
+          ),
+        );
+      }
+
+      function Pagina() {
+        var sel = useState(
+          D.provincias.filter(function (p) {
+            return p.codigo === "35";
+          })[0],
+        );
+        return h(
+          "div",
+          { className: "mx-auto max-w-6xl space-y-4 px-4 py-6" },
+          h(
+            "header",
+            { className: "flex flex-wrap items-end justify-between gap-2" },
+            h(
+              "div",
+              { className: "space-y-1" },
+              h("h1", { className: "text-2xl font-bold tracking-tight" }, "Resultados"),
+              h(
+                "p",
+                { className: "text-sm text-ink-muted" },
+                "Elecciones generales · 29 de noviembre de 2026 · datos de ejemplo",
+              ),
+            ),
+            h(E.UltimaActualizacion, { fecha: "2026-11-29T21:52:10Z" }),
+          ),
+          h(Cabecera),
+          h(TarjetaMapa, {
+            onElegir: function (p) {
+              sel[1](p);
+            },
+          }),
+          sel[0]
+            ? h(Detalle, {
+                prov: sel[0],
+                movil: true,
+                onCerrar: function () {
+                  sel[1](null);
+                },
+              })
+            : null,
+        );
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(h(Pagina));
+    </script>
+  </body>
+</html>

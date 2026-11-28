@@ -149,3 +149,14 @@ El contrato de vista de `/historico` está en **`src/lib/historico/types.ts`** (
 - Vistas derivadas: `agruparComoHoy()` y `variacionEscanos()`.
 
 Los ficheros viven en `data/static/historico/` (`index.json`, `linajes.json`, `<MM-AA>.json`) y los genera el pipeline de HI-03. Fuentes y formato: [historico-data-sources.md](historico-data-sources.md).
+
+## Portada (dashboard general)
+
+Contrato de vista en **`src/lib/dashboard/types.ts`** (DS-01). Lo rellenan `/api/live/resumen` (DS-02 con datos reales, DS-03 en simulación) y `/api/live/ambito/[scopeId]` para el detalle:
+- `CabeceraDashboard`: % escrutado, circunscripciones con datos sobre 52, participación con la de 2023 y escaños por agrupación.
+- `ProvinciaDashboard`: escaños en juego, % escrutado, participación y `lider`.
+  - El líder es el partido con más escaños; si empatan en escaños, el más votado; sin votos, `null`.
+  - Su % de voto da la opacidad del mapa (`ESCALA_OPACIDAD`, 4 escalones).
+- `DetalleProvinciaDashboard`: resultado por partido con su comparación con 2023.
+
+Orden ideológico de las agrupaciones del 29N, compartido con el pactómetro: `src/lib/partidos/orden.ts`.
