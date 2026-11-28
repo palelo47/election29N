@@ -4,31 +4,19 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { getPublicPorra, submitPublicParticipacion } from "@/lib/porras/public-service";
 import { MemoryPorrasKv } from "@/lib/porras/redis";
-import {
-  MAX_PUBLIC_BODY_BYTES,
-  OPCIONES_CATALUNYA_DEFECTO,
-  OPCIONES_ESPANA_DEFECTO,
-  PORRA_CIERRE_DEFECTO_ISO,
-  PORRAS_REDIS_KEYS,
-  PUBLIC_POST_RATE_LIMIT,
-  type PorraAlmacenada,
-} from "@/lib/porras/schemas";
+import { MAX_PUBLIC_BODY_BYTES, PUBLIC_POST_RATE_LIMIT } from "@/lib/porras/schemas";
+import { CIERRE_POR_DEFECTO, CLAVES_PORRAS, LIMITES_PORRA, type Porra } from "@/lib/porras/types";
 
-function makePorra(overrides: Partial<PorraAlmacenada> = {}): PorraAlmacenada {
-  const id = overrides.id ?? randomUUID();
-  const tipo = overrides.tipo ?? "espana";
+function makePorra(overrides: Partial<Porra> = {}): Porra {
   return {
-    id,
+    id: overrides.id ?? randomUUID(),
     nombre: "Porra de prueba",
-    tipo,
-    abierta: true,
-    cierre: PORRA_CIERRE_DEFECTO_ISO,
+    tipo: overrides.tipo ?? "espana",
+    cierre: CIERRE_POR_DEFECTO,
+    cerradaManualmente: false,
+    preguntas: [],
     creadaEn: "2026-11-28T10:00:00.000Z",
     actualizadaEn: "2026-11-28T10:00:00.000Z",
-    totalEscanos: tipo === "catalunya" ? 48 : 350,
-    opciones: [...(tipo === "catalunya" ? OPCIONES_CATALUNYA_DEFECTO : OPCIONES_ESPANA_DEFECTO)],
-    preguntasExtra: [],
-    maxParticipantes: 200,
     ...overrides,
   };
 }
@@ -38,11 +26,11 @@ function validEspanaPayload(overrides: Record<string, unknown> = {}): string {
     nombre: "Ana García",
     nota: "Creo que sube la participación",
     escanos: {
-      PP: 140,
-      PSOE: 120,
-      VOX: 35,
-      FA: 30,
-      REGIONALISTAS: 25,
+      pp: 140,
+      psoe: 120,
+      vox: 35,
+      fa: 30,
+      regionalistas: 25,
     },
     ...overrides,
   });
@@ -67,10 +55,10 @@ describe("seguridad y aislamiento del módulo de porras (PR-04)", () => {
     const kv = new MemoryPorrasKv();
     const porra = makePorra();
     await kv.set(
-      PORRAS_REDIS_KEYS.item(porra.id),
+      CLAVES_PORRAS.porra(porra.id),
       JSON.stringify({ ...porra, campoInternoSecreto: "no-debe-salir" }),
     );
-    await kv.hset(PORRAS_REDIS_KEYS.participaciones(porra.id), {
+    await kv.hset(CLAVES_PORRAS.participaciones(porra.id), {
       "p-1": JSON.stringify({ nombre: "Participante Secreto", nota: "privado" }),
     });
 
@@ -80,32 +68,27 @@ describe("seguridad y aislamiento del módulo de porras (PR-04)", () => {
     expect(res.ok).toBe(true);
     if (res.ok) {
       expect(Object.keys(res.data).sort()).toEqual([
-        "aceptaVotos",
+        "aceptaParticipaciones",
+        "ambito",
         "cierre",
+        "escanosTotales",
         "id",
         "nombre",
         "opciones",
-        "preguntasExtra",
+        "preguntas",
         "tipo",
-        "totalEscanos",
       ]);
       const serialized = JSON.stringify(res.data);
       expect(serialized).not.toContain("Participante Secreto");
       expect(serialized).not.toContain("campoInternoSecreto");
       expect(serialized).not.toContain("participantes");
-      expect(res.data.aceptaVotos).toBe(true);
+      expect(res.data.aceptaParticipaciones).toBe(true);
     }
   });
 
   it("rechaza UUIDs inválidos, inyecciones de clave Redis e IDs inexistentes con 404 genérico", async () => {
     const kv = new MemoryPorrasKv();
-    const badIds = [
-      "no-es-uuid",
-      "../admin:code",
-      "porras:admin:code",
-      "*",
-      randomUUID(), // UUID v4 válido pero inexistente
-    ];
+    const badIds = ["no-es-uuid", "../admin:code", "porras:admin:code", "*", randomUUID()];
 
     for (const badId of badIds) {
       const g = await getPublicPorra(badId, "203.0.113.10", { kv });
@@ -123,9 +106,8 @@ describe("seguridad y aislamiento del módulo de porras (PR-04)", () => {
   it("hace cumplir el cierre a las 20:00 Europe/Madrid (19:00 UTC) estrictamente en servidor", async () => {
     const kv = new MemoryPorrasKv();
     const porra = makePorra();
-    await kv.set(PORRAS_REDIS_KEYS.item(porra.id), JSON.stringify(porra));
+    await kv.set(CLAVES_PORRAS.porra(porra.id), JSON.stringify(porra));
 
-    // 19:59:59 Europe/Madrid (18:59:59Z) -> aceptado
     const oneSecBefore = Date.parse("2026-11-29T18:59:59.000Z");
     const okRes = await submitPublicParticipacion(porra.id, validEspanaPayload(), "198.51.100.1", {
       kv,
@@ -134,7 +116,6 @@ describe("seguridad y aislamiento del módulo de porras (PR-04)", () => {
     expect(okRes.ok).toBe(true);
     expect(okRes.status).toBe(201);
 
-    // 20:00:00 Europe/Madrid (19:00:00Z) -> rechazado con 403
     const exactCutoff = Date.parse("2026-11-29T19:00:00.000Z");
     const closedRes = await submitPublicParticipacion(
       porra.id,
@@ -143,117 +124,123 @@ describe("seguridad y aislamiento del módulo de porras (PR-04)", () => {
       { kv, nowMs: () => exactCutoff },
     );
     expect(closedRes.ok).toBe(false);
-    if (!closedRes.ok) expect(closedRes.status).toBe(403);
+    if (!closedRes.ok) {
+      expect(closedRes.status).toBe(409);
+      expect(closedRes.code).toBe("cerrada");
+    }
 
-    // GET tras las 20:00 informa aceptaVotos=false
     const getClosed = await getPublicPorra(porra.id, "198.51.100.2", {
       kv,
       nowMs: () => exactCutoff,
     });
     expect(getClosed.ok).toBe(true);
-    if (getClosed.ok) expect(getClosed.data.aceptaVotos).toBe(false);
+    if (getClosed.ok) expect(getClosed.data.aceptaParticipaciones).toBe(false);
   });
 
-  it("valida estrictamente Zod: suma de escaños, claves desconocidas, HTML, campos extra y tamaño de payload", async () => {
+  it("valida estrictamente Zod: suma de escaños, claves desconocidas, HTML, campos extra y tamaño", async () => {
     const kv = new MemoryPorrasKv();
     const porra = makePorra({
       tipo: "catalunya",
-      preguntasExtra: [{ id: "entra-x", tipo: "binaria", enunciado: "¿Entra X en el Congreso?" }],
+      preguntas: [
+        {
+          id: "entra-x",
+          tipo: "binaria",
+          enunciado: "¿Entra X en el Congreso?",
+          obligatoria: false,
+        },
+      ],
     });
-    await kv.set(PORRAS_REDIS_KEYS.item(porra.id), JSON.stringify(porra));
+    await kv.set(CLAVES_PORRAS.porra(porra.id), JSON.stringify(porra));
     const before = Date.parse("2026-11-29T18:00:00.000Z");
 
-    // Payload > 4 KB -> 413
     const huge = JSON.stringify({ nombre: "A", nota: "x".repeat(MAX_PUBLIC_BODY_BYTES + 100) });
-    const res413 = await submitPublicParticipacion(porra.id, huge, "198.51.100.20", {
-      kv,
-      nowMs: () => before,
-    });
-    expect(res413.status).toBe(413);
+    expect(
+      (
+        await submitPublicParticipacion(porra.id, huge, "198.51.100.20", {
+          kv,
+          nowMs: () => before,
+        })
+      ).status,
+    ).toBe(413);
 
-    // HTML en nombre -> 400
     const xss = JSON.stringify({
       nombre: "<script>alert(1)</script>",
       nota: "",
-      escanos: { PSC: 19, JUNTS: 7, ERC: 7, PP: 6, VOX: 2, COMUNS: 5, AC: 1, CUP: 1 },
+      escanos: { psc: 19, erc: 8, junts: 7, pp: 6, vox: 3, comuns: 4, otros: 1 },
     });
-    const resXss = await submitPublicParticipacion(porra.id, xss, "198.51.100.21", {
-      kv,
-      nowMs: () => before,
-    });
-    expect(resXss.status).toBe(400);
+    expect(
+      (await submitPublicParticipacion(porra.id, xss, "198.51.100.21", { kv, nowMs: () => before }))
+        .status,
+    ).toBe(400);
 
-    // Campo extra inyectado (.strict()) -> 400
     const injected = JSON.stringify({
       nombre: "Marc",
       nota: "ok",
-      escanos: { PSC: 19, JUNTS: 7, ERC: 7, PP: 6, VOX: 2, COMUNS: 5, AC: 1, CUP: 1 },
+      escanos: { psc: 19, erc: 8, junts: 7, pp: 6, vox: 3, comuns: 4, otros: 1 },
       isAdmin: true,
     });
-    const resInjected = await submitPublicParticipacion(porra.id, injected, "198.51.100.22", {
-      kv,
-      nowMs: () => before,
-    });
-    expect(resInjected.status).toBe(400);
+    expect(
+      (
+        await submitPublicParticipacion(porra.id, injected, "198.51.100.22", {
+          kv,
+          nowMs: () => before,
+        })
+      ).status,
+    ).toBe(400);
 
-    // Suma incorrecta (47 en vez de 48) -> 400
     const badSum = JSON.stringify({
       nombre: "Marc",
       nota: "ok",
-      escanos: { PSC: 18, JUNTS: 7, ERC: 7, PP: 6, VOX: 2, COMUNS: 5, AC: 1, CUP: 1 },
+      escanos: { psc: 18, erc: 8, junts: 7, pp: 6, vox: 3, comuns: 4, otros: 1 },
     });
-    const resSum = await submitPublicParticipacion(porra.id, badSum, "198.51.100.23", {
-      kv,
-      nowMs: () => before,
-    });
-    expect(resSum.status).toBe(400);
+    expect(
+      (
+        await submitPublicParticipacion(porra.id, badSum, "198.51.100.23", {
+          kv,
+          nowMs: () => before,
+        })
+      ).status,
+    ).toBe(400);
 
-    // Válida en Catalunya con pregunta binaria -> 201
     const okCat = JSON.stringify({
       nombre: "Laia",
       nota: "Porra Catalunya",
-      escanos: { PSC: 19, JUNTS: 7, ERC: 7, PP: 6, VOX: 2, COMUNS: 5, AC: 1, CUP: 1 },
-      respuestasExtra: { "entra-x": true },
+      escanos: { psc: 19, erc: 8, junts: 7, pp: 6, vox: 3, comuns: 4, otros: 1 },
+      respuestas: { "entra-x": true },
     });
-    const resOk = await submitPublicParticipacion(porra.id, okCat, "198.51.100.24", {
-      kv,
-      nowMs: () => before,
-    });
-    expect(resOk.status).toBe(201);
+    expect(
+      (
+        await submitPublicParticipacion(porra.id, okCat, "198.51.100.24", {
+          kv,
+          nowMs: () => before,
+        })
+      ).status,
+    ).toBe(201);
   });
 
   it("aplica rate limiting por IP (429) y límite máximo de participaciones (409)", async () => {
     const kv = new MemoryPorrasKv();
-    const porra = makePorra({ maxParticipantes: 2 });
-    await kv.set(PORRAS_REDIS_KEYS.item(porra.id), JSON.stringify(porra));
+    const porra = makePorra();
+    await kv.set(CLAVES_PORRAS.porra(porra.id), JSON.stringify(porra));
     const before = Date.parse("2026-11-29T18:00:00.000Z");
 
-    // 2 participaciones válidas llenan el cupo
-    expect(
-      (
-        await submitPublicParticipacion(porra.id, validEspanaPayload(), "198.51.100.50", {
-          kv,
-          nowMs: () => before,
-        })
-      ).status,
-    ).toBe(201);
-    expect(
-      (
-        await submitPublicParticipacion(porra.id, validEspanaPayload(), "198.51.100.51", {
-          kv,
-          nowMs: () => before,
-        })
-      ).status,
-    ).toBe(201);
+    // Pre-poblar hasta el límite máximo de participaciones
+    const entries: Record<string, string> = {};
+    for (let i = 0; i < LIMITES_PORRA.participacionesMaxPorPorra; i++) {
+      entries[`p-${i}`] = "{}";
+    }
+    await kv.hset(CLAVES_PORRAS.participaciones(porra.id), entries);
 
-    // Tercera participación -> 409 cupo lleno
     const full = await submitPublicParticipacion(porra.id, validEspanaPayload(), "198.51.100.52", {
       kv,
       nowMs: () => before,
     });
-    expect(full.status).toBe(409);
+    expect(full.ok).toBe(false);
+    if (!full.ok) {
+      expect(full.status).toBe(409);
+      expect(full.code).toBe("llena");
+    }
 
-    // Rate limit por IP al superar PUBLIC_POST_RATE_LIMIT.max
     const spamIp = "198.51.100.99";
     for (let i = 0; i < PUBLIC_POST_RATE_LIMIT.max; i++) {
       await submitPublicParticipacion(porra.id, "{invalid", spamIp, { kv, nowMs: () => before });
@@ -265,6 +252,7 @@ describe("seguridad y aislamiento del módulo de porras (PR-04)", () => {
     expect(limited.ok).toBe(false);
     if (!limited.ok) {
       expect(limited.status).toBe(429);
+      expect(limited.code).toBe("demasiadas_peticiones");
       expect(limited.retryAfterSeconds).toBeGreaterThan(0);
     }
   });
@@ -281,6 +269,7 @@ describe("seguridad y aislamiento del módulo de porras (PR-04)", () => {
       "@/lib/porras/redis",
       "@/lib/porras/admin-auth",
       "@/lib/porras/public-service",
+      "@/lib/porras/admin-service",
     ];
 
     for (const file of files) {

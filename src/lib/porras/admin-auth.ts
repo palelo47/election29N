@@ -309,18 +309,20 @@ export async function authenticateAdminLogin(
 
   if (!verifyAdminCodeHash(code, record)) {
     const rl = await kv.incrWithTtl(rlKey, ADMIN_LOGIN_WINDOW_SECONDS);
-    if (rl.count >= ADMIN_LOGIN_MAX_ATTEMPTS) {
+    const remaining = Math.max(0, ADMIN_LOGIN_MAX_ATTEMPTS - rl.count);
+    const windowMinutes = Math.round(ADMIN_LOGIN_WINDOW_SECONDS / 60);
+    if (remaining <= 0) {
       return {
         ok: false,
         status: 429,
-        error: "Demasiados intentos fallidos. Espera unos minutos antes de reintentar.",
+        error: `Demasiados intentos fallidos. Espera ${Math.max(1, Math.ceil(rl.ttlSeconds / 60))} minutos antes de reintentar.`,
         retryAfterSeconds: rl.ttlSeconds,
       };
     }
     return {
       ok: false,
       status: 401,
-      error: "Código de administrador incorrecto.",
+      error: `Código incorrecto. Te ${remaining === 1 ? "queda 1 intento" : `quedan ${remaining} intentos`} antes de una pausa de ${windowMinutes} minutos.`,
     };
   }
 

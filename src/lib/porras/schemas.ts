@@ -1,9 +1,14 @@
 import { z } from "zod";
+import {
+  CIERRE_POR_DEFECTO,
+  CLAVES_PORRAS,
+  LIMITES_PORRA,
+  type Participacion,
+  type Porra,
+  type PreguntaExtra,
+  type TipoPorra,
+} from "./types";
 
-/** Cierre oficial de las porras: 29/11/2026 a las 20:00:00 Europe/Madrid (19:00:00 UTC). */
-export const PORRA_CIERRE_DEFECTO_ISO = "2026-11-29T19:00:00.000Z";
-
-export const PORRA_MAX_PARTICIPANTES_DEFECTO = 200;
 export const MAX_PUBLIC_BODY_BYTES = 4_096;
 
 export const PUBLIC_GET_RATE_LIMIT = {
@@ -16,11 +21,7 @@ export const PUBLIC_POST_RATE_LIMIT = {
   windowSeconds: 15 * 60,
 } as const;
 
-export const PORRAS_REDIS_KEYS = {
-  index: "porras:index",
-  item: (id: string) => `porras:item:${id}`,
-  participaciones: (id: string) => `porras:participaciones:${id}`,
-} as const;
+export const PORRAS_REDIS_KEYS = CLAVES_PORRAS;
 
 export const uuidV4Schema = z
   .string()
@@ -29,102 +30,50 @@ export const uuidV4Schema = z
     "Identificador de porra no válido.",
   );
 
-export const tipoPorraSchema = z.enum(["catalunya", "espana"]);
-export type TipoPorra = z.infer<typeof tipoPorraSchema>;
-
-export const opcionPorraSchema = z.object({
-  id: z.string().min(1).max(40),
-  siglas: z.string().min(1).max(32),
-  nombre: z.string().min(1).max(120),
-  color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
-});
-
-export type OpcionPorra = z.infer<typeof opcionPorraSchema>;
-
-export const preguntaExtraSchema = z.discriminatedUnion("tipo", [
-  z.object({
-    id: z.string().min(1).max(40),
-    tipo: z.literal("binaria"),
-    enunciado: z.string().min(3).max(200),
-  }),
-  z.object({
-    id: z.string().min(1).max(40),
-    tipo: z.literal("numero"),
-    enunciado: z.string().min(3).max(200),
-    min: z.number().int().min(0).max(350),
-    max: z.number().int().min(0).max(350),
-  }),
-]);
-
-export type PreguntaExtra = z.infer<typeof preguntaExtraSchema>;
-
-/** 5 bloques por defecto para porras de España (350 escaños). */
-export const OPCIONES_ESPANA_DEFECTO: readonly OpcionPorra[] = [
-  { id: "PP", siglas: "PP", nombre: "Partido Popular", color: "#0556a1" },
-  { id: "PSOE", siglas: "PSOE", nombre: "PSOE", color: "#e11318" },
-  { id: "VOX", siglas: "VOX", nombre: "VOX", color: "#1ec118" },
-  { id: "FA", siglas: "FA", nombre: "Frente Amplio", color: "#b8d856" },
-  {
-    id: "REGIONALISTAS",
-    siglas: "Regionalistas",
-    nombre: "Partidos regionalistas y nacionalistas",
-    color: "#8c8c8c",
-  },
-] as const;
-
-/** 8 fuerzas por defecto para porras de Catalunya (> 1,5 % en encuestas previas; 48 escaños al Congreso). */
-export const OPCIONES_CATALUNYA_DEFECTO: readonly OpcionPorra[] = [
-  { id: "PSC", siglas: "PSC", nombre: "Partit dels Socialistes de Catalunya", color: "#e11318" },
-  { id: "JUNTS", siglas: "JxCat", nombre: "Junts per Catalunya", color: "#00c5b3" },
-  { id: "ERC", siglas: "ERC", nombre: "Esquerra Republicana de Catalunya", color: "#ff4d5a" },
-  { id: "PP", siglas: "PP", nombre: "Partit Popular", color: "#0556a1" },
-  { id: "VOX", siglas: "VOX", nombre: "VOX", color: "#1ec118" },
-  { id: "COMUNS", siglas: "Comuns", nombre: "Comuns - Front Ampli", color: "#b8d856" },
-  { id: "AC", siglas: "AC", nombre: "Aliança Catalana", color: "#0f4c81" },
-  { id: "CUP", siglas: "CUP", nombre: "Candidatura d'Unitat Popular", color: "#e0c900" },
-] as const;
-
-export function getOpcionesDefecto(tipo: TipoPorra): readonly OpcionPorra[] {
-  return tipo === "catalunya" ? OPCIONES_CATALUNYA_DEFECTO : OPCIONES_ESPANA_DEFECTO;
-}
-
-export function getTotalEscanosDefecto(tipo: TipoPorra): number {
-  return tipo === "catalunya" ? 48 : 350;
-}
-
-/** Documento interno de una porra guardado en Upstash Redis (`porras:item:{id}`). */
-export const porraAlmacenadaSchema = z.object({
-  id: uuidV4Schema,
-  nombre: z.string().trim().min(2).max(100),
-  tipo: tipoPorraSchema,
-  abierta: z.boolean().default(true),
-  cierre: z.string().default(PORRA_CIERRE_DEFECTO_ISO),
-  creadaEn: z.string(),
-  actualizadaEn: z.string(),
-  totalEscanos: z.number().int().min(1).max(350),
-  opciones: z.array(opcionPorraSchema).min(2).max(20),
-  preguntasExtra: z.array(preguntaExtraSchema).max(20).default([]),
-  maxParticipantes: z.number().int().min(1).max(2_000).default(PORRA_MAX_PARTICIPANTES_DEFECTO),
-});
-
-export type PorraAlmacenada = z.infer<typeof porraAlmacenadaSchema>;
-
-/**
- * Proyección pública estricta devuelta por `GET /api/porras/[id]`.
- * Nunca incluye contadores, listas de participantes ni metadatos de admin.
- */
-export interface PorraPublica {
-  id: string;
-  nombre: string;
-  tipo: TipoPorra;
-  aceptaVotos: boolean;
-  cierre: string;
-  totalEscanos: number;
-  opciones: OpcionPorra[];
-  preguntasExtra: PreguntaExtra[];
-}
+export const tipoPorraSchema = z.enum(["espana", "catalunya"]);
 
 const NO_HTML_REGEX = /^[^<>]*$/;
+
+export const preguntaExtraSchema: z.ZodType<PreguntaExtra> = z.object({
+  id: z.string().min(1).max(40),
+  tipo: z.enum(["binaria", "corta"]),
+  enunciado: z.string().trim().min(3).max(200).regex(NO_HTML_REGEX),
+  obligatoria: z.boolean(),
+});
+
+const isoDateStringSchema = z
+  .string()
+  .refine((val) => Number.isFinite(Date.parse(val)), "Fecha de cierre no válida.");
+
+/** Documento `Porra` guardado en Upstash Redis (`porras:porra:{id}`). */
+export const porraSchema: z.ZodType<Porra> = z.object({
+  id: uuidV4Schema,
+  nombre: z.string().trim().min(2).max(LIMITES_PORRA.nombrePorraMax),
+  tipo: tipoPorraSchema,
+  cierre: isoDateStringSchema.default(CIERRE_POR_DEFECTO),
+  cerradaManualmente: z.boolean().default(false),
+  preguntas: z.array(preguntaExtraSchema).max(LIMITES_PORRA.preguntasExtraMax).default([]),
+  creadaEn: isoDateStringSchema,
+  actualizadaEn: isoDateStringSchema,
+});
+
+/** Documento `Participacion` guardado en Upstash Redis (`porras:porra:{id}:participaciones`). */
+export const participacionSchema: z.ZodType<Participacion> = z.object({
+  id: uuidV4Schema,
+  porraId: uuidV4Schema,
+  nombre: z
+    .string()
+    .trim()
+    .min(LIMITES_PORRA.nombreParticipanteMin)
+    .max(LIMITES_PORRA.nombreParticipanteMax),
+  nota: z.string().trim().max(LIMITES_PORRA.notaMax),
+  escanos: z.record(z.string().min(1).max(40), z.number().int().min(0).max(350)),
+  respuestas: z.record(
+    z.string().min(1).max(40),
+    z.union([z.boolean(), z.string().max(LIMITES_PORRA.respuestaCortaMax)]),
+  ),
+  creadaEn: isoDateStringSchema,
+});
 
 /** Payload público que envía un participante en `POST /api/porras/[id]`. */
 export const participacionInputSchema = z
@@ -132,19 +81,31 @@ export const participacionInputSchema = z
     nombre: z
       .string()
       .trim()
-      .min(2, "El nombre debe tener al menos 2 caracteres.")
-      .max(40, "El nombre no puede superar 40 caracteres.")
+      .min(
+        LIMITES_PORRA.nombreParticipanteMin,
+        `El nombre debe tener al menos ${LIMITES_PORRA.nombreParticipanteMin} caracteres.`,
+      )
+      .max(
+        LIMITES_PORRA.nombreParticipanteMax,
+        `El nombre no puede superar ${LIMITES_PORRA.nombreParticipanteMax} caracteres.`,
+      )
       .regex(NO_HTML_REGEX, "El nombre contiene caracteres no permitidos."),
     nota: z
       .string()
       .trim()
-      .max(280, "La nota no puede superar 280 caracteres.")
+      .max(LIMITES_PORRA.notaMax, `La nota no puede superar ${LIMITES_PORRA.notaMax} caracteres.`)
       .regex(NO_HTML_REGEX, "La nota contiene caracteres no permitidos.")
       .optional()
       .default(""),
     escanos: z.record(z.string().min(1).max(40), z.number().int().min(0).max(350)),
-    respuestasExtra: z
-      .record(z.string().min(1).max(40), z.union([z.boolean(), z.number().int().min(0).max(350)]))
+    respuestas: z
+      .record(
+        z.string().min(1).max(40),
+        z.union([
+          z.boolean(),
+          z.string().trim().max(LIMITES_PORRA.respuestaCortaMax).regex(NO_HTML_REGEX),
+        ]),
+      )
       .optional()
       .default({}),
   })
@@ -152,13 +113,54 @@ export const participacionInputSchema = z
 
 export type ParticipacionInput = z.infer<typeof participacionInputSchema>;
 
-/** Participación guardada en Upstash Redis (solo legible por Admin). */
-export interface ParticipacionAlmacenada {
-  id: string;
-  porraId: string;
-  nombre: string;
-  nota: string;
-  escanos: Record<string, number>;
-  respuestasExtra: Record<string, boolean | number>;
-  creadaEn: string;
-}
+/** Payload de alta desde `/porras/admin` (`POST /api/porras/admin/porras`). */
+export const crearPorraAdminSchema = z
+  .object({
+    nombre: z
+      .string()
+      .trim()
+      .min(2, "El nombre debe tener al menos 2 caracteres.")
+      .max(
+        LIMITES_PORRA.nombrePorraMax,
+        `El nombre no puede superar ${LIMITES_PORRA.nombrePorraMax} caracteres.`,
+      )
+      .regex(NO_HTML_REGEX, "El nombre contiene caracteres no permitidos."),
+    tipo: tipoPorraSchema,
+    cierre: isoDateStringSchema.optional(),
+    cerradaManualmente: z.boolean().optional(),
+    preguntas: z.array(preguntaExtraSchema).max(LIMITES_PORRA.preguntasExtraMax).optional(),
+  })
+  .strict();
+
+/** Payload de edición desde `/porras/admin` (`PATCH /api/porras/admin/porras/[id]`). */
+export const editarPorraAdminSchema = z
+  .object({
+    nombre: z
+      .string()
+      .trim()
+      .min(2, "El nombre debe tener al menos 2 caracteres.")
+      .max(
+        LIMITES_PORRA.nombrePorraMax,
+        `El nombre no puede superar ${LIMITES_PORRA.nombrePorraMax} caracteres.`,
+      )
+      .regex(NO_HTML_REGEX, "El nombre contiene caracteres no permitidos.")
+      .optional(),
+    tipo: tipoPorraSchema.optional(),
+    cierre: isoDateStringSchema.optional(),
+    cerradaManualmente: z.boolean().optional(),
+    preguntas: z.array(preguntaExtraSchema).max(LIMITES_PORRA.preguntasExtraMax).optional(),
+  })
+  .strict()
+  .refine(
+    (data) =>
+      data.nombre !== undefined ||
+      data.tipo !== undefined ||
+      data.cierre !== undefined ||
+      data.cerradaManualmente !== undefined ||
+      data.preguntas !== undefined,
+    "Indica al menos un campo para actualizar.",
+  );
+
+export type CrearPorraAdminInput = z.infer<typeof crearPorraAdminSchema>;
+export type EditarPorraAdminInput = z.infer<typeof editarPorraAdminSchema>;
+export type { TipoPorra };

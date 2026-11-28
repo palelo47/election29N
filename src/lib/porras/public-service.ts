@@ -2,16 +2,24 @@ import { createHash, randomUUID } from "node:crypto";
 import { getPorrasKv, type PorrasKv } from "./redis";
 import {
   MAX_PUBLIC_BODY_BYTES,
-  PORRAS_REDIS_KEYS,
   PUBLIC_GET_RATE_LIMIT,
   PUBLIC_POST_RATE_LIMIT,
   participacionInputSchema,
-  porraAlmacenadaSchema,
+  porraSchema,
   uuidV4Schema,
-  type ParticipacionAlmacenada,
-  type PorraAlmacenada,
-  type PorraPublica,
 } from "./schemas";
+import {
+  aPorraPublica,
+  CLAVES_PORRAS,
+  LIMITES_PORRA,
+  porraAbierta,
+  TIPOS_PORRA,
+  type ErrorParticipacion,
+  type Participacion,
+  type Porra,
+  type PorraPublica,
+  type RespuestaExtra,
+} from "./types";
 
 export interface PublicPorrasDeps {
   kv?: PorrasKv;
@@ -19,38 +27,21 @@ export interface PublicPorrasDeps {
   nowMs?: () => number;
 }
 
-export function isPorraOpenForVoting(porra: PorraAlmacenada, nowMs: number): boolean {
-  if (!porra.abierta) return false;
-  const cierreMs = Date.parse(porra.cierre);
-  if (!Number.isFinite(cierreMs)) return false;
-  return nowMs < cierreMs;
+export function isPorraOpenForVoting(porra: Porra, nowMs: number): boolean {
+  return porraAbierta(porra, new Date(nowMs));
 }
 
 /**
  * Proyección por lista blanca: solo los campos mínimos para renderizar el formulario.
  * Nunca expone contadores, participantes ni campos internos/de admin.
  */
-export function sanitizePorraForPublic(porra: PorraAlmacenada, nowMs: number): PorraPublica {
-  return {
-    id: porra.id,
-    nombre: porra.nombre,
-    tipo: porra.tipo,
-    aceptaVotos: isPorraOpenForVoting(porra, nowMs),
-    cierre: porra.cierre,
-    totalEscanos: porra.totalEscanos,
-    opciones: porra.opciones.map((op) => ({
-      id: op.id,
-      siglas: op.siglas,
-      nombre: op.nombre,
-      color: op.color,
-    })),
-    preguntasExtra: porra.preguntasExtra.map((q) => ({ ...q })),
-  };
+export function sanitizePorraForPublic(porra: Porra, nowMs: number): PorraPublica {
+  return aPorraPublica(porra, new Date(nowMs));
 }
 
 function publicRateLimitKey(ip: string, action: "get" | "post"): string {
   const ipHash = createHash("sha256").update(ip).digest("hex").slice(0, 16);
-  return `rl:${ipHash}:porras-public-${action}`;
+  return CLAVES_PORRAS.rateLimit(ipHash, `porras-public-${action}`);
 }
 
 export async function checkPublicRateLimit(
@@ -67,12 +58,12 @@ export async function checkPublicRateLimit(
   return { allowed: true };
 }
 
-async function loadPorraById(kv: PorrasKv, id: string): Promise<PorraAlmacenada | null> {
+async function loadPorraById(kv: PorrasKv, id: string): Promise<Porra | null> {
   if (!uuidV4Schema.safeParse(id).success) return null;
-  const raw = await kv.get(PORRAS_REDIS_KEYS.item(id));
+  const raw = await kv.get(CLAVES_PORRAS.porra(id));
   if (!raw) return null;
   try {
-    const parsed = porraAlmacenadaSchema.safeParse(JSON.parse(raw));
+    const parsed = porraSchema.safeParse(JSON.parse(raw));
     return parsed.success ? parsed.data : null;
   } catch {
     return null;
@@ -117,8 +108,10 @@ export type SubmitParticipacionResult =
   | { ok: true; status: 201 }
   | {
       ok: false;
-      status: 400 | 403 | 404 | 409 | 413 | 429;
+      status: 400 | 404 | 409 | 413 | 429;
+      code: ErrorParticipacion;
       error: string;
+      campos?: Record<string, string>;
       retryAfterSeconds?: number;
     };
 
@@ -129,7 +122,12 @@ export async function submitPublicParticipacion(
   deps: PublicPorrasDeps = {},
 ): Promise<SubmitParticipacionResult> {
   if (Buffer.byteLength(rawBodyText, "utf8") > MAX_PUBLIC_BODY_BYTES) {
-    return { ok: false, status: 413, error: "La solicitud excede el tamaño máximo permitido." };
+    return {
+      ok: false,
+      status: 413,
+      code: "invalida",
+      error: "La solicitud excede el tamaño máximo permitido.",
+    };
   }
 
   const kv = deps.kv ?? getPorrasKv(deps.env);
@@ -140,109 +138,165 @@ export async function submitPublicParticipacion(
     return {
       ok: false,
       status: 429,
+      code: "demasiadas_peticiones",
       error: "Has enviado demasiadas participaciones recientemente. Espera unos minutos.",
       retryAfterSeconds: rl.retryAfterSeconds,
     };
   }
 
   if (!uuidV4Schema.safeParse(id).success) {
-    return { ok: false, status: 404, error: "Porra no encontrada." };
+    return {
+      ok: false,
+      status: 404,
+      code: "no_encontrada",
+      error: "Porra no encontrada.",
+    };
   }
 
   let rawJson: unknown;
   try {
     rawJson = JSON.parse(rawBodyText);
   } catch {
-    return { ok: false, status: 400, error: "El cuerpo JSON no es válido." };
+    return {
+      ok: false,
+      status: 400,
+      code: "invalida",
+      error: "El cuerpo JSON no es válido.",
+    };
   }
 
   const parsedInput = participacionInputSchema.safeParse(rawJson);
   if (!parsedInput.success) {
+    const campos: Record<string, string> = {};
+    for (const issue of parsedInput.error.issues) {
+      const key = issue.path.join(".") || "general";
+      if (!campos[key]) campos[key] = issue.message;
+    }
     const firstIssue = parsedInput.error.issues[0]?.message ?? "Datos de participación no válidos.";
-    return { ok: false, status: 400, error: firstIssue };
+    return { ok: false, status: 400, code: "invalida", error: firstIssue, campos };
   }
 
   const porra = await loadPorraById(kv, id);
   if (!porra) {
-    return { ok: false, status: 404, error: "Porra no encontrada." };
+    return { ok: false, status: 404, code: "no_encontrada", error: "Porra no encontrada." };
   }
 
   if (!isPorraOpenForVoting(porra, nowMs)) {
     return {
       ok: false,
-      status: 403,
+      status: 409,
+      code: "cerrada",
       error: "Esta porra ya está cerrada y no acepta más participaciones.",
     };
   }
 
-  // Validar exactamente las claves permitidas de escaños y su suma total
-  const allowedIds = new Set(porra.opciones.map((o) => o.id));
-  const submittedEntries = Object.entries(parsedInput.data.escanos);
-  for (const [key] of submittedEntries) {
+  const def = TIPOS_PORRA[porra.tipo];
+  const allowedIds = new Set(def.opciones.map((o) => o.id));
+  for (const key of Object.keys(parsedInput.data.escanos)) {
     if (!allowedIds.has(key)) {
-      return { ok: false, status: 400, error: `Opción no válida para esta porra: ${key}.` };
+      return {
+        ok: false,
+        status: 400,
+        code: "invalida",
+        error: `Opción no válida para esta porra: ${key}.`,
+        campos: { escanos: `Opción no válida: ${key}.` },
+      };
     }
   }
 
   const normalizedEscanos: Record<string, number> = {};
   let sumaEscanos = 0;
-  for (const op of porra.opciones) {
+  for (const op of def.opciones) {
     const val = parsedInput.data.escanos[op.id];
     if (val === undefined) {
-      return { ok: false, status: 400, error: `Falta indicar los escaños de ${op.siglas}.` };
+      return {
+        ok: false,
+        status: 400,
+        code: "invalida",
+        error: `Falta indicar los escaños de ${op.siglas}.`,
+        campos: { escanos: `Falta indicar los escaños de ${op.siglas}.` },
+      };
     }
     normalizedEscanos[op.id] = val;
     sumaEscanos += val;
   }
 
-  if (sumaEscanos !== porra.totalEscanos) {
+  if (sumaEscanos !== def.escanosTotales) {
+    const msg = `La suma de escaños debe ser exactamente ${def.escanosTotales} (actual: ${sumaEscanos}).`;
     return {
       ok: false,
       status: 400,
-      error: `La suma de escaños debe ser exactamente ${porra.totalEscanos} (actual: ${sumaEscanos}).`,
+      code: "invalida",
+      error: msg,
+      campos: { escanos: msg },
     };
   }
 
-  // Validar preguntas extra (si la porra tiene preguntas binarias/numéricas configuradas)
-  const preguntasMap = new Map(porra.preguntasExtra.map((q) => [q.id, q]));
-  const normalizedExtra: Record<string, boolean | number> = {};
-  for (const [qId, answer] of Object.entries(parsedInput.data.respuestasExtra)) {
-    const def = preguntasMap.get(qId);
-    if (!def) {
-      return { ok: false, status: 400, error: `Pregunta adicional desconocida: ${qId}.` };
+  // Validar preguntas extra configuradas en la porra
+  const preguntasMap = new Map(porra.preguntas.map((q) => [q.id, q]));
+  const normalizedRespuestas: Record<string, RespuestaExtra> = {};
+  for (const [qId, answer] of Object.entries(parsedInput.data.respuestas)) {
+    const qDef = preguntasMap.get(qId);
+    if (!qDef) {
+      return {
+        ok: false,
+        status: 400,
+        code: "invalida",
+        error: `Pregunta adicional desconocida: ${qId}.`,
+        campos: { [`respuestas.${qId}`]: "Pregunta desconocida." },
+      };
     }
-    if (def.tipo === "binaria" && typeof answer !== "boolean") {
-      return { ok: false, status: 400, error: `La pregunta ${qId} requiere una respuesta sí/no.` };
+    if (qDef.tipo === "binaria" && typeof answer !== "boolean") {
+      return {
+        ok: false,
+        status: 400,
+        code: "invalida",
+        error: `La pregunta ${qId} requiere una respuesta sí/no.`,
+        campos: { [`respuestas.${qId}`]: "Requiere sí o no." },
+      };
     }
-    if (def.tipo === "numero") {
-      if (typeof answer !== "number" || answer < def.min || answer > def.max) {
-        return {
-          ok: false,
-          status: 400,
-          error: `La respuesta a ${qId} debe estar entre ${def.min} y ${def.max}.`,
-        };
-      }
+    if (qDef.tipo === "corta" && typeof answer !== "string") {
+      return {
+        ok: false,
+        status: 400,
+        code: "invalida",
+        error: `La pregunta ${qId} requiere texto.`,
+        campos: { [`respuestas.${qId}`]: "Requiere texto." },
+      };
     }
-    normalizedExtra[qId] = answer;
+    normalizedRespuestas[qId] = answer;
   }
 
-  const participacionesKey = PORRAS_REDIS_KEYS.participaciones(id);
+  for (const q of porra.preguntas) {
+    if (q.obligatoria && normalizedRespuestas[q.id] === undefined) {
+      return {
+        ok: false,
+        status: 400,
+        code: "invalida",
+        error: `Falta responder a «${q.enunciado}».`,
+        campos: { [`respuestas.${q.id}`]: "Respuesta obligatoria." },
+      };
+    }
+  }
+
+  const participacionesKey = CLAVES_PORRAS.participaciones(id);
   const currentCount = await kv.hlen(participacionesKey);
-  if (currentCount >= porra.maxParticipantes) {
+  if (currentCount >= LIMITES_PORRA.participacionesMaxPorPorra) {
     return {
       ok: false,
       status: 409,
+      code: "llena",
       error: "Esta porra ha alcanzado el número máximo de participaciones.",
     };
   }
 
-  const participacion: ParticipacionAlmacenada = {
+  const participacion: Participacion = {
     id: randomUUID(),
     porraId: id,
     nombre: parsedInput.data.nombre,
     nota: parsedInput.data.nota,
     escanos: normalizedEscanos,
-    respuestasExtra: normalizedExtra,
+    respuestas: normalizedRespuestas,
     creadaEn: new Date(nowMs).toISOString(),
   };
 

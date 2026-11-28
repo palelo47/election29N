@@ -45,7 +45,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     rawText = await request.text();
   } catch {
     return NextResponse.json(
-      { error: "No se pudo leer el cuerpo de la solicitud." },
+      { error: "invalida", mensaje: "No se pudo leer el cuerpo de la solicitud." },
       { status: 400, headers: SECURITY_HEADERS },
     );
   }
@@ -60,7 +60,14 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       if (result.retryAfterSeconds) {
         headers["Retry-After"] = String(result.retryAfterSeconds);
       }
-      return NextResponse.json({ error: result.error }, { status: result.status, headers });
+      return NextResponse.json(
+        {
+          error: result.code,
+          mensaje: result.error,
+          ...(result.campos ? { campos: result.campos } : {}),
+        },
+        { status: result.status, headers },
+      );
     }
     // Respuesta mínima: nunca expone contadores, lista de participantes ni IDs internos
     return NextResponse.json({ ok: true }, { status: 201, headers: SECURITY_HEADERS });
