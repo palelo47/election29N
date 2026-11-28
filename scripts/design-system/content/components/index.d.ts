@@ -41,6 +41,11 @@ export interface UltimaActualizacionProps {
   /** Último dato bueno porque la fuente falla. */
   desactualizado?: boolean;
 }
+export interface InsigniaProps {
+  /** "neutro" para modos y etiquetas; "bien" | "aviso" | "error" solo para estados (llevan icono). */
+  tono?: "neutro" | "bien" | "aviso" | "error";
+  children: ReactNode;
+}
 export interface CargandoProps {
   etiqueta?: string;
   /** Clase de altura de Tailwind: "h-16", "h-40"… */
@@ -62,6 +67,7 @@ export declare function Tarjeta(props: TarjetaProps): JSX.Element;
 export declare function Cifra(props: CifraProps): JSX.Element;
 export declare function Leyenda(props: LeyendaProps): JSX.Element;
 export declare function UltimaActualizacion(props: UltimaActualizacionProps): JSX.Element;
+export declare function Insignia(props: InsigniaProps): JSX.Element;
 export declare function Cargando(props: CargandoProps): JSX.Element;
 export declare function EstadoError(props: EstadoErrorProps): JSX.Element;
 export declare function EstadoVacio(props: EstadoVacioProps): JSX.Element;

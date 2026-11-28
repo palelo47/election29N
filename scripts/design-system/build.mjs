@@ -33,6 +33,7 @@ const COMPONENTES = [
   "Cifra",
   "Leyenda",
   "UltimaActualizacion",
+  "Insignia",
   "Cargando",
   "EstadoError",
   "EstadoVacio",
