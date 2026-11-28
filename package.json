@@ -12,7 +12,9 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "data:historico": "node scripts/build-historico.mjs",
+    "data:maps": "node scripts/sync-maps.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.4",

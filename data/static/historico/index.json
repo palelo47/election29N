@@ -1,0 +1,12 @@
+{
+  "convocatorias": [
+    {
+      "convocatoria": "07-23",
+      "fecha": "2023-07-23",
+      "titulo": "Generales 23J 2023",
+      "fichero": "07-23.json",
+      "totalEscanos": 350,
+      "circunscripciones": 52
+    }
+  ]
+}
