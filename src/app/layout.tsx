@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/providers";
 import { SiteNav } from "@/components/site-nav";
 import { SCRIPT_TEMA } from "@/components/theme/tema-script";
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <SiteNav />
           <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8">{children}</main>
         </Providers>
+        <Analytics />
       </body>
     </html>
   );
