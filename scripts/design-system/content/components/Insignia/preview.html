@@ -1,0 +1,25 @@
+<!-- @dsCard group="Estados" height=72 subtitle="Neutra, bien, aviso y error" -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Insignia</title>
+  </head>
+  <body class="bg-surface p-4">
+    <div id="root" class="flex flex-wrap gap-2"></div>
+    <script>
+      var E = window.E29N,
+        h = React.createElement;
+      ReactDOM.createRoot(document.getElementById("root")).render(
+        h(
+          React.Fragment,
+          null,
+          h(E.Insignia, null, "Simulación · 2023"),
+          h(E.Insignia, { tono: "bien" }, "Operativo"),
+          h(E.Insignia, { tono: "aviso" }, "Degradado: último dato bueno"),
+          h(E.Insignia, { tono: "error" }, "Sin conexión con la fuente"),
+        ),
+      );
+    </script>
+  </body>
+</html>

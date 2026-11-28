@@ -7,6 +7,7 @@ export {
   EstadoError,
   EstadoVacio,
   UltimaActualizacion,
+  Insignia,
 } from "@/components/ui";
 export { ThemeToggle } from "@/components/theme/theme-toggle";
 export { SiteNav } from "@/components/site-nav";
