@@ -139,9 +139,9 @@ export function ListaClasificacion({
                 <path d="M7 10l5 5 5-5H7z" />
               </svg>
             </summary>
-            <div className="space-y-2 pb-3 pl-12 text-sm">
+            <div className="space-y-2 pb-3 pl-3 text-sm sm:pl-12">
               {f.nota && <p className="text-ink-muted">«{f.nota}»</p>}
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3">
+              <ul className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2 xl:grid-cols-3">
                 {def.opciones.map((o) => {
                   const d = f.porOpcion[o.id]!;
                   return (
