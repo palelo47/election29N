@@ -100,13 +100,14 @@ function main() {
 
   console.log("\n=== Election Night 29N · Modo local con datos mock ===");
   console.log(`  URL:                http://localhost:${port}`);
+  console.log(`  Rutas:              /, /historico, /mapa, /porras/admin, /estado, /muestra`);
   console.log(
-    `  Rutas:              /, /historico, /mapa, /porra, /porras/admin, /estado, /muestra`,
+    `  Porras mock:        /porras/11111111-1111-4111-8111-111111111111 (España) · /porras/22222222-2222-4222-8222-222222222222 (Catalunya)`,
   );
   console.log(
     `  Fuente en directo:  simulacion (escrutinio 2023, x${mockEnv.SIMULATION_SPEED}, poll ${mockEnv.SIMULATION_POLL_MS} ms)`,
   );
-  console.log(`  Almacenamiento:     memoria local (sin Upstash Redis)`);
+  console.log(`  Almacenamiento:     memoria local con seed automático (sin Upstash Redis)`);
   console.log(`  Admin Porras:       PORRAS_ADMIN_CODE=${mockEnv.PORRAS_ADMIN_CODE}`);
   console.log("======================================================\n");
 
