@@ -1,0 +1,11 @@
+.vercel
+.env
+.env*.local
+node_modules/
+.next/
+out/
+coverage/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
