@@ -289,7 +289,9 @@ export function PactometroClient() {
               <Insignia tono={desenlace.tono}>{desenlace.insignia}</Insignia>
             </div>
             <p className="text-xl font-semibold tracking-tight sm:text-2xl">{desenlace.titular}</p>
-            <p className="text-sm text-ink-muted sm:text-base">{desenlace.detalle}</p>
+            {desenlace.detalle && (
+              <p className="text-sm text-ink-muted sm:text-base">{desenlace.detalle}</p>
+            )}
           </div>
         </div>
 
@@ -316,16 +318,25 @@ export function PactometroClient() {
 
   return (
     <section className="space-y-6">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1.5">
-          <h1 className="text-2xl font-bold tracking-tight">Pactómetro</h1>
-          <p className="text-sm text-ink-muted">
-            Simulador de mayorías de investidura en el Congreso ({formatNumero(ESCANOS_CONGRESO)}{" "}
-            escaños · mayoría absoluta {formatNumero(mayoria)}).
-          </p>
+      <header className="space-y-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div className="space-y-1.5">
+            <h1 className="text-2xl font-bold tracking-tight">Pactómetro</h1>
+            <p className="text-sm text-ink-muted">
+              ¿Quién suma {formatNumero(mayoria)}? Elige qué vota cada partido en la investidura.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Boton variante="secundario" onClick={() => void copiarEnlace()}>
+              {enlaceCopiado ? "Enlace copiado" : "Copiar enlace"}
+            </Boton>
+            <Boton variante="secundario" onClick={() => setPantallaGrande(true)}>
+              Pantalla grande
+            </Boton>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div>
           <div
             role="radiogroup"
             aria-label="Origen de los escaños"
@@ -342,7 +353,7 @@ export function PactometroClient() {
                   : "text-ink-muted hover:bg-surface-2 hover:text-ink"
               }`}
             >
-              Directo
+              Escrutinio en directo
             </button>
             <button
               type="button"
@@ -355,16 +366,9 @@ export function PactometroClient() {
                   : "text-ink-muted hover:bg-surface-2 hover:text-ink"
               }`}
             >
-              Resultado 2023
+              Resultado de 2023
             </button>
           </div>
-
-          <Boton variante="secundario" onClick={() => void copiarEnlace()}>
-            {enlaceCopiado ? "Enlace copiado" : "Copiar enlace"}
-          </Boton>
-          <Boton variante="secundario" onClick={() => setPantallaGrande(true)}>
-            Pantalla grande
-          </Boton>
         </div>
       </header>
 
@@ -401,9 +405,9 @@ export function PactometroClient() {
           </div>
         </EstadoVacio>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:items-start">
-          {/* Izquierda: medidor, desenlace y pactos rápidos */}
-          <div className="space-y-6">
+        <div className="grid gap-6 lg:grid-cols-5 lg:items-start">
+          {/* Izquierda (3/5): medidor con su desenlace y pactos rápidos */}
+          <div className="space-y-6 lg:col-span-3">
             <Tarjeta
               extra={
                 origen === "directo" && actualizadoEn ? (
@@ -414,7 +418,7 @@ export function PactometroClient() {
               }
             >
               <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                   {insigniaOrigen}
                   {origen === "directo" && (
                     <p className="text-xs text-ink-muted">
@@ -429,80 +433,55 @@ export function PactometroClient() {
                   resultado={resultado}
                 />
 
-                {/* Panel de resultado accesible */}
-                <div
-                  role="status"
-                  aria-live="polite"
-                  className="rounded-lg border border-line bg-surface-2/60 p-4"
-                >
+                {/* Desenlace: siempre insignia y frase (PM-01) */}
+                <div role="status" aria-live="polite" className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <Insignia tono={desenlace.tono}>{desenlace.insignia}</Insignia>
-                    <p className="text-base font-semibold tracking-tight">{desenlace.titular}</p>
+                    <p className="text-sm font-semibold">{desenlace.titular}</p>
                   </div>
-                  <p className="mt-1.5 text-sm text-ink-muted">{desenlace.detalle}</p>
+                  {desenlace.detalle && (
+                    <p className="text-sm text-ink-muted">{desenlace.detalle}</p>
+                  )}
                   <span className="sr-only">{desenlace.textoAccesible}</span>
-
-                  <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-line pt-3 text-sm tabular-nums sm:grid-cols-4">
-                    <div>
-                      <dt className="text-xs text-ink-muted">Sí</dt>
-                      <dd className="font-semibold">{formatNumero(resultado.si)}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs text-ink-muted">No</dt>
-                      <dd className="font-semibold">{formatNumero(resultado.no)}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs text-ink-muted">Abstención</dt>
-                      <dd className="font-semibold">{formatNumero(resultado.abstencion)}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs text-ink-muted">Sin decidir</dt>
-                      <dd className="font-semibold">{formatNumero(resultado.sinDecidir)}</dd>
-                    </div>
-                  </dl>
                 </div>
+              </div>
+            </Tarjeta>
 
-                {/* Pactos rápidos + Reiniciar */}
-                <div className="space-y-2 border-t border-line pt-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h2 className="text-sm font-semibold text-ink">Pactos rápidos</h2>
-                    <Boton
-                      tamano="sm"
-                      variante="fantasma"
-                      disabled={!haySeleccion}
-                      onClick={() => setSeleccion(reiniciarSeleccion())}
+            <Tarjeta titulo="Pactos rápidos">
+              <div className="flex flex-wrap gap-2">
+                {PACTOS_PREDEFINIDOS.map((pacto) => {
+                  const activo = pactoActivo?.id === pacto.id;
+                  return (
+                    <button
+                      key={pacto.id}
+                      type="button"
+                      aria-pressed={activo}
+                      title={pacto.descripcion}
+                      onClick={() => setSeleccion(aplicarPactoPredefinido(pacto, partidos))}
+                      className={`min-h-11 rounded-md border px-3 py-1.5 text-left text-sm font-medium transition-colors sm:min-h-9 ${
+                        activo
+                          ? "border-ink bg-ink text-plane"
+                          : "border-line bg-surface text-ink hover:bg-surface-2"
+                      }`}
                     >
-                      Reiniciar
-                    </Boton>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {PACTOS_PREDEFINIDOS.map((pacto) => {
-                      const activo = pactoActivo?.id === pacto.id;
-                      return (
-                        <button
-                          key={pacto.id}
-                          type="button"
-                          aria-pressed={activo}
-                          title={pacto.descripcion}
-                          onClick={() => setSeleccion(aplicarPactoPredefinido(pacto, partidos))}
-                          className={`min-h-11 rounded-md border px-3 py-1.5 text-left text-sm font-medium transition-colors sm:min-h-9 ${
-                            activo
-                              ? "border-ink bg-ink text-plane"
-                              : "border-line bg-surface text-ink hover:bg-surface-2"
-                          }`}
-                        >
-                          {pacto.nombre}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                      {pacto.nombre}
+                    </button>
+                  );
+                })}
+                <Boton
+                  tamano="sm"
+                  variante="fantasma"
+                  disabled={!haySeleccion}
+                  onClick={() => setSeleccion(reiniciarSeleccion())}
+                >
+                  Reiniciar
+                </Boton>
               </div>
             </Tarjeta>
           </div>
 
-          {/* Derecha: lista de partidos con botones táctiles Sí / Abst. / No */}
-          <Tarjeta titulo="Partidos" extra="Pulsa de nuevo para quitar">
+          {/* Derecha (2/5): lista de partidos con botones táctiles Sí / Abst. / No */}
+          <Tarjeta titulo="Partidos" extra="Toca Sí, Abst. o No" className="lg:col-span-2">
             <ul className="divide-y divide-line">
               {partidos.map((partido) => {
                 const votoActual = seleccion[partido.clave];
@@ -561,6 +540,15 @@ export function PactometroClient() {
           </Tarjeta>
         </div>
       )}
+
+      <p className="text-xs text-ink-muted">
+        {origen === "resultado-2023"
+          ? "Datos: resultado oficial de las generales de 2023."
+          : esSimulacion
+            ? "Datos: simulación con el escrutinio de 2023."
+            : "Datos: escrutinio provisional del 29N."}{" "}
+        El enlace guarda la selección. Fuente: Ministerio del Interior.
+      </p>
     </section>
   );
 }
