@@ -103,7 +103,7 @@ Se ven en los dos temas con el selector de tema de la página. El contrato de da
 
 ### Scoring en el admin: seguir y finalizar porra (PR-08)
 
-Maquetas vivas en el grupo **Pantallas · Admin**: *Seguir porra* (escritorio, con el conmutador «Aún sin datos»), *Seguir porra · móvil*, *Finalizar porra* y *Resultados finales* (escritorio y móvil). Están hechas con las vistas reales de `src/features/porras/clasificacion-vistas.tsx` y la clasificación de `calcularClasificacion()`, así que lo que se ve es lo que pinta la app. Reglas del cálculo: `docs/architecture/data-model.md`, «Scoring de las porras».
+Maquetas vivas en el grupo **Pantallas · Admin**: *Seguir porra* (escritorio, con el conmutador «Aún sin datos»), *Seguir porra · móvil*, *Finalizar porra* y *Resultados finales* (escritorio y móvil). Están hechas con las vistas reales de `src/features/porras/clasificacion-vistas.tsx` (la pantalla conectada al API es `seguir-porra.tsx`, PR-13, que refresca con el `pollMs` de `/api/live/estado`, nunca por debajo de 5 s, y deja de preguntar cuando la porra está finalizada) y la clasificación de `calcularClasificacion()`, así que lo que se ve es lo que pinta la app. Reglas del cálculo: `docs/architecture/data-model.md`, «Scoring de las porras».
 
 - **Puntos** como cifra principal: `100 · (1 − error total)`, con un decimal y «pts» («65,8 pts»). 100 = acierto perfecto; el peor de la porra en las dos partes saca 0. Debajo, en `ink-muted`, los dos errores: «Bloque 0,6 % · Partidos 5,3 esc.».
 - **Entrada** desde cada ficha del listado: «Seguir» (secundario) abre la pantalla; las porras finalizadas llevan la insignia «Finalizada» (bien) en vez de «Abierta»/«Cerrada», y «Resultados» en vez de «Seguir».
