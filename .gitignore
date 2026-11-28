@@ -26,3 +26,6 @@ Thumbs.db
 
 # Export del sistema de diseño (scripts/design-system)
 .design-system-export/
+
+# Datos crudos descargados temporalmente para pipelines (Infoelectoral .DAT / .zip)
+data/raw/

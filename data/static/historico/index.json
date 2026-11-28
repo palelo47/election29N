@@ -1,12 +1,58 @@
 {
   "convocatorias": [
     {
-      "convocatoria": "07-23",
+      "id": "07-23",
       "fecha": "2023-07-23",
+      "etiquetaCorta": "23J",
+      "anio": "2023",
       "titulo": "Generales 23J 2023",
       "fichero": "07-23.json",
-      "totalEscanos": 350,
-      "circunscripciones": 52
+      "origenEvolucion": "no_disponible"
+    },
+    {
+      "id": "11-19",
+      "fecha": "2019-11-10",
+      "etiquetaCorta": "10N",
+      "anio": "2019",
+      "titulo": "Generales 10N 2019",
+      "fichero": "11-19.json",
+      "origenEvolucion": "reconstruida_municipal"
+    },
+    {
+      "id": "04-19",
+      "fecha": "2019-04-28",
+      "etiquetaCorta": "28A",
+      "anio": "2019",
+      "titulo": "Generales 28A 2019",
+      "fichero": "04-19.json",
+      "origenEvolucion": "reconstruida_municipal"
+    },
+    {
+      "id": "06-16",
+      "fecha": "2016-06-26",
+      "etiquetaCorta": "26J",
+      "anio": "2016",
+      "titulo": "Generales 26J 2016",
+      "fichero": "06-16.json",
+      "origenEvolucion": "reconstruida_municipal"
+    },
+    {
+      "id": "12-15",
+      "fecha": "2015-12-20",
+      "etiquetaCorta": "20D",
+      "anio": "2015",
+      "titulo": "Generales 20D 2015",
+      "fichero": "12-15.json",
+      "origenEvolucion": "reconstruida_municipal"
+    },
+    {
+      "id": "11-11",
+      "fecha": "2011-11-20",
+      "etiquetaCorta": "20N",
+      "anio": "2011",
+      "titulo": "Generales 20N 2011",
+      "fichero": "11-11.json",
+      "origenEvolucion": "reconstruida_municipal"
     }
   ]
 }
