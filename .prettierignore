@@ -1,0 +1,13 @@
+.next
+out
+coverage
+node_modules
+package-lock.json
+next-env.d.ts
+.agents
+.claude
+data
+docs
+*.md
+kanvas.json
+vercel.json
