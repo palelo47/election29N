@@ -148,4 +148,5 @@ scripts/          Utilidades de worktrees, datos, release y ensayo general
 - [Flujo de release (`dev` → `prod`) y rollback](docs/howto/release-y-rollback.md)
 - [Flujo multiagente con worktrees](docs/howto/flujo-multiagente.md)
 - [Actualizar datos históricos, geometrías, colores y simulación](docs/howto/datos-y-geometrias.md)
+- [Modificar el diseño en Claude (sistema de diseño)](docs/howto/claude-design.md)
 - [Runbook de la noche electoral (29N)](docs/howto/runbook-noche-electoral.md)

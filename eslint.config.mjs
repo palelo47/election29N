@@ -18,6 +18,7 @@ const eslintConfig = defineConfig([
     ".agents/**",
     ".claude/**",
     "data/**",
+    ".design-system-export/**",
   ]),
 ]);
 

@@ -1,0 +1,19 @@
+<!-- @dsCard group="Navegación" height=120 subtitle="Pestaña activa: Pactómetro" -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>SiteNav</title>
+  </head>
+  <body class="bg-plane">
+    <div id="root"></div>
+    <script>
+      var E = window.E29N,
+        h = React.createElement;
+      var tema =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "oscuro" : "claro";
+      window.E29N_RUTA = "/";
+      ReactDOM.createRoot(document.getElementById("root")).render(h(E.SiteNav));
+    </script>
+  </body>
+</html>

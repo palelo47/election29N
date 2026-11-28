@@ -1,0 +1,24 @@
+<!-- @dsCard group="Estados" height=150 -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>EstadoError</title>
+  </head>
+  <body class="bg-plane p-4">
+    <div id="root"></div>
+    <script>
+      var E = window.E29N,
+        h = React.createElement;
+      var tema =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "oscuro" : "claro";
+      ReactDOM.createRoot(document.getElementById("root")).render(
+        h(
+          E.EstadoError,
+          { onReintentar: function () {} },
+          "La fuente oficial no responde. Se muestra el último dato bueno.",
+        ),
+      );
+    </script>
+  </body>
+</html>

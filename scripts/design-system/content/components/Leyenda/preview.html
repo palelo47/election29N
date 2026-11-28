@@ -1,0 +1,40 @@
+<!-- @dsCard group="Datos" height=96 -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Leyenda</title>
+  </head>
+  <body class="bg-surface p-4">
+    <div id="root"></div>
+    <script>
+      var E = window.E29N,
+        h = React.createElement;
+      var tema =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "oscuro" : "claro";
+      var p = [
+        ["7", "PP", "#0556a1", 137],
+        ["1", "PSOE", "#e11318", 121],
+        ["6", "VOX", "#1EC118", 33],
+        ["12", "PODEMOS", "#8A64E9", 31],
+        ["43", "ERC", "#FF4D5A", 7],
+        ["42", "JxCat", "#00C5B3", 7],
+        ["133", "EH BILDU", "#8CB500", 6],
+        ["70", "EAJ-PNV", "#288a59", 5],
+      ];
+      ReactDOM.createRoot(document.getElementById("root")).render(
+        h(E.Leyenda, {
+          titulo: "Escaños por partido",
+          elementos: p.map(function (x) {
+            return {
+              id: x[0],
+              etiqueta: x[1],
+              color: E.colorPartido(x[0], x[2], tema),
+              valor: String(x[3]),
+            };
+          }),
+        }),
+      );
+    </script>
+  </body>
+</html>
