@@ -1,4 +1,4 @@
-Dashboard para seguir en directo la noche de las elecciones generales del **29 de noviembre de 2026**. Tiene cuatro secciones: **Pactómetro**, **Históricos**, **Mapa** y **Porra**, más una página interna de **Estado**. Se consulta sobre todo en el **móvil**, de pie y con prisa, desde las 21:00, cuando se publican los primeros resultados. La porra se cierra a las 20:00.
+Dashboard para seguir en directo la noche de las elecciones generales del **29 de noviembre de 2026**. Tiene tres secciones públicas (**Pactómetro**, **Históricos** y **Mapa**), las **Porras**, a las que se entra solo con un enlace directo (`/porras/<uuid>`), su **administración** (`/porras/admin`) y una página interna de **Estado**. Se consulta sobre todo en el **móvil**, de pie y con prisa, desde las 21:00, cuando se publican los primeros resultados. La porra se cierra a las 20:00.
 
 ## Principios
 
@@ -58,11 +58,19 @@ Dashboard para seguir en directo la noche de las elecciones generales del **29 d
 ## Composición
 
 - **Móvil primero.**
-  - Cabecera: marca y `ThemeToggle` arriba; debajo, las cuatro secciones en cuatro pestañas iguales.
+  - Cabecera: marca y `ThemeToggle` arriba; debajo, las tres secciones en pestañas iguales.
   - Desde `corte-sm` (640 px), todo en una fila.
   - Nunca hay desplazamiento horizontal.
 - Cada vista abre con su `titulo-pagina`. Debajo van las `Tarjeta` con las cifras clave (`Cifra` en rejilla de 2 columnas en móvil, 3 en escritorio) y su `UltimaActualizacion` en el hueco de la derecha del título.
 - Antes de las 21:00 se muestra `EstadoVacio` con la hora de los primeros datos. Si la fuente falla, se mantiene el último dato con `UltimaActualizacion desactualizado` y, si no hay nada, `EstadoError`.
+
+## Porras y formularios
+
+- Las porras **no salen en la navegación**: el público entra por `/porras/<uuid>` y el admin por `/porras/admin`.
+- Formularios de una columna a 390 px. Usa `CampoTexto` para los campos, `FilaEscanos` para repartir escaños y `ContadorReparto` en una barra inferior fija junto al `Boton` primario.
+- **Un botón primario por pantalla.** Lo destructivo va en variante peligro y pide confirmación en la propia página.
+- Nunca enseñes a un participante cuánta gente ha participado ni qué han votado otros.
+- Maquetas en los grupos **Pantallas · Porras** y **Pantallas · Admin**.
 
 ## Iconografía
 

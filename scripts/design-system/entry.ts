@@ -8,8 +8,13 @@ export {
   EstadoVacio,
   UltimaActualizacion,
   Insignia,
+  Boton,
+  CampoTexto,
+  FilaEscanos,
+  ContadorReparto,
 } from "@/components/ui";
 export { ThemeToggle } from "@/components/theme/theme-toggle";
 export { SiteNav } from "@/components/site-nav";
 export { colorPartido, colorTextoSobre, contraste } from "@/lib/partidos/colores";
 export { formatNumero, formatPorcentaje, formatDelta, formatHora } from "@/lib/format";
+export { TIPOS_PORRA, escanosIniciales, sumaEscanosPorra } from "@/lib/porras/types";

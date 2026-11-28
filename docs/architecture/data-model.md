@@ -71,48 +71,71 @@ Reglas:
 - **Reparto:** D'Hondt por circunscripción con umbral del 3 % sobre votos válidos (incluido el voto en blanco). Lo usa la librería para proyectar y para validar contra los escaños oficiales.
 - **Comparar entre convocatorias** siempre por `agrupacion` o con `partidosEnfrentamiento`, nunca por `codigo`.
 
-## Porra (Redis)
+## Porras (Redis)
+
+El contrato completo está en **`src/lib/porras/types.ts`**: tipos, límites, claves y utilidades. Ese fichero manda; aquí va el resumen.
+
+**Flujo:**
+1. El admin crea porras en `/porras/admin`.
+2. Cada porra tiene un UUID v4 y se comparte como `/porras/<uuid>`.
+3. Quien tenga el enlace envía **una participación**: nombre, nota y escaños, y después ya no se puede editar.
+4. Nadie que no sea admin ve participantes, cuántos hay ni otras porras.
+5. El servidor deja de aceptar participaciones a las **20:00 de Madrid** (`CIERRE_POR_DEFECTO`), o antes si el admin cierra la porra.
+
+### Tipos de porra
+
+| Tipo | Escaños | Opciones (en este orden) |
+|---|---|---|
+| `espana` | 350 (Congreso) | PP · PSOE · VOX · FA (Frente Amplio) · Regionalistas (todo lo demás) |
+| `catalunya` | 48 (Barcelona 32, Girona 6, Lleida 4, Tarragona 6) | PSC · ERC · Junts · PP · VOX · Comuns-FA · Otros |
+
+- Cada opción lista las **agrupaciones** del catálogo oficial de 2026 que suma al comparar con el resultado real, o `"resto"`. Así el resultado por opción sale de los datos en directo con `resultadoPorOpcion()`.
+- **Catalunya:** son las fuerzas que concurren el 29N con más del 1,5 % en las encuestas de noviembre (YouGov/ARA, 13/11: PSC 29,6 · ERC 19,0 · PP 13,1 · VOX 12,2 · Junts 10,3 · Comuns-FA 6,0). Aliança Catalana, la CUP y Podemos no presentan candidatura al Congreso en Cataluña. Por eso hay seis fuerzas y «Otros», y no ocho.
+- Los escaños de una participación son enteros ≥ 0 y **suman exactamente** el total del tipo.
+
+### Entidades
 
 ```ts
-interface Porra {
-  id: string;                // nanoid de 10 caracteres, va en la URL
-  nombre: string;
-  creadaEn: string;
-  cierre: string;            // '2026-11-29T19:00:00Z' = 20:00 Europe/Madrid (igual para todas)
+interface Porra {            // solo la ve el admin
+  id: string;                // UUID v4, va en /porras/<id>
+  nombre: string;            // ≤ 80
+  tipo: "espana" | "catalunya";
+  cierre: string;            // ISO; por defecto 2026-11-29T19:00:00Z (20:00 Madrid)
+  cerradaManualmente: boolean;
+  preguntas: PreguntaExtra[];   // preparado para preguntas sí/no o de texto corto; hoy vacío
+  creadaEn: string; actualizadaEn: string;
 }
 
-interface Apuesta {
+interface Participacion {    // no se edita
+  id: string;                // UUID v4
   porraId: string;
-  nick: string;              // único dentro de la porra, 2-24 caracteres
-  tokenHash: string;         // SHA-256 del token secreto que guarda el navegador
-  prediccion: {
-    escanos: Record<string, number>;    // agrupacion -> escaños (suma 350); "otros" admitido
-    participacion?: number;             // %, opcional
-  };
+  nombre: string;            // 2–40; se puede repetir
+  nota: string;              // 0–280
+  escanos: Record<string, number>;          // opcion.id -> escaños, suman el total del tipo
+  respuestas: Record<string, boolean | string>;
   creadaEn: string;
-  actualizadaEn: string;
-}
-
-interface Clasificacion {
-  porraId: string;
-  calculadaEn: string;
-  porcEscrutado: number;     // se recalcula durante la noche y es definitiva al 100 %
-  filas: Array<{ nick: string; puntos: number; posicion: number }>;
 }
 ```
 
-La regla de puntuación se define en el ticket de la porra. El modelo guarda la predicción completa para que cualquier regla se pueda calcular después.
+Vistas por API:
+- `PorraPublica` (GET `/api/porras/[id]`): nombre, tipo, ámbito, total, opciones, preguntas, cierre y `aceptaParticipaciones`. **Nada más.**
+- `NuevaParticipacion` (POST): `{ nombre, nota, escanos, respuestas? }`. Errores tipados en `ErrorParticipacion`: `no_encontrada` (404), `cerrada`, `llena`, `invalida` con detalle por campo, y `demasiadas_peticiones`.
+- `PorraResumenAdmin` (listado del admin): incluye el número de participantes.
+- `DatosPorraAdmin` (alta y edición).
+
+**Puntuación:** está desacoplada y sin decidir (`ReglaPuntuacion`). No se guarda nada de ella; cuando se decida, será una función pura sobre la participación y `resultadoPorOpcion()`, y la clasificación se calculará al vuelo.
 
 ### Claves en Redis
 
 | Clave | Tipo | Contenido |
 |---|---|---|
-| `porra:{id}` | hash | `Porra` |
-| `porra:{id}:apuestas` | hash | nick → `Apuesta` en JSON |
-| `porra:{id}:clasificacion` | string | `Clasificacion` en JSON (caché, TTL 30 s) |
+| `porras:index` | zset | ids de porra; puntuación = `creadaEn` en ms |
+| `porras:porra:{id}` | string | `Porra` en JSON |
+| `porras:porra:{id}:participaciones` | hash | participacionId → `Participacion` en JSON (HLEN = participantes) |
+| `porras:admin:code` | string | hash con sal del código de admin (PR-02) |
 | `live:{eleccion}:{ambitoId}` | string | último `ResumenEnDirecto` o detalle bueno, en JSON |
 | `live:meta` | hash | `actualizadoEn`, `origen` (`vercel` / `pc` / `simulacion`), `error` |
 | `config:pollMs` | string | intervalo de polling del cliente, en ms |
-| `rl:{ip}:{accion}` | string | contador de rate limit (TTL) |
+| `rl:{hashIp}:{accion}` | string | contador de rate limit con TTL (hash de la IP, nunca la IP) |
 
 Prefijo de entorno: no hace falta, porque dev y prod tienen bases separadas (IN-03).

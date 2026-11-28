@@ -46,6 +46,46 @@ export interface InsigniaProps {
   tono?: "neutro" | "bien" | "aviso" | "error";
   children: ReactNode;
 }
+export interface BotonProps {
+  variante?: "primario" | "secundario" | "peligro" | "fantasma";
+  tamano?: "md" | "sm";
+  cargando?: boolean;
+  textoCargando?: string;
+  anchoCompleto?: boolean;
+  disabled?: boolean;
+  type?: "button" | "submit";
+  onClick?: () => void;
+  children: ReactNode;
+}
+export interface CampoTextoProps {
+  id: string;
+  etiqueta: string;
+  valor: string;
+  onCambio: (valor: string) => void;
+  tipo?: "text" | "password" | "textarea" | "datetime-local" | string;
+  max?: number;
+  ayuda?: string;
+  error?: string;
+  placeholder?: string;
+  autoComplete?: string;
+  obligatorio?: boolean;
+  deshabilitado?: boolean;
+}
+export interface FilaEscanosProps {
+  id: string;
+  siglas: string;
+  nombre?: string;
+  /** Color ya resuelto con colorPartido(). */
+  color: string;
+  valor: number;
+  max: number;
+  onCambio: (valor: number) => void;
+  deshabilitado?: boolean;
+}
+export interface ContadorRepartoProps {
+  asignados: number;
+  total: number;
+}
 export interface CargandoProps {
   etiqueta?: string;
   /** Clase de altura de Tailwind: "h-16", "h-40"… */
@@ -68,6 +108,10 @@ export declare function Cifra(props: CifraProps): JSX.Element;
 export declare function Leyenda(props: LeyendaProps): JSX.Element;
 export declare function UltimaActualizacion(props: UltimaActualizacionProps): JSX.Element;
 export declare function Insignia(props: InsigniaProps): JSX.Element;
+export declare function Boton(props: BotonProps): JSX.Element;
+export declare function CampoTexto(props: CampoTextoProps): JSX.Element;
+export declare function FilaEscanos(props: FilaEscanosProps): JSX.Element;
+export declare function ContadorReparto(props: ContadorRepartoProps): JSX.Element;
 export declare function Cargando(props: CargandoProps): JSX.Element;
 export declare function EstadoError(props: EstadoErrorProps): JSX.Element;
 export declare function EstadoVacio(props: EstadoVacioProps): JSX.Element;
@@ -86,3 +130,25 @@ export declare function formatNumero(n: number): string;
 export declare function formatPorcentaje(n: number): string;
 export declare function formatDelta(n: number, opciones?: { pct?: boolean }): string;
 export declare function formatHora(fecha: Date | string): string;
+
+/** Tipos de porra (España 350, Catalunya 48) con sus opciones; ver src/lib/porras/types.ts. */
+export declare const TIPOS_PORRA: Record<
+  "espana" | "catalunya",
+  {
+    nombre: string;
+    ambito: string;
+    escanosTotales: number;
+    opciones: {
+      id: string;
+      siglas: string;
+      nombre: string;
+      agrupaciones: string[] | "resto";
+      colorOficial: string | null;
+    }[];
+  }
+>;
+export declare function escanosIniciales(tipo: "espana" | "catalunya"): Record<string, number>;
+export declare function sumaEscanosPorra(
+  tipo: "espana" | "catalunya",
+  escanos: Record<string, number>,
+): number;

@@ -1,0 +1,61 @@
+<!-- @dsCard group="Pantallas · Porras" page=true width=390 height=760 subtitle="/porras/[id] · cerrada, no existe, error al enviar, enviada" -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Porra · estados</title>
+  </head>
+  <body class="bg-plane p-4">
+    <div id="root" class="flex flex-col gap-3"></div>
+    <script>
+      var E = window.E29N,
+        h = React.createElement,
+        useState = React.useState;
+      var tema =
+        document.documentElement.getAttribute("data-theme") === "dark" ? "oscuro" : "claro";
+      function color(o) {
+        return E.colorPartido(
+          o.agrupaciones === "resto" ? "resto" : o.agrupaciones[0],
+          o.colorOficial,
+          tema,
+        );
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(
+        h(
+          React.Fragment,
+          null,
+          h(
+            E.EstadoVacio,
+            { titulo: "Esta porra está cerrada" },
+            "Dejó de aceptar participaciones a las 20:00 del 29 de noviembre. Sigue los resultados en el pactómetro.",
+          ),
+          h(
+            E.EstadoVacio,
+            { titulo: "Esta porra no existe" },
+            "Revisa el enlace que te han pasado.",
+          ),
+          h(
+            E.EstadoError,
+            { titulo: "No se ha podido enviar tu participación", onReintentar: function () {} },
+            "Tus datos siguen en el formulario. Vuelve a intentarlo en unos segundos.",
+          ),
+          h(
+            E.EstadoError,
+            { titulo: "Demasiados intentos seguidos" },
+            "Espera un minuto y vuelve a enviar.",
+          ),
+          h(
+            "div",
+            { className: "rounded-lg border border-line bg-surface p-4" },
+            h(E.Insignia, { tono: "bien" }, "Participación enviada"),
+            h(
+              "p",
+              { className: "mt-2 text-sm text-ink-muted" },
+              "Aviso opcional al volver a la portada (/) tras enviar. Se cierra solo.",
+            ),
+          ),
+        ),
+      );
+    </script>
+  </body>
+</html>

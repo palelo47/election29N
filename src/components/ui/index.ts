@@ -4,3 +4,7 @@ export { Leyenda, type ElementoLeyenda } from "./leyenda";
 export { Cargando, EstadoError, EstadoVacio } from "./estados";
 export { UltimaActualizacion } from "./ultima-actualizacion";
 export { Insignia, type TonoInsignia } from "./insignia";
+export { Boton, type VarianteBoton } from "./boton";
+export { CampoTexto } from "./campo-texto";
+export { FilaEscanos } from "./fila-escanos";
+export { ContadorReparto } from "./contador-reparto";

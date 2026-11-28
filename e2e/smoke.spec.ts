@@ -4,7 +4,6 @@ const SECTIONS = [
   { path: "/", heading: "Pactómetro" },
   { path: "/historico", heading: "Históricos" },
   { path: "/mapa", heading: "Mapa" },
-  { path: "/porra", heading: "Porra" },
 ] as const;
 
 test.describe("Smoke navigation", () => {
@@ -29,8 +28,7 @@ test.describe("Smoke navigation", () => {
     await expect(page).toHaveURL(/\/mapa$/);
     await expect(page.getByRole("heading", { name: "Mapa", level: 1 })).toBeVisible();
 
-    await nav.getByRole("link", { name: "Porra" }).click();
-    await expect(page).toHaveURL(/\/porra$/);
-    await expect(page.getByRole("heading", { name: "Porra", level: 1 })).toBeVisible();
+    // Las porras no están en la navegación: se entra por /porras/<uuid> (y el admin por /porras/admin).
+    await expect(nav.getByRole("link", { name: /Porra/ })).toHaveCount(0);
   });
 });
