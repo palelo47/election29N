@@ -158,6 +158,8 @@ Gana quien tenga **menos error total**. El error total pesa al 50 % dos errores,
 
 **Seguir porra (PR-11):** `GET /api/porras/admin/porras/[id]/clasificacion` (solo admin) devuelve `ClasificacionPorraAdmin`: la porra, el número de participantes, `fuente` (`directo` o `final`), el resultado real con % escrutado y hora, y la clasificación (`null` mientras no hay datos). El servidor guarda el directo 10 s por tipo (`MEMO_RESULTADO_MS`) y el navegador 5 s (`private, max-age=5`), para que el polling del admin no llegue a la API oficial en cada petición.
 
+**Finalizar porra (PR-12):** `POST /api/porras/admin/porras/[id]/finalizar` (solo admin) lee el directo en ese momento, cierra la porra (`cerradaManualmente`) y guarda `FinalPorra` (resultado, % escrutado, hora y clasificación completa). Responde `201`; `409 ya_finalizada` con la foto existente si se repite (no cambia), y `409 sin_datos` si aún no hay escrutinio. Una porra finalizada no se puede reabrir (`PATCH` con `cerradaManualmente: false` da `409`), el listado la marca con `finalizada: true` y borrarla borra también la foto.
+
 **Ejemplo (España, real PP 130 · PSOE 110 · VOX 50 · FA 25 · Reg. 35; derecha real 180):**
 
 | | PP | PSOE | VOX | FA | Reg. | Derecha | errorBloque | errorPartidos | nBloque | nPartidos | errorTotal | Puesto |
@@ -175,6 +177,7 @@ B gana aunque falla más por partidos que A, porque clava el bloque de la derech
 | `porras:index` | zset | ids de porra; puntuación = `creadaEn` en ms |
 | `porras:porra:{id}` | string | `Porra` en JSON |
 | `porras:porra:{id}:participaciones` | hash | participacionId → `Participacion` en JSON (HLEN = participantes) |
+| `porras:porra:{id}:final` | string | `FinalPorra` en JSON: foto al finalizar (PR-12); existe solo si está finalizada |
 | `porras:admin:code` | string | hash con sal del código de admin (PR-02) |
 | `live:{eleccion}:{ambitoId}` | string | último `ResumenEnDirecto` o detalle bueno, en JSON |
 | `live:meta` | hash | `actualizadoEn`, `origen` (`vercel` / `pc` / `simulacion`), `error` |

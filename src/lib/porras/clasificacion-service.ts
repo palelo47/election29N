@@ -92,3 +92,51 @@ export async function getClasificacionPorraAdmin(
       : null,
   };
 }
+
+export type FinalizarPorraResult =
+  | { ok: true; status: 201; final: FinalPorra }
+  | { ok: false; status: 404; error: "no_encontrada" }
+  | { ok: false; status: 409; error: "ya_finalizada"; final: FinalPorra }
+  | { ok: false; status: 409; error: "sin_datos" };
+
+/**
+ * Finaliza la porra (PR-12): guarda una foto inmutable con el resultado real de ahora y la
+ * clasificación completa, y la cierra a nuevas participaciones. Finalizar dos veces no cambia
+ * la foto; sin datos de escrutinio no se puede finalizar.
+ */
+export async function finalizarPorraAdmin(
+  id: string,
+  deps: ClasificacionDeps = {},
+): Promise<FinalizarPorraResult> {
+  const kv = deps.kv ?? getPorrasKv(deps.env);
+  const nowMs = (deps.nowMs ?? Date.now)();
+
+  const detalle = await getPorraDetalleAdmin(id, { ...deps, kv });
+  if (!detalle) return { ok: false, status: 404, error: "no_encontrada" };
+
+  const existente = await readFinalPorra(kv, detalle.porra.id);
+  if (existente) return { ok: false, status: 409, error: "ya_finalizada", final: existente };
+
+  // Al finalizar se lee el directo sin la memoria, para congelar el dato más reciente.
+  const resultado = await (deps.obtenerResultado ?? getResultadoRealPorra)(detalle.porra.tipo);
+  if (!resultado.hayDatos) return { ok: false, status: 409, error: "sin_datos" };
+
+  const nowIso = new Date(nowMs).toISOString();
+  // Primero se cierra, para que no entre ninguna participación después de la foto.
+  await kv.set(
+    CLAVES_PORRAS.porra(detalle.porra.id),
+    JSON.stringify({ ...detalle.porra, cerradaManualmente: true, actualizadaEn: nowIso }),
+  );
+  const final: FinalPorra = {
+    porraId: detalle.porra.id,
+    finalizadaEn: nowIso,
+    resultado,
+    clasificacion: calcularClasificacion(
+      detalle.porra.tipo,
+      (await getPorraDetalleAdmin(id, { ...deps, kv }))?.participaciones ?? detalle.participaciones,
+      resultado.porOpcion,
+    ),
+  };
+  await kv.set(CLAVES_PORRAS.final(detalle.porra.id), JSON.stringify(final));
+  return { ok: true, status: 201, final };
+}

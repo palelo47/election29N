@@ -254,6 +254,8 @@ export interface PorraResumenAdmin {
   tipo: TipoPorra;
   cierre: string;
   abierta: boolean;
+  /** true si el admin la finalizó (PR-12): resultado y clasificación congelados. */
+  finalizada: boolean;
   participantes: number;
   creadaEn: string;
 }

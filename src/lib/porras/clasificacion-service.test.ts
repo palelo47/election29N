@@ -39,9 +39,21 @@ async function porraConParticipaciones(kv: MemoryPorrasKv) {
     creadaEn,
   });
   const ps = [
-    mk("Ana", { pp: 140, psoe: 100, vox: 45, fa: 30, regionalistas: 35 }, "2026-11-29T10:00:00.000Z"),
-    mk("Bea", { pp: 120, psoe: 120, vox: 60, fa: 20, regionalistas: 30 }, "2026-11-29T11:00:00.000Z"),
-    mk("Cris", { pp: 150, psoe: 95, vox: 40, fa: 30, regionalistas: 35 }, "2026-11-29T12:00:00.000Z"),
+    mk(
+      "Ana",
+      { pp: 140, psoe: 100, vox: 45, fa: 30, regionalistas: 35 },
+      "2026-11-29T10:00:00.000Z",
+    ),
+    mk(
+      "Bea",
+      { pp: 120, psoe: 120, vox: 60, fa: 20, regionalistas: 30 },
+      "2026-11-29T11:00:00.000Z",
+    ),
+    mk(
+      "Cris",
+      { pp: 150, psoe: 95, vox: 40, fa: 30, regionalistas: 35 },
+      "2026-11-29T12:00:00.000Z",
+    ),
   ];
   await kv.hset(
     CLAVES_PORRAS.participaciones(id),
