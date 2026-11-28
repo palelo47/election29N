@@ -1,0 +1,146 @@
+import type { z } from "zod";
+import type { Eleccion } from "@/lib/electoral";
+import {
+  rawPartidosColorAgrupSchema,
+  rawScopeDataResponseSchema,
+  rawWebConfigSchema,
+  type RawPartidosColorAgrup,
+  type RawScopeDataResponse,
+  type RawWebConfig,
+} from "./schemas";
+import { ELECCION_A_CODIGO, ESPANA_SCOPE_ID } from "./types";
+
+const DEFAULT_OFFICIAL_API_BASE = "https://resultados.29neleccionesgenerales.es";
+const DEFAULT_TIMEOUT_MS = 8_000;
+
+export class SourceFetchError extends Error {
+  readonly status?: number;
+  readonly url: string;
+
+  constructor(message: string, url: string, status?: number) {
+    super(message);
+    this.name = "SourceFetchError";
+    this.url = url;
+    this.status = status;
+  }
+}
+
+export class SourceValidationError extends Error {
+  readonly url: string;
+  readonly details: string;
+
+  constructor(message: string, url: string, details: string) {
+    super(message);
+    this.name = "SourceValidationError";
+    this.url = url;
+    this.details = details;
+  }
+}
+
+export interface OfficialClientOptions {
+  baseUrl?: string;
+  timeoutMs?: number;
+  fetchImpl?: typeof fetch;
+}
+
+function getBaseUrl(override?: string): string {
+  const configured = override ?? process.env.OFFICIAL_API_BASE_URL ?? DEFAULT_OFFICIAL_API_BASE;
+  return configured.replace(/\/+$/, "");
+}
+
+async function fetchValidatedJson<TSchema extends z.ZodType>(
+  url: string,
+  schema: TSchema,
+  options: OfficialClientOptions = {},
+): Promise<z.infer<TSchema>> {
+  const fetchFn = options.fetchImpl ?? fetch;
+  const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+
+  let response: Response;
+  try {
+    response = await fetchFn(url, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+  } catch (err) {
+    const reason = err instanceof Error ? err.message : String(err);
+    throw new SourceFetchError(`No se pudo conectar con la fuente oficial: ${reason}`, url);
+  }
+
+  if (!response.ok) {
+    throw new SourceFetchError(
+      `La fuente oficial devolvió HTTP ${response.status}`,
+      url,
+      response.status,
+    );
+  }
+
+  let json: unknown;
+  try {
+    json = await response.json();
+  } catch (err) {
+    const reason = err instanceof Error ? err.message : String(err);
+    throw new SourceValidationError("La fuente oficial devolvió un JSON inválido", url, reason);
+  }
+
+  const parsed = schema.safeParse(json);
+  if (!parsed.success) {
+    throw new SourceValidationError(
+      "La fuente oficial devolvió un formato inesperado",
+      url,
+      parsed.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`).join("; "),
+    );
+  }
+
+  return parsed.data;
+}
+
+export async function fetchWebConfig(options: OfficialClientOptions = {}): Promise<RawWebConfig> {
+  const url = `${getBaseUrl(options.baseUrl)}/backend-difu/web/getConfig`;
+  return fetchValidatedJson(url, rawWebConfigSchema, options);
+}
+
+export async function fetchPartidosColorAgrup(
+  options: OfficialClientOptions = {},
+): Promise<RawPartidosColorAgrup> {
+  const url = `${getBaseUrl(options.baseUrl)}/backend-difu/nomenclator/getPartidosColorAgrup`;
+  return fetchValidatedJson(url, rawPartidosColorAgrupSchema, options);
+}
+
+/**
+ * Descarga el escrutinio nacional con sus 52 provincias (nivel hijos 30).
+ */
+export async function fetchResumenOficial(
+  eleccion: Eleccion = "congreso",
+  options: OfficialClientOptions = {},
+): Promise<RawScopeDataResponse> {
+  const codigo = ELECCION_A_CODIGO[eleccion];
+  const order = eleccion === "congreso" ? 1 : 2;
+  const url = `${getBaseUrl(options.baseUrl)}/backend-difu/scope/data/getScopeData/${ESPANA_SCOPE_ID}/${order}/${codigo}/1/1/30`;
+  return fetchValidatedJson(url, rawScopeDataResponseSchema, options);
+}
+
+/**
+ * Descarga el escrutinio de una provincia/circunscripción con sus municipios (nivel hijos 90).
+ */
+export async function fetchDetalleAmbitoOficial(
+  scopeId: string,
+  eleccion: Eleccion = "congreso",
+  options: OfficialClientOptions = {},
+): Promise<RawScopeDataResponse> {
+  if (!/^[a-f0-9]{16,32}$/i.test(scopeId)) {
+    throw new SourceValidationError(
+      `Identificador de ámbito no válido: ${scopeId}`,
+      scopeId,
+      "scopeId debe ser hexadecimal",
+    );
+  }
+  const codigo = ELECCION_A_CODIGO[eleccion];
+  const order = eleccion === "congreso" ? 1 : 2;
+  const url = `${getBaseUrl(options.baseUrl)}/backend-difu/scope/data/getScopeData/${scopeId}/${order}/${codigo}/1/1/90`;
+  return fetchValidatedJson(url, rawScopeDataResponseSchema, options);
+}
