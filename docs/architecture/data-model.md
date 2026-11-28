@@ -152,6 +152,8 @@ Gana quien tenga **menos error total**. El error total pesa al 50 % dos errores,
 - **Empates** de `errorTotal`: gana el menor `errorPartidos`; luego el menor error de bloque; luego quien participó antes (`creadaEn`). Si aun así empatan, comparten puesto.
 - Sin escrutinio (0 % escrutado o ámbito sin datos) no hay clasificación: se muestra «Aún sin datos».
 
+**Código:** `calcularClasificacion()` en `src/lib/porras/scoring.ts` (PR-09); el bloque de la derecha está en `BLOQUE_DERECHA` y cada fila trae `puntos = 100 · (1 − errorTotal)` para pantalla.
+
 **Resultado real.** Sale de `/api/live/resumen` con `resultadoPorOpcion()`: en `espana`, los escaños nacionales; en `catalunya`, la suma de Barcelona, Girona, Lleida y Tarragona. Durante la noche son los escaños del escrutinio en curso, así que la clasificación «en directo» cambia; al **finalizar**, el admin congela el resultado y la clasificación de ese momento.
 
 **Ejemplo (España, real PP 130 · PSOE 110 · VOX 50 · FA 25 · Reg. 35; derecha real 180):**

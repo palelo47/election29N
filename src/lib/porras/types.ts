@@ -264,18 +264,13 @@ export interface DatosPorraAdmin {
   preguntas?: PreguntaExtra[];
 }
 
-// ----------------------------------------------------------------------------- puntuación (sin decidir)
+// ----------------------------------------------------------------------------- puntuación
 
 /**
- * La regla de puntos está DESACOPLADA y sin decidir: no se guarda nada de ella. Cuando se
- * decida, será una función pura sobre la participación y el resultado real por opción
- * (sumado con `OpcionPorra.agrupaciones`), y la clasificación se calculará al vuelo.
+ * La puntuación está en `./scoring.ts` (PR-07/PR-09): `calcularClasificacion()` es una función
+ * pura sobre las participaciones y el resultado real por opción (`resultadoPorOpcion()`).
+ * La clasificación se calcula al vuelo; solo se guarda al finalizar la porra.
  */
-export type ReglaPuntuacion = (
-  participacion: Participacion,
-  resultadoPorOpcion: Record<string, number>,
-  definicion: DefinicionTipoPorra,
-) => number;
 
 // ----------------------------------------------------------------------------- claves en Redis
 
