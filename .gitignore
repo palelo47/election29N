@@ -4,6 +4,7 @@ node_modules/
 out/
 coverage/
 tsconfig.tsbuildinfo
+next-env.d.ts
 
 # Local env & deployment link
 .vercel
