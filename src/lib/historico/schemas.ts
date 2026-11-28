@@ -69,8 +69,11 @@ export const CircunscripcionHistoricaSchema = z.object({
   codigo: z.string().regex(/^\d{2}$/),
   nombre: z.string().min(1),
   escanosEnJuego: z.number().int().positive(),
+  participacion: z.number().min(0).max(100),
+  votosValidos: z.number().int().nonnegative(),
   escanos: z.record(z.string(), z.number().int().positive()),
   ganador: z.string().min(1),
+  partidos: z.array(ResultadoPartidoHistoricoSchema).min(1),
 });
 
 export const PuntoEvolucionSchema = z.object({

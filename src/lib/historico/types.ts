@@ -106,10 +106,16 @@ export interface CircunscripcionHistorica {
   codigo: string;
   nombre: string;
   escanosEnJuego: number;
+  /** % sobre censo en la circunscripción. */
+  participacion: number;
+  /** Votos válidos (candidaturas + blancos) en la circunscripción. */
+  votosValidos: number;
   /** partidoId → escaños (solo > 0). */
   escanos: Record<string, number>;
   /** partidoId más votado. */
   ganador: string;
+  /** Resultados por partido en la circunscripción (con escaño o ≥ 1 % del voto válido). */
+  partidos: ResultadoPartidoHistorico[];
 }
 
 /** Origen de la serie de evolución (HI-02 §2): se muestra SIEMPRE en la interfaz. */

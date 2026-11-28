@@ -66,8 +66,17 @@ describe("datos históricos y cargador (HI-03)", () => {
       }
       for (const c of conv.circunscripciones) {
         expect(linajes[c.ganador]).toBeDefined();
+        expect(c.participacion).toBeGreaterThan(0);
+        expect(c.votosValidos).toBeGreaterThan(0);
+        expect(c.partidos.length).toBeGreaterThan(0);
         for (const pid of Object.keys(c.escanos)) {
           expect(linajes[pid]).toBeDefined();
+        }
+        for (const p of c.partidos) {
+          expect(
+            linajes[p.partidoId],
+            `Falta linaje provincial ${meta.id}:${c.codigo}:${p.partidoId}`,
+          ).toBeDefined();
         }
       }
 

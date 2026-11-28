@@ -14,6 +14,7 @@ import { DatosConvocatoria } from "./datos-convocatoria";
 import { EvolucionSlot } from "./evolucion-slot";
 import { HemicicloSlot } from "./hemiciclo-slot";
 import { resolverConvocatoriaInicial } from "./historico-utils";
+import { MapaHistoricoSlot } from "./mapa-historico-slot";
 import { SelectorConvocatoria } from "./selector-convocatoria";
 
 export interface PayloadConvocatoria {
@@ -109,6 +110,7 @@ export function HistoricoView({
               <Cargando etiqueta="Cargando cifras de la convocatoria…" alto="h-80" />
             </div>
           </div>
+          <Cargando etiqueta="Cargando mapa por provincias…" alto="h-80" />
           <Cargando etiqueta="Cargando evolución del escrutinio…" alto="h-56" />
         </div>
       ) : isError || !data ? (
@@ -139,6 +141,13 @@ export function HistoricoView({
               />
             </div>
           </div>
+
+          <MapaHistoricoSlot
+            convocatoria={data.convocatoria}
+            anterior={data.anterior}
+            indice={indice.convocatorias}
+            linajes={linajes.partidos}
+          />
 
           <EvolucionSlot convocatoria={data.convocatoria} linajes={linajes.partidos} />
 
