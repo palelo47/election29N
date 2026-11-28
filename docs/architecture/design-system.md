@@ -58,7 +58,7 @@ Formato (`src/lib/format.ts`): `formatNumero`, `formatPorcentaje`, `formatDelta`
 
 ## Layout
 
-- Cabecera fija. En móvil: la marca y el botón de tema arriba, y las cuatro secciones públicas (Resultados, Pactómetro, Históricos, Mapa) en una fila de pestañas iguales. Desde `sm`, todo en una fila. Las porras no están en la navegación.
+- Cabecera fija. En móvil: la marca y el botón de tema arriba, y las tres secciones públicas (Resultados, Pactómetro, Históricos) en una fila de pestañas iguales. Desde `sm`, todo en una fila. Las porras no están en la navegación.
 - El contenido tiene un ancho máximo de `6xl` con 16 px de margen lateral y nunca desplaza en horizontal (comprobado a 390 px).
 
 ## Porras y administración (PR-01)
@@ -223,10 +223,11 @@ Hemiciclo: `src/lib/historico/hemiciclo.ts`.
    - Sin datos: `EstadoVacio` «Aún no hay votos escrutados», que en Canarias explica que cierran una hora más tarde.
    - Comportamiento (DS-06): foco atrapado, Esc cierra y `?provincia=<código>` en la URL, de modo que «atrás» lo cierra.
 
+- **Sin pestaña «Mapa» (DS-07):** el mapa vive en la portada; `/mapa` lleva a `/` y `/mapa/<código>` a `/?provincia=<código>`, para que los enlaces antiguos sigan funcionando.
+
 ### Decisiones pendientes (para el humano)
 
 - **Nombre de la pestaña:** propuesta, «Resultados».
-- **`/mapa`:** propuesta, quitar la pestaña, porque el mapa ya está en la portada, y conservar la ruta para el detalle municipal (`/mapa/<provincia>`), enlazado desde el detalle de provincia. *Estado (G-02):* la pestaña sigue; `/mapa` muestra el mismo mapa y el mismo detalle de provincia que la portada, y `/mapa/<código>` abre ese detalle. El detalle municipal no está hecho.
 - **Orden ideológico**, en `src/lib/partidos/orden.ts`: Podemos · FA · Compromís · UPC · EH Bildu · ERC · BNG · PSOE · Teruel Existe · EAJ-PNV · CCa · Junts · UPN-PP · PP · VOX · SALF. Es una convención editorial.
 
 ## Página 404 (G-01)

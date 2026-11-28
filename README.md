@@ -5,7 +5,7 @@ Dashboard en directo para la noche electoral de las elecciones generales del **2
 - **`/`** — Resultados: hemiciclo en directo, cifras del escrutinio y mapa de provincias con el detalle de cada una (`?provincia=28`)
 - **`/pactometro`** — ¿Quién suma 176? Sí / Abst. / No por partido, pactos rápidos, enlace compartible y pantalla grande
 - **`/historico`** — Generales de 2011 a 2023: hemiciclo, cifras y escaños según el voto escrutado (`?eleccion=11-19`)
-- **`/mapa`** — Mapa de las 52 circunscripciones con el mismo detalle de provincia (`/mapa/28` abre Madrid)
+- **`/mapa`** — Enlace antiguo: lleva a la portada (`/mapa/28` abre allí el detalle de Madrid)
 - **`/porras/[id]`** — Formulario de una porra (enlace que comparte quien la organiza; se cierra a las 20:00 en servidor)
 - **`/porras/admin`** — Administración de porras: crear, compartir, seguir la clasificación en directo y finalizar
 - **`/muestra`** — Catálogo de componentes del sistema de diseño (tema claro/oscuro), sin enlace en la navegación
@@ -72,7 +72,7 @@ Elige una de estas dos opciones:
 npm run dev
 ```
 
-Abre <http://localhost:3000>. Verás la navegación entre las cuatro secciones (Resultados, Pactómetro, Históricos y Mapa) y, si tienes el modo simulación activo, el escrutinio avanzando del `0 %` al `100 %` en la portada.
+Abre <http://localhost:3000>. Verás la navegación entre las tres secciones (Resultados, Pactómetro e Históricos) y, si tienes el modo simulación activo, el escrutinio avanzando del `0 %` al `100 %` en la portada.
 
 ---
 

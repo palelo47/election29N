@@ -43,8 +43,18 @@ describe("series de la evolución", () => {
     expect(filas[0]!.escanos).toHaveLength(series.length);
   });
 
-  it("sin serie (2023) no hay líneas", () => {
-    expect(n2023.evolucion.origen).toBe("no_disponible");
-    expect(seriesEvolucion(n2023, linajes, "oscuro")).toEqual([]);
+  it("23J 2023 (HI-08): serie reconstruida que acaba en el resultado oficial", () => {
+    expect(n2023.evolucion.origen).toBe("reconstruida_municipal");
+    const ultimo = n2023.evolucion.puntos.at(-1)!;
+    expect(ultimo.porcEscrutado).toBe(100);
+    for (const p of n2023.partidos) expect(ultimo.escanos[p.partidoId] ?? 0).toBe(p.escanos);
+  });
+
+  it("sin serie no hay líneas", () => {
+    const sinSerie: ResultadoConvocatoria = {
+      ...n2023,
+      evolucion: { origen: "no_disponible", notaMetodologica: "", puntos: [] },
+    };
+    expect(seriesEvolucion(sinSerie, linajes, "oscuro")).toEqual([]);
   });
 });

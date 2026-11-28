@@ -1093,10 +1093,25 @@ function buildMunicipalEvolution(
   provTotals07,
   officialSeatsByParty,
 ) {
+  return evolucionDesdeMunicipios(
+    leerMunicipiosDat(dat05Path, dat06Path, candMap),
+    provTotals07,
+    officialSeatsByParty,
+    NOTA_EVOLUCION_DAT,
+  );
+}
+
+const NOTA_EVOLUCION_DAT =
+  "Serie reconstruida con los votos reales de los municipios oficiales (Ministerio del Interior) ordenados por tamaño de escrutinio (municipios pequeños primero, capitales al final y retraso horario de Canarias) aplicando D'Hondt por provincia. El cierre al 100 % coincide exactamente con el resultado oficial definitivo.";
+
+/**
+ * Municipios (total municipal) con sus votos por partido desde `05` + `06`.
+ * Cada municipio: `{ key, prov, muni, mesas, censo, blancos, candVotos, votosPorPartido }`.
+ */
+function leerMunicipiosDat(dat05Path, dat06Path, candMap) {
   // 1. Leer municipios desde 05 (solo total municipal cod_distrito === "99")
   const lines05 = readFileSync(dat05Path, "latin1").split(/\r?\n/).filter(Boolean);
   const municipios = new Map();
-  let totalCensoMuni = 0;
 
   for (const line of lines05) {
     const dist = line.slice(16, 18).trim();
@@ -1108,7 +1123,6 @@ function buildMunicipalEvolution(
     const censo = Number(line.slice(149, 157));
     const blancos = Number(line.slice(189, 197));
     const candVotos = Number(line.slice(205, 213));
-    totalCensoMuni += censo;
     municipios.set(key, {
       key,
       prov,
@@ -1136,12 +1150,26 @@ function buildMunicipalEvolution(
     if (!cand) continue;
     m.votosPorPartido.set(cand.partidoId, (m.votosPorPartido.get(cand.partidoId) ?? 0) + votos);
   }
+  return [...municipios.values()];
+}
+
+/**
+ * Serie de evolución a partir de municipios ya leídos (de los `.DAT` o de la API del 29N).
+ * `provTotals07` es un `Map` código de provincia → `{ escanos }`.
+ */
+function evolucionDesdeMunicipios(
+  municipios,
+  provTotals07,
+  officialSeatsByParty,
+  notaMetodologica,
+) {
+  const totalCensoMuni = municipios.reduce((s, m) => s + m.censo, 0);
 
   // 3. Ordenar municipios según dinámica real del recuento en España:
   //    - Municipios con menos mesas cierran y transmiten antes (log1p(mesas)).
   //    - Canarias (provincias 35 y 38) cierra 1 hora más tarde -> desplazamiento hacia la segunda mitad.
   //    - Desempate determinista por código de provincia y municipio (reproducible 100 %).
-  const ordered = [...municipios.values()].map((m) => {
+  const ordered = municipios.map((m) => {
     const canariasDelay = CANARIAS_PROVS.has(m.prov) ? 3.2 : 0;
     // Pequeña dispersión determinista por municipio para que no entren todos los de 1 mesa en bloque por provincia
     const hash = ((Number(m.prov) * 131 + Number(m.muni) * 37) % 100) / 1000;
@@ -1226,8 +1254,7 @@ function buildMunicipalEvolution(
 
   return {
     origen: "reconstruida_municipal",
-    notaMetodologica:
-      "Serie reconstruida con los votos reales de los municipios oficiales (Ministerio del Interior) ordenados por tamaño de escrutinio (municipios pequeños primero, capitales al final y retraso horario de Canarias) aplicando D'Hondt por provincia. El cierre al 100 % coincide exactamente con el resultado oficial definitivo.",
+    notaMetodologica,
     puntos,
   };
 }
@@ -1364,12 +1391,64 @@ async function buildFromInfoelectoral(meta, provinceDir, offline) {
   };
 }
 
+const API_29N_BASE = "https://resultados.29neleccionesgenerales.es";
+const API_29N_USER_AGENT =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36";
+const API_RAW_DIR = path.join(ROOT, "data", "raw", "api-29n", "07-23-municipios");
+
+/**
+ * Municipios de 23J con sus votos por partido, leídos del detalle de cada provincia en la API
+ * oficial del 29N (`getScopeData/<provincia>/…/90`, campo `escrutinioAnt`). Guarda las respuestas
+ * en `data/raw/api-29n/07-23-municipios/` para poder regenerar con `--offline`.
+ * Devuelve `null` si falta alguna provincia (y entonces no hay serie).
+ */
+async function municipiosApi0723(circunscripciones, offline, votosPorPartidoDe) {
+  mkdirSync(API_RAW_DIR, { recursive: true });
+  const municipios = [];
+  for (const c of circunscripciones) {
+    const dest = path.join(API_RAW_DIR, `${c.codigo}.json`);
+    if (!existsSync(dest)) {
+      if (offline) {
+        console.warn(`07-23: sin serie de escrutinio (modo --offline y falta ${dest}).`);
+        return null;
+      }
+      const url = `${API_29N_BASE}/backend-difu/scope/data/getScopeData/${c.ambitoId}/1/2/1/1/90`;
+      const res = await fetch(url, { headers: { "User-Agent": API_29N_USER_AGENT } });
+      if (!res.ok) {
+        console.warn(`07-23: sin serie de escrutinio (${url} respondió HTTP ${res.status}).`);
+        return null;
+      }
+      writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
+    }
+    const raw = JSON.parse(readFileSync(dest, "utf8"));
+    for (const m of raw.mapa ?? []) {
+      const ant = m.escrutinioAnt?.find((e) => e.convocatoria === "07-23") ?? m.escrutinioAnt?.[0];
+      if (!ant) continue;
+      const codigo = String(m.codigo);
+      const validos = Number(ant.votosValidos?.def ?? 0);
+      const blancos = Number(ant.votosBlancos?.def ?? 0);
+      municipios.push({
+        key: `${c.codigo}-${codigo}`,
+        prov: c.codigo,
+        muni: codigo.slice(-3),
+        mesas: Math.max(1, Number(ant.mesasEscrutadas?.def ?? m.numMesas ?? 1)),
+        censo: Number(ant.censoNocheEscrutado?.def ?? m.censoNoche ?? 0),
+        blancos,
+        candVotos: Math.max(0, validos - blancos),
+        votosPorPartido: votosPorPartidoDe(ant.partidos),
+      });
+    }
+  }
+  return municipios;
+}
+
 /**
  * Construye `07-23` (23J 2023) desde los ficheros oficiales de la API 29N (`data/samples/29n/`).
  * Si existe `data/raw/infoelectoral/02202307_MUNI/` con los `.DAT` municipales, genera también
- * la evolución `reconstruida_municipal`; en caso contrario marca `no_disponible`.
+ * la evolución `reconstruida_municipal`; si no, la reconstruye con los municipios de 2023 de la API
+ * del 29N (HI-08) y solo marca `no_disponible` si tampoco puede bajarlos.
  */
-function build0723(meta) {
+async function build0723(meta, offline) {
   const rawScope = JSON.parse(readFileSync(SAMPLE_SCOPE_PATH, "utf8"));
   const rawPartidos = JSON.parse(readFileSync(SAMPLE_PARTIDOS_PATH, "utf8"));
 
@@ -1509,14 +1588,39 @@ function build0723(meta) {
     puntos: [],
   };
 
+  const officialSeatsByParty = {};
+  for (const p of partidos) {
+    if (p.escanos > 0) officialSeatsByParty[p.partidoId] = p.escanos;
+  }
+
   if (existsSync(dat03) && existsSync(dat05) && existsSync(dat06) && existsSync(dat07)) {
     const candMap = parseDat03(dat03, "07-23");
     const { provincias: prov07 } = parseDat07(dat07);
-    const officialSeatsByParty = {};
-    for (const p of partidos) {
-      if (p.escanos > 0) officialSeatsByParty[p.partidoId] = p.escanos;
-    }
     evolucion = buildMunicipalEvolution(dat05, dat06, candMap, prov07, officialSeatsByParty);
+  } else {
+    // HI-08: sin el zip municipal, los municipios de 2023 salen de la API oficial del 29N
+    // (`escrutinioAnt` de cada municipio en el detalle de su provincia).
+    const provTotals = new Map(
+      circunscripciones.map((c) => [c.codigo, { escanos: c.escanosEnJuego }]),
+    );
+    const municipios = await municipiosApi0723(circunscripciones, offline, (rawPartidos) => {
+      const votosPorPartido = new Map();
+      for (const p of rawPartidos ?? []) {
+        const cod = String(p.codigo);
+        const pid = mapAgrupacion0723(porCodigo[cod]?.agrupacion ?? cod);
+        const votos = Number(p.votos?.def ?? 0);
+        if (votos > 0) votosPorPartido.set(pid, (votosPorPartido.get(pid) ?? 0) + votos);
+      }
+      return votosPorPartido;
+    });
+    if (municipios) {
+      evolucion = evolucionDesdeMunicipios(
+        municipios,
+        provTotals,
+        officialSeatsByParty,
+        "Serie reconstruida con los votos reales de 2023 de cada municipio (Ministerio del Interior, publicados como resultado anterior en la web oficial del 29N) ordenados por tamaño de escrutinio (municipios pequeños primero, capitales al final y retraso horario de Canarias) aplicando D'Hondt por provincia. El cierre al 100 % coincide exactamente con el resultado oficial definitivo.",
+      );
+    }
   }
 
   return {
@@ -1553,7 +1657,7 @@ async function main() {
   for (const meta of targets) {
     const result =
       meta.source === "api29n"
-        ? build0723(meta)
+        ? await build0723(meta, offline)
         : await buildFromInfoelectoral(meta, provinceDir, offline);
 
     // Verificar que todos los partidoId referenciados existan en LINAJES_BASE

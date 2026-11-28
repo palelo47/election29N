@@ -87,5 +87,5 @@ Los ids de las geometrías coinciden con los `scopeId` de los datos, así que no
 | Elección | **Congreso** como producto principal. Senado solo si sobra tiempo, con los mismos endpoints (`eleccion=3`) | El pactómetro y la porra dependen del Congreso. El Senado usa otro sistema de voto y otro mapa |
 | Mapa | **Circunscripción** (provincia) con detalle a **municipio** al entrar en una provincia | La API y los TopoJSON oficiales ya vienen así; el municipio se carga por provincia (≤143 KB) |
 | Directo | API de la web oficial, leída desde nuestro servidor cada 30 s | Es lo único accesible hoy sin acreditación |
-| Histórico | 2023 desde la API; el resto, desde Infoelectoral con descarga manual | Cloudflare impide automatizar la descarga |
+| Histórico | 2023 desde la API (también sus municipios, para la serie de escrutinio); el resto, desde el mirror de los `.DAT` de Infoelectoral | Cloudflare impide automatizar la descarga directa de Infoelectoral |
 | Participación (14:00 y 18:00) | Solo como contexto (`getHome`, momento `0`) | El foco son los resultados de las 21:00 en adelante |

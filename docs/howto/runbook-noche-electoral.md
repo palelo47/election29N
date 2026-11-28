@@ -26,7 +26,7 @@ Enlaces clave para tener abiertos en pestañas fijas:
   - `/api/live/resumen?simProgress=0` muestra `0 %` escrutado y `0` escaños.
   - `/api/live/resumen?simProgress=50` muestra escrutinio intermedio con reparto D'Hondt activo.
   - `/api/live/resumen?simProgress=100` converge a `100 %` y `350` escaños exactos (PP 137, PSOE 121, VOX 33, SUMAR 31…).
-  - Las secciones públicas (`/`, `/pactometro`, `/historico`, `/mapa`), una porra (`/porras/<id>`), `/porras/admin` y `/estado` cargan bien en móvil y en tema claro/oscuro. En local lo comprueba `npx playwright test e2e/recorrido.spec.ts`.
+  - Las secciones públicas (`/`, `/pactometro`, `/historico`), una porra (`/porras/<id>`), `/porras/admin` y `/estado` cargan bien en móvil y en tema claro/oscuro. En local lo comprueba `npx playwright test e2e/recorrido.spec.ts`.
 - [ ] Verificar el acceso real desde Vercel a la API oficial (`resultados.29neleccionesgenerales.es`): `/estado` en `directo` con `stale: false` y sin `error`. Comprobado el 28/11 desde la preview de `dev` (región `iad1`). El CloudFront oficial filtra por **User-Agent**: da `403` al de Node y a curl; la app manda uno de navegador y reintenta con el de Chrome (G-02). Si vuelve a dar `403`, ver la tabla de incidencias.
 
 ### 18:00 · Congelación suave de cambios (ver [release-y-rollback.md](release-y-rollback.md))
