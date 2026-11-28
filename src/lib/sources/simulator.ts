@@ -8,6 +8,7 @@ import {
   type Resultado,
   type ResultadoPartido,
 } from "@/lib/electoral";
+import { cabeceraDesdeResumen, circunscripcionDesdeResultado } from "./dashboard";
 import { buildCatalogoPartidos, normalizeEscrutinio } from "./normalizer";
 import {
   rawPartidosColorAgrupSchema,
@@ -412,9 +413,7 @@ export function simulateResumen(
     weightedPorcNum += resProv.porcEscrutado * weight;
     weightedPorcDen += weight;
 
-    const escanosProv: Escanos = {};
     for (const p of resProv.partidos) {
-      if (p.escanos > 0) escanosProv[p.agrupacion] = p.escanos;
       const meta = dataset.catalogo2023.porAgrupacion[p.agrupacion];
       if (meta) partidosMeta[p.agrupacion] = meta;
 
@@ -431,17 +430,17 @@ export function simulateResumen(
       }
     }
 
-    const ganador =
-      resProv.partidos[0] && resProv.partidos[0].votos > 0 ? resProv.partidos[0].agrupacion : null;
-
-    circunscripciones.push({
-      ambitoId: prov.ambitoId,
-      codigo: prov.codigo,
-      nombre: prov.nombre,
-      porcEscrutado: resProv.porcEscrutado,
-      ganador,
-      escanos: escanosProv,
-    });
+    circunscripciones.push(
+      circunscripcionDesdeResultado(
+        {
+          ambitoId: prov.ambitoId,
+          codigo: prov.codigo,
+          nombre: prov.nombre,
+          escanosEnJuego: prov.escanos,
+        },
+        resProv,
+      ),
+    );
   }
 
   for (const p of dataset.nacionalFinal.partidos) {
@@ -495,6 +494,7 @@ export function simulateResumen(
     nacional,
     anterior: { ...dataset.nacionalFinal, eleccion },
     circunscripciones,
+    cabecera: cabeceraDesdeResumen(nacional, dataset.nacionalFinal, circunscripciones),
     partidos: partidosMeta,
     stale: false,
     modo: "simulacion",
