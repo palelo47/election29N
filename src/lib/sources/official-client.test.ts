@@ -27,6 +27,8 @@ describe("cliente de la fuente oficial", () => {
     vi.stubEnv("OFFICIAL_API_USER_AGENT", "Mozilla/5.0 (prueba)");
     const { calls, fetchImpl } = capturingFetch();
     await expect(fetchWebConfig({ fetchImpl })).rejects.toThrow();
-    expect((calls[0]?.headers as Record<string, string>)["User-Agent"]).toBe("Mozilla/5.0 (prueba)");
+    expect((calls[0]?.headers as Record<string, string>)["User-Agent"]).toBe(
+      "Mozilla/5.0 (prueba)",
+    );
   });
 });
