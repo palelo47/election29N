@@ -1,0 +1,123 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Portada</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: var(--plane);
+      }
+      .portada {
+        position: relative;
+        width: 960px;
+        height: 288px;
+        overflow: hidden;
+        background: var(--plane);
+      }
+      .portada svg {
+        position: absolute;
+        inset: 0;
+      }
+      .losa {
+        fill: var(--ink);
+      }
+      .asiento {
+        fill: var(--plane);
+      }
+      .b-psoe {
+        fill: var(--partido-psoe);
+      }
+      .b-vox {
+        fill: var(--partido-vox);
+      }
+      .b-pp {
+        fill: var(--partido-pp);
+      }
+      .b-podemos {
+        fill: var(--partido-podemos);
+      }
+      .texto {
+        position: absolute;
+        left: 32px;
+        bottom: 32px;
+        max-width: 420px;
+      }
+      .nombre {
+        margin: 0;
+        font-family: var(--font-sans);
+        font-weight: 700;
+        font-size: 72px;
+        line-height: 0.95;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+      }
+      .lema {
+        margin: 12px 0 0;
+        font-family: var(--font-sans);
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--ink-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="portada">
+      <svg viewBox="0 0 960 288" width="960" height="288" aria-hidden="true">
+        <!--
+      bloques: losa ink 480×248 (x 480–960) + cuatro bandas partido-psoe/vox/pp/podemos de 120×40 (space-8 + space-2), en orden de código oficial
+      disposición: losa a la derecha con las bandas como franja inferior; el nombre a la izquierda sobre plane
+      patrón: motivo literal, el hemiciclo del Congreso — 36 escaños en tres filas recortados en plane sobre la losa
+      escalas: radio de escaño 6px (radius-md), filas a 48/76/104 px, bandas de 40px (space-8 + space-2)
+    -->
+        <rect class="losa" x="480" y="0" width="480" height="248" />
+        <rect class="b-psoe" x="480" y="248" width="120" height="40" />
+        <rect class="b-vox" x="600" y="248" width="120" height="40" />
+        <rect class="b-pp" x="720" y="248" width="120" height="40" />
+        <rect class="b-podemos" x="840" y="248" width="120" height="40" />
+        <circle class="asiento" cx="672.9" cy="206.6" r="6" />
+        <circle class="asiento" cx="680.1" cy="189.3" r="6" />
+        <circle class="asiento" cx="693.3" cy="176.1" r="6" />
+        <circle class="asiento" cx="710.6" cy="168.9" r="6" />
+        <circle class="asiento" cx="729.4" cy="168.9" r="6" />
+        <circle class="asiento" cx="746.7" cy="176.1" r="6" />
+        <circle class="asiento" cx="759.9" cy="189.3" r="6" />
+        <circle class="asiento" cx="767.1" cy="206.6" r="6" />
+        <circle class="asiento" cx="644.7" cy="206.1" r="6" />
+        <circle class="asiento" cx="649.8" cy="186.9" r="6" />
+        <circle class="asiento" cx="659.7" cy="169.7" r="6" />
+        <circle class="asiento" cx="673.7" cy="155.7" r="6" />
+        <circle class="asiento" cx="690.9" cy="145.8" r="6" />
+        <circle class="asiento" cx="710.1" cy="140.7" r="6" />
+        <circle class="asiento" cx="729.9" cy="140.7" r="6" />
+        <circle class="asiento" cx="749.1" cy="145.8" r="6" />
+        <circle class="asiento" cx="766.3" cy="155.7" r="6" />
+        <circle class="asiento" cx="780.3" cy="169.7" r="6" />
+        <circle class="asiento" cx="790.2" cy="186.9" r="6" />
+        <circle class="asiento" cx="795.3" cy="206.1" r="6" />
+        <circle class="asiento" cx="616.5" cy="205.8" r="6" />
+        <circle class="asiento" cx="620.5" cy="185.8" r="6" />
+        <circle class="asiento" cx="628.3" cy="167.0" r="6" />
+        <circle class="asiento" cx="639.6" cy="150.0" r="6" />
+        <circle class="asiento" cx="654.0" cy="135.6" r="6" />
+        <circle class="asiento" cx="671.0" cy="124.3" r="6" />
+        <circle class="asiento" cx="689.8" cy="116.5" r="6" />
+        <circle class="asiento" cx="709.8" cy="112.5" r="6" />
+        <circle class="asiento" cx="730.2" cy="112.5" r="6" />
+        <circle class="asiento" cx="750.2" cy="116.5" r="6" />
+        <circle class="asiento" cx="769.0" cy="124.3" r="6" />
+        <circle class="asiento" cx="786.0" cy="135.6" r="6" />
+        <circle class="asiento" cx="800.4" cy="150.0" r="6" />
+        <circle class="asiento" cx="811.7" cy="167.0" r="6" />
+        <circle class="asiento" cx="819.5" cy="185.8" r="6" />
+        <circle class="asiento" cx="823.5" cy="205.8" r="6" />
+      </svg>
+      <div class="texto">
+        <p class="nombre">Elecciones<br />29N</p>
+        <p class="lema">Generales del 29 de noviembre de 2026, en directo.</p>
+      </div>
+    </div>
+  </body>
+</html>

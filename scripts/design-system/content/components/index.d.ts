@@ -1,0 +1,82 @@
+// Tipos de los componentes de window.E29N (documentación; fuente: src/components).
+import type { ReactNode } from "react";
+
+export type SiteNavProps = Record<string, never>;
+export interface TarjetaProps {
+  /** h2 de la tarjeta. */
+  titulo?: ReactNode;
+  /** A la derecha del título; normalmente <UltimaActualizacion>. */
+  extra?: ReactNode;
+  children: ReactNode;
+  className?: string;
+}
+export interface CifraProps {
+  /** Qué mide: "Escrutado", "Participación", o la sigla del partido. */
+  etiqueta: string;
+  /** Valor ya formateado ("45,3 %", "137"). */
+  valor: ReactNode;
+  /** Variación ya formateada ("+4", "−3", "=", "−3,8 p."); tinta neutra. */
+  delta?: string;
+  /** Referencia ("vs. 2023", "de 350"). */
+  detalle?: string;
+  /** Color del partido (colorPartido); solo junto a una sigla. */
+  color?: string;
+  tamano?: "md" | "lg";
+}
+export interface ElementoLeyenda {
+  id: string;
+  etiqueta: string;
+  color: string;
+  valor?: string;
+}
+export interface LeyendaProps {
+  elementos: readonly ElementoLeyenda[];
+  titulo?: string;
+  className?: string;
+}
+export interface UltimaActualizacionProps {
+  /** ISO 8601; null = sin datos todavía. */
+  fecha: string | null;
+  porcEscrutado?: number;
+  /** Último dato bueno porque la fuente falla. */
+  desactualizado?: boolean;
+}
+export interface CargandoProps {
+  etiqueta?: string;
+  /** Clase de altura de Tailwind: "h-16", "h-40"… */
+  alto?: string;
+}
+export interface EstadoErrorProps {
+  titulo?: string;
+  children?: ReactNode;
+  onReintentar?: () => void;
+}
+export interface EstadoVacioProps {
+  titulo: string;
+  children?: ReactNode;
+}
+export type ThemeToggleProps = Record<string, never>;
+
+export declare function SiteNav(props: SiteNavProps): JSX.Element;
+export declare function Tarjeta(props: TarjetaProps): JSX.Element;
+export declare function Cifra(props: CifraProps): JSX.Element;
+export declare function Leyenda(props: LeyendaProps): JSX.Element;
+export declare function UltimaActualizacion(props: UltimaActualizacionProps): JSX.Element;
+export declare function Cargando(props: CargandoProps): JSX.Element;
+export declare function EstadoError(props: EstadoErrorProps): JSX.Element;
+export declare function EstadoVacio(props: EstadoVacioProps): JSX.Element;
+export declare function ThemeToggle(props: ThemeToggleProps): JSX.Element;
+
+/** Color de una agrupación en un tema, con contraste ≥ 3:1 sobre surface. */
+export declare function colorPartido(
+  agrupacion: string,
+  colorOficial: string | null | undefined,
+  tema: "claro" | "oscuro",
+): string;
+/** Texto blanco o casi negro legible sobre un relleno. */
+export declare function colorTextoSobre(fondo: string): "#ffffff" | "#0b0b0b";
+export declare function contraste(a: string, b: string): number;
+export declare function formatNumero(n: number): string;
+export declare function formatPorcentaje(n: number): string;
+export declare function formatDelta(n: number, opciones?: { pct?: boolean }): string;
+export declare function formatHora(fecha: Date | string): string;
