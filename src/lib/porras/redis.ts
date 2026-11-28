@@ -1,4 +1,11 @@
+import { seedMockPorrasSync, shouldSeedPorrasMock } from "./mock-seed";
+
 export interface PorrasKv {
+  readonly isInMemory?: boolean;
+  getSync?(key: string): string | null;
+  setSync?(key: string, value: string, ttlSeconds?: number): void;
+  hsetSync?(key: string, fields: Record<string, string>): void;
+  zaddSync?(key: string, score: number, member: string): number;
   get(key: string): Promise<string | null>;
   set(key: string, value: string, ttlSeconds?: number): Promise<void>;
   del(...keys: string[]): Promise<number>;
@@ -26,6 +33,7 @@ interface MemoryEntry {
  * Almacén en memoria compatible con Upstash Redis para tests y desarrollo local sin credenciales.
  */
 export class MemoryPorrasKv implements PorrasKv {
+  readonly isInMemory = true;
   private readonly strings = new Map<string, MemoryEntry>();
   private readonly hashes = new Map<string, Map<string, string>>();
   private readonly sets = new Map<string, Set<string>>();
@@ -46,14 +54,22 @@ export class MemoryPorrasKv implements PorrasKv {
     return entry;
   }
 
-  async get(key: string): Promise<string | null> {
+  getSync(key: string): string | null {
     return this.pruneString(key)?.value ?? null;
   }
 
-  async set(key: string, value: string, ttlSeconds?: number): Promise<void> {
+  setSync(key: string, value: string, ttlSeconds?: number): void {
     const expiresAtMs =
       ttlSeconds !== undefined && ttlSeconds > 0 ? this.nowFn() + ttlSeconds * 1_000 : null;
     this.strings.set(key, { value, expiresAtMs });
+  }
+
+  async get(key: string): Promise<string | null> {
+    return this.getSync(key);
+  }
+
+  async set(key: string, value: string, ttlSeconds?: number): Promise<void> {
+    this.setSync(key, value, ttlSeconds);
   }
 
   async del(...keys: string[]): Promise<number> {
@@ -73,7 +89,7 @@ export class MemoryPorrasKv implements PorrasKv {
     return this.hashes.get(key)?.get(field) ?? null;
   }
 
-  async hset(key: string, fields: Record<string, string>): Promise<void> {
+  hsetSync(key: string, fields: Record<string, string>): void {
     let hash = this.hashes.get(key);
     if (!hash) {
       hash = new Map<string, string>();
@@ -82,6 +98,10 @@ export class MemoryPorrasKv implements PorrasKv {
     for (const [k, v] of Object.entries(fields)) {
       hash.set(k, v);
     }
+  }
+
+  async hset(key: string, fields: Record<string, string>): Promise<void> {
+    this.hsetSync(key, fields);
   }
 
   async hdel(key: string, ...fields: string[]): Promise<number> {
@@ -134,7 +154,7 @@ export class MemoryPorrasKv implements PorrasKv {
     return Array.from(this.sets.get(key) ?? []);
   }
 
-  async zadd(key: string, score: number, member: string): Promise<number> {
+  zaddSync(key: string, score: number, member: string): number {
     let zset = this.zsets.get(key);
     if (!zset) {
       zset = new Map<string, number>();
@@ -143,6 +163,10 @@ export class MemoryPorrasKv implements PorrasKv {
     const isNew = !zset.has(member);
     zset.set(member, score);
     return isNew ? 1 : 0;
+  }
+
+  async zadd(key: string, score: number, member: string): Promise<number> {
+    return this.zaddSync(key, score, member);
   }
 
   async zrem(key: string, ...members: string[]): Promise<number> {
@@ -334,16 +358,24 @@ export class UpstashPorrasKv implements PorrasKv {
 
 let cachedKv: PorrasKv | null = null;
 
+export function resetPorrasKvForTest(): void {
+  cachedKv = null;
+}
+
 export function getPorrasKv(env: Record<string, string | undefined> = process.env): PorrasKv {
   if (cachedKv) return cachedKv;
 
-  const restUrl = env.KV_REST_API_URL ?? env.UPSTASH_REDIS_REST_URL;
-  const restToken = env.KV_REST_API_TOKEN ?? env.UPSTASH_REDIS_REST_TOKEN;
+  const restUrl = env.KV_REST_API_URL?.trim() || env.UPSTASH_REDIS_REST_URL?.trim();
+  const restToken = env.KV_REST_API_TOKEN?.trim() || env.UPSTASH_REDIS_REST_TOKEN?.trim();
 
   if (restUrl && restToken) {
     cachedKv = new UpstashPorrasKv(restUrl, restToken);
   } else {
-    cachedKv = new MemoryPorrasKv();
+    const memoryKv = new MemoryPorrasKv();
+    if (shouldSeedPorrasMock(env)) {
+      seedMockPorrasSync(memoryKv, env);
+    }
+    cachedKv = memoryKv;
   }
   return cachedKv;
 }
