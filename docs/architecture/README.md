@@ -73,6 +73,7 @@ docs/
 
 - [Fuentes de datos](data-sources.md)
 - [Modelo de datos](data-model.md)
+- [Sistema de diseño](design-system.md)
 - [ADR 0001: Framework](../adr/0001-framework.md)
 - [ADR 0002: Gráficos](../adr/0002-graficos.md)
 - [ADR 0003: Mapa](../adr/0003-mapa.md)
