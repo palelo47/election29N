@@ -62,6 +62,7 @@ function CabeceraPorra({
 }) {
   const def = TIPOS_PORRA[datos.porra.tipo];
   const final = datos.fuente === "final";
+  const simulado = datos.resultado.modo === "simulacion";
   return (
     <div className="space-y-3">
       {onVolver && (
@@ -81,6 +82,7 @@ function CabeceraPorra({
             ) : (
               <Insignia tono="aviso">En directo</Insignia>
             )}
+            {simulado && <Insignia tono="aviso">Resultados simulados</Insignia>}
             <span className="text-sm text-ink-muted tabular-nums">
               {formatNumero(datos.participantes)}{" "}
               {datos.participantes === 1 ? "participante" : "participantes"}
@@ -260,6 +262,13 @@ export function SeguirPorraVista({
 
       {confirmacion}
 
+      {resultado.modo === "simulacion" && (
+        <p className="text-sm text-ink-muted">
+          Resultados simulados (escrutinio de 2023): sirven para probar la porra, no son los del
+          29N.
+        </p>
+      )}
+
       <UltimaActualizacion
         fecha={hayDatos ? resultado.actualizadoEn : null}
         porcEscrutado={hayDatos ? resultado.porcEscrutado : undefined}
@@ -268,7 +277,13 @@ export function SeguirPorraVista({
 
       {errorRefresco && <EstadoError titulo={errorRefresco} />}
 
-      {!hayDatos ? (
+      {!hayDatos && datos.motivoSinDatos === "sin_escrutinio_oficial" ? (
+        <EstadoVacio titulo="Los resultados oficiales aún no están disponibles">
+          El escrutinio empieza el 29 de noviembre a partir de las 20:00, al cerrar los colegios. La
+          clasificación aparecerá en cuanto haya datos; no hace falta hacer nada, esta página se
+          actualiza sola.
+        </EstadoVacio>
+      ) : !hayDatos ? (
         <EstadoVacio titulo="Aún sin datos">
           La clasificación aparece en cuanto haya escaños asignados en el escrutinio. Esta página se
           actualiza sola.

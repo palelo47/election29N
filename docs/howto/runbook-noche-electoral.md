@@ -41,6 +41,7 @@ Enlaces clave para tener abiertos en pestañas fijas:
   - `LIVE_SOURCE=api`
   - `LIVE_POLL_MS=30000`
   - Comprobar que `ELECTION_SIMULATION` no está activa (`false` o eliminada).
+  - Comprobar que `PORRAS_RESULTADO_SIMULADO` no está en Production (de todos modos se ignora allí). En `/porras/admin` → «Seguir», no debe salir la insignia «Resultados simulados».
 - [ ] Redesplegar Production (o verificar el despliegue tras cambiar variables) y abrir `/estado`:
   - Confirmar `modo: directo` (no `simulacion`).
   - Confirmar `Almacenamiento: Upstash Redis (Credenciales REST activas)`.
