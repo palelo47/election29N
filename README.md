@@ -134,6 +134,7 @@ LIVE_SOURCE=simulacion SIMULATION_SPEED=120 SIMULATION_POLL_MS=2000 npm run dev
 | `npm run format:check` | Comprueba el formato sin modificar ficheros |
 | `npm run data:historico` | Genera un fichero histórico normalizado en `data/static/historico/` |
 | `npm run data:maps` | Sincroniza y valida los mapas TopoJSON en `data/static/maps/` |
+| `npm run porras:ensayo -- <crear\|seguir\|finalizar\|todo>` | Ensayo de porras con capturas: crea 3 porras con 5-10 participantes, sigue la clasificación con resultados simulados y las finaliza (local con `dev:mock` o `ENSAYO_BASE_URL` del despliegue `dev`; detalle en la cabecera de `scripts/ensayo-porras.mjs`) |
 
 ---
 
