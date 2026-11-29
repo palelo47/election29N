@@ -18,8 +18,11 @@ const POLL_POR_DEFECTO_MS = 30_000;
 class NoAutorizado extends Error {}
 class NoEncontrada extends Error {}
 
-async function leerClasificacion(id: string): Promise<ClasificacionPorraAdmin> {
-  const res = await fetch(`/api/porras/admin/porras/${id}/clasificacion`);
+async function leerClasificacion(
+  id: string,
+  cache?: RequestCache,
+): Promise<ClasificacionPorraAdmin> {
+  const res = await fetch(`/api/porras/admin/porras/${id}/clasificacion`, { cache });
   if (res.status === 401) throw new NoAutorizado();
   if (res.status === 404) throw new NoEncontrada();
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -99,7 +102,14 @@ export function SeguirPorra({ id, onVolver, onNoAutorizado }: SeguirPorraProps) 
         return;
       }
       setConfirmando(false);
-      await queryClient.invalidateQueries({ queryKey: ["porras", "admin", "clasificacion", id] });
+      // La clasificación se guarda 5 s en la caché HTTP del navegador (`max-age=5`): sin
+      // saltársela, la pantalla seguiría en el directo (con «Finalizar porra») tras finalizar.
+      const clave = ["porras", "admin", "clasificacion", id];
+      try {
+        queryClient.setQueryData(clave, await leerClasificacion(id, "no-store"));
+      } catch {
+        await queryClient.invalidateQueries({ queryKey: clave });
+      }
     } catch {
       setErrorFinalizar("Error de conexión al finalizar. Inténtalo de nuevo.");
     } finally {

@@ -17,7 +17,8 @@
     "format:check": "prettier --check .",
     "data:historico": "node scripts/build-historico.mjs",
     "data:maps": "node scripts/sync-maps.mjs",
-    "porras:init-admin": "node scripts/init-porras-admin.mjs"
+    "porras:init-admin": "node scripts/init-porras-admin.mjs",
+    "porras:ensayo": "node scripts/ensayo-porras.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.4",
