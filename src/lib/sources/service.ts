@@ -18,10 +18,28 @@ import {
   type SimulateOptions,
 } from "./simulator";
 import { getLiveStore, type LiveStore } from "./store";
-import type { DetalleAmbito, EstadoEnDirecto, ResumenEnDirecto } from "./types";
+import type { DetalleAmbito, EstadoEnDirecto, OrigenDatos, ResumenEnDirecto } from "./types";
 
 const DEFAULT_LIVE_POLL_MS = 30_000;
 const CATALOG_CACHE_TTL_MS = 10 * 60 * 1_000;
+
+/**
+ * Un dato guardado en el almacén se considera al día si se escribió hace menos de esto, aunque
+ * esta instancia no llegue a la fuente oficial: lo ha escrito otro ingestor (otra instancia, o
+ * el PC del Plan B con `scripts/plan-b-ingesta.mjs`). Entonces se sirve como dato bueno, sin
+ * marcarlo desactualizado ni pisar `live:meta` con el error de esta instancia.
+ */
+export const DATO_FRESCO_MS = 120_000;
+
+export function esDatoFresco(iso: string | undefined | null, nowMs: number = Date.now()): boolean {
+  const t = iso ? Date.parse(iso) : Number.NaN;
+  return Number.isFinite(t) && nowMs - t >= -60_000 && nowMs - t < DATO_FRESCO_MS;
+}
+
+/** Quién escribe en el almacén: `pc` en el Plan B (`LIVE_INGEST_ORIGIN=pc`). */
+function origenIngesta(env: Record<string, string | undefined>): OrigenDatos {
+  return env.LIVE_INGEST_ORIGIN?.trim().toLowerCase() === "pc" ? "pc" : "vercel";
+}
 
 let cachedRawPartidos: { data: RawPartidosColorAgrup; fetchedAt: number } | null = null;
 
@@ -82,16 +100,24 @@ export async function getEstadoEnDirecto(deps: LiveServiceDeps = {}): Promise<Es
     };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    const meta = await store.getMeta();
+    const [meta, guardado] = await Promise.all([store.getMeta(), store.getResumen("congreso")]);
+    // Sin getConfig no se sabe la fase, pero si hay resultados guardados la web los sigue
+    // enseñando: con `abierto: false` la portada, el mapa y el pactómetro ni los pedirían.
+    const fresco = Boolean(meta && !meta.error && esDatoFresco(meta.actualizadoEn));
+    logWarn("live.estado.config_failed", {
+      error: message,
+      hayGuardado: Boolean(guardado),
+      fresco,
+    });
     return {
-      abierto: false,
+      abierto: Boolean(guardado),
       fase: 0,
       version: 0,
       pollMs: storePollMs ?? getConfiguredPollMs(env, DEFAULT_LIVE_POLL_MS),
       actualizadoEn: meta?.actualizadoEn ?? new Date().toISOString(),
       modo: "directo",
-      stale: true,
-      error: message,
+      stale: !fresco,
+      ...(fresco ? {} : { error: message }),
     };
   }
 }
@@ -132,7 +158,7 @@ export async function getResumenEnDirecto(
       store.setResumen(eleccion, resumen),
       store.setMeta({
         actualizadoEn: resumen.nacional.actualizadoEn,
-        origen: "vercel",
+        origen: origenIngesta(env),
         error: null,
       }),
     ]);
@@ -141,9 +167,14 @@ export async function getResumenEnDirecto(
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     const cached = await store.getResumen(eleccion);
+    if (cached && esDatoFresco(cached.nacional.actualizadoEn)) {
+      // Otro ingestor lo mantiene al día: es un dato bueno, no el último bueno.
+      logWarn("live.resumen.fresh_from_store", { eleccion, error: message });
+      return { ...cached, stale: false, error: undefined };
+    }
     await store.setMeta({
       actualizadoEn: cached?.nacional.actualizadoEn ?? new Date().toISOString(),
-      origen: "vercel",
+      origen: origenIngesta(env),
       error: message,
     });
 
@@ -199,6 +230,10 @@ export async function getDetalleAmbito(
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     const cached = await store.getDetalleAmbito(eleccion, scopeId);
+    if (cached && esDatoFresco(cached.actual.actualizadoEn)) {
+      logWarn("live.ambito.fresh_from_store", { eleccion, scopeId, error: message });
+      return { ...cached, stale: false, error: undefined };
+    }
     if (cached) {
       logWarn("live.resumen.stale_fallback", { eleccion, error: message });
       return {
