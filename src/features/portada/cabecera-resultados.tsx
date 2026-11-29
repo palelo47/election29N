@@ -10,7 +10,6 @@ import {
   EstadoError,
   EstadoVacio,
   Insignia,
-  Leyenda,
   Tarjeta,
   UltimaActualizacion,
 } from "@/components/ui";
@@ -55,6 +54,10 @@ export function CabeceraResultados() {
   const partidos = useMemo(() => (resumen ? partidosCabecera(resumen, tema) : []), [resumen, tema]);
   const grupos = useMemo(() => gruposHemiciclo(partidos), [partidos]);
   const asignados = escanosAsignados(partidos);
+  const porEscanos = useMemo(
+    () => [...partidos].sort((a, b) => b.escanos - a.escanos || b.porcentaje - a.porcentaje),
+    [partidos],
+  );
   const desactualizado = Boolean(estadoQuery.data?.stale || resumen?.stale);
   const actualizadoEn = resumen?.cabecera.actualizadoEn ?? estadoQuery.data?.actualizadoEn ?? null;
 
@@ -158,32 +161,19 @@ export function CabeceraResultados() {
                 </table>
               </div>
             ) : (
-              <div className="space-y-3">
-                <HemicicloChart grupos={grupos} total={350} mayoria={176} />
-                <Leyenda
-                  titulo="Escaños por partido"
-                  elementos={[...partidos]
-                    .sort((a, b) => b.escanos - a.escanos)
-                    .map((p) => ({
-                      id: p.agrupacion,
-                      etiqueta: p.siglas,
-                      color: p.color,
-                      valor: String(p.escanos),
-                    }))}
+              <HemicicloChart grupos={grupos} total={350} mayoria={176} />
+            )}
+            {/* En móvil: escrutado y participación lado a lado; circunscripciones debajo. */}
+            <div className="mt-4 grid grid-cols-2 gap-4 border-t border-line pt-4 sm:grid-cols-3">
+              <Cifra etiqueta="Escrutado" valor={formatPorcentaje(c.porcEscrutado)} tamano="lg" />
+              <div className="order-3 col-span-2 sm:order-none sm:col-span-1">
+                <Cifra
+                  etiqueta="Circunscripciones"
+                  valor={`${c.circunscripcionesConDatos} de ${c.totalCircunscripciones}`}
+                  detalle="con datos"
+                  tamano="lg"
                 />
               </div>
-            )}
-          </Tarjeta>
-        </div>
-        <div className="lg:col-span-2">
-          <Tarjeta titulo="Escrutinio">
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-1">
-              <Cifra etiqueta="Escrutado" valor={formatPorcentaje(c.porcEscrutado)} tamano="lg" />
-              <Cifra
-                etiqueta="Circunscripciones"
-                valor={`${c.circunscripcionesConDatos} de ${c.totalCircunscripciones}`}
-                detalle="con datos"
-              />
               <Cifra
                 etiqueta="Participación"
                 valor={c.porcEscrutado > 0 ? formatPorcentaje(c.participacion) : "—"}
@@ -193,8 +183,44 @@ export function CabeceraResultados() {
                     : undefined
                 }
                 detalle={c.participacion2023 > 0 && c.porcEscrutado > 0 ? "vs. 2023" : undefined}
+                tamano="lg"
               />
             </div>
+          </Tarjeta>
+        </div>
+        <div className="lg:col-span-2">
+          <Tarjeta titulo="Escaños por partido" extra="Mayoría: 176">
+            {porEscanos.length === 0 ? (
+              <p className="text-sm text-ink-muted">Aún no hay escaños asignados.</p>
+            ) : (
+              <ul className="divide-y divide-line" aria-label="Escaños por partido">
+                {porEscanos.map((p) => (
+                  <li key={p.agrupacion} className="flex items-center justify-between gap-3 py-2">
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="inline-block size-3.5 shrink-0 rounded-full ring-1 ring-line"
+                        style={{ backgroundColor: p.color }}
+                      />
+                      <span className="truncate text-lg font-semibold">{p.siglas}</span>
+                    </span>
+                    <span className="flex shrink-0 items-baseline gap-3 tabular-nums">
+                      <span className="text-sm text-ink-muted">
+                        {formatPorcentaje(p.porcentaje)}
+                      </span>
+                      <span className="w-14 text-right text-3xl font-bold tracking-tight">
+                        {formatNumero(p.escanos)}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {asignados < 350 && (
+              <p className="mt-2 border-t border-line pt-2 text-sm text-ink-muted tabular-nums">
+                Por asignar: {formatNumero(350 - asignados)}
+              </p>
+            )}
           </Tarjeta>
         </div>
       </div>
