@@ -198,6 +198,9 @@ async function faseCrear(context) {
   for (const [i, def] of PORRAS.entries()) {
     await page.getByRole("button", { name: "Nueva porra" }).click();
     await page.locator("#porra-nombre").fill(def.nombre);
+    // Cierre dentro de 3 h (hora de Madrid): el ensayo funciona también después de las 20:00 del
+    // 29N. La primera porra se cierra a mano en la fase «finalizar».
+    await page.locator("#porra-cierre").fill(madridDentroDeHoras(3));
     await page.locator(`input[name="tipo-porra"][value="${def.tipo}"]`).check();
     if (i === 0) await captura(page, "admin-nueva-porra");
     await page.getByRole("button", { name: "Guardar" }).click();
@@ -235,6 +238,9 @@ async function faseCrear(context) {
       } else {
         const r = await publico.request.post(`${BASE}/api/porras/${id}`, {
           data: { nombre, nota, escanos, respuestas: {} },
+          // En local (dev:mock) cada participante cuenta como una IP distinta para el límite de
+          // envíos; Vercel reescribe esta cabecera, así que allí no tiene efecto.
+          headers: { "x-forwarded-for": `10.29.${i}.${j}` },
         });
         if (r.status() !== 201) {
           throw new Error(`Participación de ${nombre}: HTTP ${r.status()} ${await r.text()}`);
@@ -254,6 +260,33 @@ async function faseCrear(context) {
     .click();
   await page.getByText(PORRAS[0].participantes[1][0], { exact: true }).waitFor();
   await captura(page, "admin-participaciones");
+
+  // Clasificación pública con la porra aún abierta: no enseña apuestas
+  await publico.goto(`${BASE}/porras/${state.porras[0].id}/clasificacion`);
+  await publico.getByText("La clasificación se publica al cerrar la porra").waitFor();
+  await captura(publico, "publico-clasificacion-abierta", { fullPage: false });
+}
+
+/**
+ * La clasificación pública pasa por la CDN (`s-maxage=15`): tras cerrar o finalizar puede tardar
+ * unos segundos en cambiar. Recarga hasta ver `texto` (o falla a los ~60 s).
+ */
+async function esperarTextoRecargando(page, texto) {
+  for (let i = 0; i < 12; i += 1) {
+    if (
+      await page
+        .getByText(texto)
+        .first()
+        .isVisible()
+        .catch(() => false)
+    ) {
+      return;
+    }
+    await page.waitForTimeout(5_000);
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+  }
+  throw new Error(`No aparece «${texto}» en ${page.url()}`);
 }
 
 async function faseSeguir(context) {
@@ -304,6 +337,16 @@ async function faseFinalizar(context) {
   await publico.waitForLoadState("networkidle");
   await captura(publico, "publico-porra-cerrada");
 
+  // Desde el enlace de siempre, la clasificación pública en directo (móvil y escritorio)
+  await publico.getByRole("link", { name: "Ver la clasificación" }).click();
+  await publico.waitForURL(`${BASE}/porras/${primera.id}/clasificacion`);
+  await esperarTextoRecargando(publico, "Va ganando");
+  await captura(publico, "publico-clasificacion-directo-movil", { esperaMs: 1200 });
+  const publicoEscritorio = await context.newPage();
+  await publicoEscritorio.goto(`${BASE}/porras/${primera.id}/clasificacion`);
+  await esperarTextoRecargando(publicoEscritorio, "Va ganando");
+  await captura(publicoEscritorio, "publico-clasificacion-directo-escritorio", { esperaMs: 1200 });
+
   for (const porra of state.porras) {
     await page
       .locator("li", { hasText: porra.nombre })
@@ -323,6 +366,32 @@ async function faseFinalizar(context) {
     await page.getByRole("heading", { name: "Porras", exact: true }).waitFor();
   }
   await captura(page, "admin-listado-finalizadas");
+
+  // Clasificación pública final (podio), tal como la ven los participantes
+  await publicoEscritorio.goto(`${BASE}/porras/${primera.id}/clasificacion`);
+  await esperarTextoRecargando(publicoEscritorio, "Clasificación final");
+  await captura(publicoEscritorio, "publico-clasificacion-final-escritorio", { esperaMs: 1200 });
+  await publico.goto(`${BASE}/porras/${state.porras[1].id}/clasificacion`);
+  await esperarTextoRecargando(publico, "Clasificación final");
+  await captura(publico, "publico-clasificacion-final-movil", { esperaMs: 1200 });
+}
+
+/** «2026-11-29T23:10» en hora de Madrid, para el `datetime-local` del cierre. */
+function madridDentroDeHoras(horas) {
+  const partes = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/Madrid",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(new Date(Date.now() + horas * 3_600_000))
+      .map((p) => [p.type, p.value]),
+  );
+  return `${partes.year}-${partes.month}-${partes.day}T${partes.hour}:${partes.minute}`;
 }
 
 function slug(s) {
