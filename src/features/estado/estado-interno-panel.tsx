@@ -35,6 +35,7 @@ const NOMBRE_MODO: Record<string, string> = {
 const NOMBRE_ORIGEN: Record<string, string> = {
   vercel: "ingesta en Vercel",
   pc: "ingesta desde un PC",
+  rtve: "respaldo de RTVE (la API oficial no responde)",
   simulacion: "datos de 2023",
 };
 

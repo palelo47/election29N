@@ -13,7 +13,7 @@ export const ELECCION_A_CODIGO: Record<Eleccion, 2 | 3> = {
 };
 
 export type ModoFuente = "directo" | "simulacion";
-export type OrigenDatos = "vercel" | "pc" | "simulacion";
+export type OrigenDatos = "vercel" | "pc" | "rtve" | "simulacion";
 
 export type MetaPartido = Pick<Partido, "siglas" | "nombre" | "color">;
 
