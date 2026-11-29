@@ -8,7 +8,13 @@ import {
   fetchWebConfig,
   type OfficialClientOptions,
 } from "./official-client";
-import type { RawPartidosColorAgrup } from "./schemas";
+import {
+  catalogoPartidosRespaldo,
+  fetchMapaRtve,
+  rtveARawScope,
+  type RespaldoRtveOptions,
+} from "./respaldo-rtve";
+import type { RawPartidosColorAgrup, RawScopeDataResponse } from "./schemas";
 import {
   getSimulationConfig,
   isSimulationEnabled,
@@ -48,6 +54,58 @@ export interface LiveServiceDeps {
   client?: OfficialClientOptions;
   env?: Record<string, string | undefined>;
   simulation?: SimulateOptions;
+  /** Fuente de respaldo de RTVE (por defecto, la URL pública y el mismo `fetchImpl`). */
+  rtve?: RespaldoRtveOptions;
+}
+
+/** El respaldo de RTVE está activo salvo con `LIVE_RESPALDO_RTVE=false`. */
+function respaldoRtveActivo(env: Record<string, string | undefined>): boolean {
+  return env.LIVE_RESPALDO_RTVE?.trim().toLowerCase() !== "false";
+}
+
+function normalizarResumenRaw(
+  rawScope: RawScopeDataResponse,
+  rawPartidos: RawPartidosColorAgrup,
+  eleccion: Eleccion,
+): ResumenEnDirecto {
+  const convocatoriaActual = rawScope.scope.convocatoria || "11-26";
+  const convocatoriaAnt = rawScope.scope.escrutinioAnt?.[0]?.convocatoria ?? "07-23";
+  const catalogoActual = buildCatalogoPartidos(rawPartidos, eleccion, convocatoriaActual);
+  const catalogoAnt = buildCatalogoPartidos(rawPartidos, eleccion, convocatoriaAnt);
+  return normalizeResumen(rawScope, catalogoActual, catalogoAnt, {
+    eleccion,
+    source: "pro",
+    actualizadoEn: new Date().toISOString(),
+    modo: "directo",
+  });
+}
+
+/**
+ * Último recurso cuando la API oficial falla y nadie mantiene Redis al día: los JSON de RTVE.
+ * Solo se usa si van igual o más avanzados que lo guardado (nunca se retrocede a un dato
+ * peor) y se guardan como dato bueno con `live:meta.origen = "rtve"`.
+ */
+async function resumenDesdeRtve(
+  eleccion: Eleccion,
+  guardado: ResumenEnDirecto | null,
+  deps: LiveServiceDeps,
+  store: LiveStore,
+): Promise<ResumenEnDirecto | null> {
+  const mapa = await fetchMapaRtve({ fetchImpl: deps.client?.fetchImpl, ...deps.rtve });
+  const rawPartidos = await getRawPartidosCached(deps.client).catch(() =>
+    catalogoPartidosRespaldo(),
+  );
+  const resumen = normalizarResumenRaw(
+    rtveARawScope(mapa, new Date().toISOString()),
+    rawPartidos,
+    eleccion,
+  );
+  if (guardado && resumen.nacional.porcEscrutado < guardado.nacional.porcEscrutado) return null;
+  await Promise.all([
+    store.setResumen(eleccion, resumen),
+    store.setMeta({ actualizadoEn: resumen.nacional.actualizadoEn, origen: "rtve", error: null }),
+  ]);
+  return resumen;
 }
 
 function getConfiguredPollMs(env: Record<string, string | undefined>, fallbackMs: number): number {
@@ -142,17 +200,7 @@ export async function getResumenEnDirecto(
       getRawPartidosCached(deps.client),
     ]);
 
-    const convocatoriaActual = rawScope.scope.convocatoria || "11-26";
-    const convocatoriaAnt = rawScope.scope.escrutinioAnt?.[0]?.convocatoria ?? "07-23";
-    const catalogoActual = buildCatalogoPartidos(rawPartidos, eleccion, convocatoriaActual);
-    const catalogoAnt = buildCatalogoPartidos(rawPartidos, eleccion, convocatoriaAnt);
-
-    const resumen = normalizeResumen(rawScope, catalogoActual, catalogoAnt, {
-      eleccion,
-      source: "pro",
-      actualizadoEn: new Date().toISOString(),
-      modo: "directo",
-    });
+    const resumen = normalizarResumenRaw(rawScope, rawPartidos, eleccion);
 
     await Promise.all([
       store.setResumen(eleccion, resumen),
@@ -171,6 +219,21 @@ export async function getResumenEnDirecto(
       // Otro ingestor lo mantiene al día: es un dato bueno, no el último bueno.
       logWarn("live.resumen.fresh_from_store", { eleccion, error: message });
       return { ...cached, stale: false, error: undefined };
+    }
+    if (eleccion === "congreso" && respaldoRtveActivo(env)) {
+      try {
+        const rtve = await resumenDesdeRtve(eleccion, cached, deps, store);
+        if (rtve) {
+          logWarn("live.resumen.respaldo_rtve", { eleccion, error: message });
+          return rtve;
+        }
+      } catch (errRtve) {
+        logWarn("live.resumen.respaldo_rtve_failed", {
+          eleccion,
+          error: message,
+          errorRtve: errRtve instanceof Error ? errRtve.message : String(errRtve),
+        });
+      }
     }
     await store.setMeta({
       actualizadoEn: cached?.nacional.actualizadoEn ?? new Date().toISOString(),
