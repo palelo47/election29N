@@ -1,6 +1,6 @@
 # Flujo de release (`dev` → `prod`) y rollback
 
-Este procedimiento define cómo suben los cambios de `dev` a `prod`, cómo se revierte un despliegue si algo falla y cuándo se congelan los cambios antes de la noche electoral del **29/11/2026**.
+Este procedimiento define cómo suben los cambios de `dev` a `prod`, cómo se revierte un despliegue si algo falla y qué se puede cambiar durante la noche electoral del **29/11/2026**.
 
 ---
 
@@ -90,10 +90,8 @@ Si el fallo requiere dejar `prod` limpio en Git mientras se investiga el arreglo
 
 ---
 
-## 4. Congelación de cambios (Code Freeze) para la noche del 29N
+## 4. Sin congelación de cambios en la noche del 29N
 
-| Ventana (29/11/2026, Europe/Madrid) | Regla | Qué sí se puede cambiar |
-|---|---|---|
-| **Hasta las 18:00** | Releases normales desde `dev` tras pasar checklist y ensayo con simulación | Código, estilos, datos estáticos |
-| **18:00 – 19:30** | **Congelación suave:** solo correcciones de bugs críticos detectados en el ensayo general, con prueba obligatoria en `dev` | Bugfixes críticos + apagar simulación (`LIVE_SOURCE=api`) |
-| **Desde las 19:30 hasta el final del escrutinio** | **Congelación total en `prod`:** no se fusiona ningún PR a `prod` salvo caída total del servicio | Ajustes en caliente sin redesplegar: `config:pollMs` en Redis (`60000` / `120000` ms) o ingesta desde PC (Plan B) |
+La congelación prevista para la noche (suave desde las 18:00 y total desde las 19:30) **se eliminó el 29/11/2026 a las 19:30** por decisión del equipo. Durante toda la noche se sigue el procedimiento normal: cambios probados en `dev` (checks en verde y, si toca porras, `npm run porras:ensayo` contra el despliegue `dev`), PR `dev → prod` con la plantilla de release y el plan de rollback anotado.
+
+Siguen disponibles los ajustes en caliente sin redesplegar: `config:pollMs` en Redis (`60000` / `120000` ms) o la ingesta desde PC (Plan B).

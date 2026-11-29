@@ -10,7 +10,7 @@
 - [ ] Variables de entorno nuevas o modificadas ya creadas en **Vercel → Production** (`LIVE_SOURCE`, `LIVE_POLL_MS`, `KV_REST_API_*`).
 - [ ] Revisadas migraciones o cambios de formato en claves Redis (si aplica).
 - [ ] `vercel.json` en el estado deseado (`deploymentEnabled` activado si procede desplegar; ver `IN-10`).
-- [ ] Fuera de ventana de congelación de cambios (o hotfix crítico aprobado).
+- [ ] Si es durante la noche electoral, probado en `dev` con el directo o la simulación (sin congelación desde el 29/11 a las 19:30).
 
 ### Plan de rollback
 
