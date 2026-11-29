@@ -103,3 +103,9 @@ Los ids de las geometrías coinciden con los `scopeId` de los datos, así que no
 | Directo | API de la web oficial, leída desde nuestro servidor cada 30 s | Es lo único accesible hoy sin acreditación |
 | Histórico | 2023 desde la API (también sus municipios, para la serie de escrutinio); el resto, desde el mirror de los `.DAT` de Infoelectoral | Cloudflare impide automatizar la descarga directa de Infoelectoral |
 | Participación (14:00 y 18:00) | Solo como contexto (`getHome`, momento `0`) | El foco son los resultados de las 21:00 en adelante |
+
+## Noche del 29N: desafío AWS WAF y ritmo de la web oficial
+
+- **21:00:** la API oficial empezó a responder `202` vacío con `x-amzn-waf-action: challenge` (desafío anti-bots de AWS WAF) a todo cliente sin la cookie `aws-waf-token`, también desde una IP residencial. Un Chromium (Playwright) lo resuelve en ~1–8 s; el token dura días y **vale desde otras IP** (comprobado desde Vercel). Hacia las 21:11 el desafío desapareció: salta con los picos de tráfico. Ver `scripts/waf-proxy.mjs` y `config:wafToken`.
+- La web oficial tiene `polling.isActive: false` en `getConfig`: **no se refresca sola**, hay que pulsar «Refrescar datos» o recargar. Nuestra web pregunta cada 30 s, así que es normal ir por delante de una pestaña oficial abierta; recargada en el mismo momento, enseña lo mismo (comprobado a las 21:17: 17,60 %, envío 25 de las 21:15:39).
+- Sin `User-Agent` de navegador, CloudFront responde `403 Request blocked` también a la web (lo da con el de `HeadlessChrome`).
