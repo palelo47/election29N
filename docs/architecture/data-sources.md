@@ -6,7 +6,7 @@ Investigado el 28/11/2026. Las muestras descargadas están en [`data/samples/29n
 
 | Necesidad | Fuente elegida | Formato | Frecuencia | Plan B |
 |---|---|---|---|---|
-| Resultados en directo (desde las 21:00) | API JSON de la web oficial `resultados.29neleccionesgenerales.es` (`/backend-difu/...`) | JSON (gzip) tras CloudFront | La web oficial consulta cada 30 s (`polling.interval_MS`) | Dispositivo de Interior para medios (ficheros ASCII, acreditación) |
+| Resultados en directo (desde las 21:00) | API JSON de la web oficial `resultados.29neleccionesgenerales.es` (`/backend-difu/...`) | JSON (gzip) tras CloudFront | La web oficial consulta cada 30 s (`polling.interval_MS`) | 1) La misma API leída desde un PC (`scripts/plan-b-ingesta.mjs`). 2) JSON públicos de RTVE (`resultados-elecciones.rtve.es/datos/congreso/2026/11/mapa/2026-mapa.json`), automático (ver abajo) |
 | Estructura territorial (España → CCAA → provincia → municipio) | `getNomenclator` de la misma API | JSON, 15 MB descomprimido | Fijo (versión 14) | Códigos INE + CNIG |
 | Partidos, siglas, colores y agrupaciones | `getPartidosColorAgrup` | JSON | Fijo durante la noche | Tabla propia |
 | Histórico 2023 | Incluido en la misma API (`escrutinioAnt`, convocatoria `07-23`), por ámbito | JSON | Estático | Infoelectoral |
@@ -49,7 +49,21 @@ Ojo:
 - A día 28/11 los contadores de 2026 están a cero (`isOpen: false` y `polling.isActive: false`). La forma real con datos solo se puede comprobar con `escrutinioAnt` (2023), que tiene la misma estructura.
 - Comprobado: los escaños de 2023 en `escrutinioAnt` suman 350 sin contar `partidoResto`: PP 137, PSOE 121, VOX 33, SUMAR 31, ERC 7, JUNTS 7, Bildu 6, PNV 5…
 
-### Plan B: dispositivo de Interior para medios
+### Respaldo automático: JSON públicos de RTVE (29/11)
+
+RTVE publica sus resultados como ficheros estáticos en su CDN (`cache-control: max-age=20`), generados con los ficheros de Interior para medios: otro canal y otra infraestructura que la API de la web oficial.
+
+| Fichero | Qué da |
+|---|---|
+| `/datos/congreso/2026/11/mapa/2026-mapa.json` | 53 `zonas`: España (`id_provincia` 99) y las 52 circunscripciones (código INE), con `escrutado`, `participacion`, `escanos_total` y `partidos[]` (`cod_candidatura`, `votos`, `porcentaje`, `escanos`) |
+| `/datos/congreso/2026/11/resultados/2026-resultados.json` | Solo España |
+| `/datos/congreso/2026/11/participacion/2026-participacion.json` | Participación |
+
+`cod_candidatura` es el código de candidatura de 2026 de la API oficial (PSOE 1, PP 7, VOX 6, ERC 43, Junts 42), así que se traduce con el mismo catálogo. `src/lib/sources/respaldo-rtve.ts` rellena con estas cifras una plantilla con la forma de la API oficial (`data/static/directo/plantilla-respaldo.json`, sacada de la muestra del 28/11: scopeIds, escaños en juego y 2023) y la pasa por el normalizador. No trae municipios. Muestra: `data/samples/29n/rtve-2026-mapa.json`.
+
+Otros medios revisados el 29/11 (solo su HTML): en El País y El Español no aparece ninguna URL de datos JSON; RTVE es el único que enlaza ficheros de datos directamente.
+
+### Dispositivo de Interior para medios
 
 Interior anunció (21/10/2026) un repositorio de ficheros ASCII de resultados provisionales para medios, con una prueba de 2023 y un documento de formato: <https://www.interior.gob.es/opencms/es/detalle/articulo/Dispositivo-de-recepcion-de-resultados-provisionales-para-las-Elecciones-Generales-del-29-de-noviembre-de-2026/>. La página bloquea la lectura automática (403). **Acción humana:** leerla en el navegador y ver si se puede conseguir acceso a tiempo.
 
