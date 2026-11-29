@@ -18,7 +18,7 @@
  *   PORRAS_ADMIN_CODE      Código de /porras/admin (o ENSAYO_ADMIN_CODE_FILE con el código)
  *   VERCEL_BYPASS          Secreto «Protection Bypass for Automation» para el despliegue dev
  *   ENSAYO_TAG             Prefijo de las capturas, para no pisar las de una pasada anterior
- *   ENSAYO_OUT             Carpeta de capturas (por defecto ./ensayo-porras-capturas)
+ *   ENSAYO_OUT             Carpeta de capturas (por defecto ./test-results/ensayo-porras, ignorada por Git)
  *   ENSAYO_RESET_RATE_LIMIT=true  Con KV_REST_API_URL/TOKEN (de .env.local, entorno dev), borra
  *                          el límite de envíos públicos (10 cada 15 min por IP) entre participantes.
  */
@@ -27,7 +27,7 @@ import path from "node:path";
 import { chromium } from "@playwright/test";
 
 const BASE = (process.env.ENSAYO_BASE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
-const OUT = path.resolve(process.env.ENSAYO_OUT ?? "ensayo-porras-capturas");
+const OUT = path.resolve(process.env.ENSAYO_OUT ?? "test-results/ensayo-porras");
 const STATE_FILE = path.join(OUT, "estado.json");
 const fase = process.argv[2] ?? "todo";
 /** Prefijo de las capturas (p. ej. `35` y `100` para dos pasadas de «seguir»). */

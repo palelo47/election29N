@@ -29,6 +29,3 @@ Thumbs.db
 
 # Datos crudos descargados temporalmente para pipelines (Infoelectoral .DAT / .zip)
 data/raw/
-
-# Capturas del ensayo de porras (scripts/ensayo-porras.mjs)
-ensayo-porras-capturas/
