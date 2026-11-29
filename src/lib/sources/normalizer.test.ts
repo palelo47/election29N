@@ -46,6 +46,62 @@ describe("schemas + normalizer con fixtures reales de la API 29N", () => {
     expect(catalogo2023.porAgrupacion["10"]?.siglas).toBe("SUMAR");
   });
 
+  it("29N: Compromís suma a Frente Amplio y UPN-PP al PP, sin cambiar sus siglas de agrupación", () => {
+    const cat = buildCatalogoPartidos(rawPartidos, "congreso", "11-26");
+    expect(cat.porCodigo["77"]?.agrupacion).toBe("13");
+    expect(cat.porCodigo["67"]?.agrupacion).toBe("7");
+    expect(cat.porAgrupacion["13"]?.siglas).toBe("FA");
+    expect(cat.porAgrupacion["7"]?.siglas).toBe("PP");
+    expect(cat.porAgrupacion["77"]).toBeUndefined();
+    expect(cat.porAgrupacion["67"]).toBeUndefined();
+
+    const res = normalizeEscrutinio(
+      {
+        partidos: [
+          {
+            codigo: "13",
+            cargos: { pro: 10, def: 10 },
+            votos: { pro: 1000, def: 1000 },
+            porcentaje: { pro: 4, def: 4 },
+          },
+          {
+            codigo: "77",
+            cargos: { pro: 3, def: 3 },
+            votos: { pro: 300, def: 300 },
+            porcentaje: { pro: 1.2, def: 1.2 },
+          },
+          {
+            codigo: "7",
+            cargos: { pro: 120, def: 120 },
+            votos: { pro: 9000, def: 9000 },
+            porcentaje: { pro: 30, def: 30 },
+          },
+          {
+            codigo: "67",
+            cargos: { pro: 2, def: 2 },
+            votos: { pro: 200, def: 200 },
+            porcentaje: { pro: 0.5, def: 0.5 },
+          },
+        ],
+      },
+      cat,
+      {
+        eleccion: "congreso",
+        convocatoria: "11-26",
+        ambitoId: "x",
+        actualizadoEn: "2026-11-29T21:30:00.000Z",
+      },
+    );
+    const escanos = Object.fromEntries(res.partidos.map((p) => [p.agrupacion, p.escanos]));
+    expect(escanos).toEqual({ "13": 13, "7": 122 });
+
+    // 2023 no cambia
+    const cat23 = buildCatalogoPartidos(rawPartidos, "congreso", "07-23");
+    expect(
+      Object.values(cat23.porCodigo).some((p) => p.agrupacion === "13" && p.codigo === "77"),
+    ).toBe(false);
+  });
+
   it("normaliza el escrutinio definitivo 2023 sin duplicar partidoResto (350 escaños exactos)", () => {
     const rawAnt = rawProvincias.scope.escrutinioAnt?.[0];
     expect(rawAnt).toBeDefined();

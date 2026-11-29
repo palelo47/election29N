@@ -20,6 +20,15 @@ import {
 
 const DEFAULT_COLOR = "#64748b";
 
+/**
+ * Candidaturas que se cuentan dentro de otra agrupación en toda la app (portada, mapa,
+ * pactómetro, porras), por convocatoria. 29N: Compromís (77) suma a Frente Amplio (13) y
+ * UPN-PP (67) al PP (7).
+ */
+export const AGRUPACIONES_FUSIONADAS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  "11-26": { "77": "13", "67": "7" },
+};
+
 function clampPercent(value: number): number {
   if (!Number.isFinite(value)) return 0;
   return Math.max(0, Math.min(100, Math.round(value * 100) / 100));
@@ -53,7 +62,9 @@ export function buildCatalogoPartidos(
     return { porCodigo, porAgrupacion };
   }
 
-  for (const [codigo, info] of Object.entries(bloqueConv.partidos)) {
+  const fusiones = AGRUPACIONES_FUSIONADAS[convocatoria] ?? {};
+  for (const [codigo, original] of Object.entries(bloqueConv.partidos)) {
+    const info = { ...original, agrupacion: fusiones[original.agrupacion] ?? original.agrupacion };
     const partido: Partido = {
       codigo,
       agrupacion: info.agrupacion,
