@@ -57,6 +57,17 @@ export interface OfficialClientOptions {
   baseUrl?: string;
   timeoutMs?: number;
   fetchImpl?: typeof fetch;
+  /**
+   * Cookie `aws-waf-token` del desafío anti-bots de AWS WAF. Desde las 21:00 del 29N la web
+   * oficial responde `202` vacío (`x-amzn-waf-action: challenge`) a quien no la trae; solo la
+   * genera un navegador (`scripts/waf-proxy.mjs` la saca con Chromium y la deja en Redis).
+   */
+  wafToken?: string | null;
+}
+
+/** El desafío de AWS WAF: `202` sin cuerpo o la cabecera `x-amzn-waf-action`. */
+export function esDesafioWaf(response: Response): boolean {
+  return response.status === 202 || response.headers.get("x-amzn-waf-action") !== null;
 }
 
 function getBaseUrl(override?: string): string {
@@ -71,6 +82,7 @@ async function fetchValidatedJson<TSchema extends z.ZodType>(
 ): Promise<z.infer<TSchema>> {
   const fetchFn = options.fetchImpl ?? fetch;
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+  const wafToken = options.wafToken ?? process.env.OFFICIAL_API_WAF_TOKEN?.trim() ?? null;
 
   let response: Response | undefined;
   for (const userAgent of getUserAgents()) {
@@ -80,6 +92,7 @@ async function fetchValidatedJson<TSchema extends z.ZodType>(
         headers: {
           Accept: "application/json",
           "User-Agent": userAgent,
+          ...(wafToken ? { Cookie: `aws-waf-token=${wafToken}` } : {}),
         },
         cache: "no-store",
         signal: AbortSignal.timeout(timeoutMs),
@@ -92,6 +105,16 @@ async function fetchValidatedJson<TSchema extends z.ZodType>(
   }
   if (!response) {
     throw new SourceFetchError("No se pudo conectar con la fuente oficial", url);
+  }
+
+  if (esDesafioWaf(response)) {
+    throw new SourceFetchError(
+      wafToken
+        ? "La fuente oficial pide el desafío anti-bots (AWS WAF): el aws-waf-token no vale"
+        : "La fuente oficial pide el desafío anti-bots (AWS WAF): falta un aws-waf-token",
+      url,
+      response.status,
+    );
   }
 
   if (!response.ok) {
