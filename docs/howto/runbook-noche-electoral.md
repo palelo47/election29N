@@ -13,7 +13,7 @@ Enlaces clave para tener abiertos en pestañas fijas:
 
 ---
 
-## 1. Antes de las 21:00 (preparación y congelación)
+## 1. Antes de las 21:00 (preparación)
 
 ### 17:00 – 18:00 · Ensayo general con modo simulación
 
@@ -29,13 +29,13 @@ Enlaces clave para tener abiertos en pestañas fijas:
   - Las secciones públicas (`/`, `/pactometro`, `/historico`), una porra (`/porras/<id>`), `/porras/admin` y `/estado` cargan bien en móvil y en tema claro/oscuro. En local lo comprueba `npx playwright test e2e/recorrido.spec.ts`.
 - [ ] Verificar el acceso real desde Vercel a la API oficial (`resultados.29neleccionesgenerales.es`): `/estado` en `directo` con `stale: false` y sin `error`. Comprobado el 28/11 desde la preview de `dev` (región `iad1`). El CloudFront oficial filtra por **User-Agent**: da `403` al de Node y a curl; la app manda uno de navegador y reintenta con el de Chrome (G-02). Si vuelve a dar `403`, ver la tabla de incidencias.
 
-### 18:00 · Congelación suave de cambios (ver [release-y-rollback.md](release-y-rollback.md))
+### 18:00 · Último release planificado (ver [release-y-rollback.md](release-y-rollback.md))
 
 - [ ] Lanzar el último release normal `dev → prod` (`scripts/release-check.ps1` + PR con plantilla `release.md`).
 - [ ] Anotar el ID/URL del despliegue estable de producción para *Instant Rollback*.
-- [ ] A partir de las **18:00** solo se permiten hotfixes críticos probados en `dev`.
+- [ ] Sin congelación (eliminada el 29/11 a las 19:30): se puede seguir haciendo releases durante la noche, siempre probados en `dev`.
 
-### 19:00 – 19:30 · Apagado de simulación, revisión de cuotas y congelación total
+### 19:00 – 19:30 · Apagado de simulación y revisión de cuotas
 
 - [ ] **Apagar la simulación en Production:** en Vercel → Settings → Environment Variables (`Production`), fijar:
   - `LIVE_SOURCE=api`
@@ -49,7 +49,6 @@ Enlaces clave para tener abiertos en pestañas fijas:
 - [ ] **Revisar margen del free tier:**
   - Vercel Usage: anotar Edge Requests, Fast Data Transfer, invocaciones y CPU consumidos del mes. Si ya se supera el 40 % antes de empezar, fijar `config:pollMs = 60000` en Redis desde el inicio.
   - Upstash Console: comprobar comandos mensuales consumidos (< 500 k) y memoria (< 256 MB).
-- [ ] **19:30 · Congelación total en `prod`:** no fusionar cambios a `prod` durante la noche salvo caída total.
 
 ### 20:00 · Cierre de colegios en la península y cierre de la porra
 
