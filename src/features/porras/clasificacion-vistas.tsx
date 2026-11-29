@@ -6,6 +6,8 @@
  * diseño en Claude las pinta con datos de ejemplo (scripts/design-system/content/components).
  */
 
+import { useMemo } from "react";
+import { HemicicloChart, type GrupoHemicicloGrafico } from "@/components/graficos/hemiciclo-chart";
 import { useTema } from "@/components/theme/tema";
 import {
   Boton,
@@ -176,7 +178,16 @@ export function ListaClasificacion({
   );
 }
 
-/** Escaños reales por opción y el bloque de la derecha. */
+/**
+ * Orden de las opciones en el hemiciclo, de izquierda a derecha (como en la portada): el
+ * bloque de la derecha queda junto, a la derecha de la línea central.
+ */
+const ORDEN_HEMICICLO: Record<TipoPorra, readonly string[]> = {
+  espana: ["fa", "psoe", "regionalistas", "pp", "vox"],
+  catalunya: ["comuns", "erc", "psc", "otros", "junts", "pp", "vox"],
+};
+
+/** Escaños reales por opción en un hemiciclo, con su leyenda y el bloque de la derecha. */
 export function ResultadoReal({
   tipo,
   porOpcion,
@@ -191,8 +202,35 @@ export function ResultadoReal({
   const tema = useTema();
   const def = TIPOS_PORRA[tipo];
   const derecha = BLOQUE_DERECHA[tipo].reduce((s, id) => s + (porOpcion[id] ?? 0), 0);
+  const grupos = useMemo<GrupoHemicicloGrafico[]>(
+    () =>
+      ORDEN_HEMICICLO[tipo].flatMap((id) => {
+        const o = def.opciones.find((op) => op.id === id);
+        if (!o) return [];
+        return [
+          {
+            id: o.id,
+            siglas: o.siglas,
+            color: colorPartido(o.id, o.colorOficial, tema),
+            escanos: porOpcion[o.id] ?? 0,
+          },
+        ];
+      }),
+    [def, porOpcion, tema, tipo],
+  );
   return (
     <Tarjeta titulo={titulo} extra={extra}>
+      <div className="mb-3">
+        <HemicicloChart
+          grupos={grupos}
+          total={def.escanosTotales}
+          etiqueta={
+            tipo === "espana"
+              ? undefined
+              : `${formatNumero(def.escanosTotales)} escaños de Cataluña en el Congreso`
+          }
+        />
+      </div>
       <Leyenda
         titulo="Escaños reales por opción"
         elementos={def.opciones.map((o) => ({

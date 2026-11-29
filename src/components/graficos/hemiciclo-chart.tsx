@@ -29,6 +29,8 @@ export interface HemicicloChartProps {
   /** Total de escaños del hemiciclo (350). Los que no reparten los grupos salen «por asignar». */
   total?: number;
   mayoria?: number;
+  /** Texto bajo el hemiciclo; por defecto «350 · mayoría 176». */
+  etiqueta?: string;
   destacadoId?: string | null;
   onSeleccionar?: (id: string | null) => void;
 }
@@ -58,6 +60,7 @@ export function HemicicloChart({
   grupos,
   total = 350,
   mayoria = Math.floor(total / 2) + 1,
+  etiqueta,
   destacadoId = null,
   onSeleccionar,
 }: HemicicloChartProps) {
@@ -76,7 +79,10 @@ export function HemicicloChart({
     if (!el) return;
 
     const chart = echarts.init(el, undefined, { renderer: "svg" });
-    const posiciones = posicionesHemiciclo(total);
+    // Pocos escaños (los 48 de Cataluña en las porras): más filas y puntos más grandes, para
+    // que no queden dos arcos sueltos.
+    const pocos = total < 100;
+    const posiciones = posicionesHemiciclo(total, pocos ? { filas: 4 } : {});
 
     function pintar() {
       if (!el) return;
@@ -96,7 +102,9 @@ export function HemicicloChart({
             ]
           : grupos.map((g) => ({ id: g.id, escanos: g.escanos }));
       const asignaciones = asignarEscanos(posiciones, todos);
-      const symbolSize = Math.max(5, Math.min(13, w * 0.022));
+      const symbolSize = pocos
+        ? Math.max(8, Math.min(20, w * 0.04))
+        : Math.max(5, Math.min(13, w * 0.022));
       const datosDe = (id: string) =>
         posiciones
           .map((p, idx) => (asignaciones[idx] === id ? [p.x, p.y] : null))
@@ -172,7 +180,7 @@ export function HemicicloChart({
               bottom: 2,
               silent: true,
               style: {
-                text: `${total} · mayoría ${mayoria}`,
+                text: etiqueta ?? `${total} · mayoría ${mayoria}`,
                 fill: inkMuted,
                 font: `12px ${fontSans}`,
               },
@@ -200,7 +208,7 @@ export function HemicicloChart({
       ro.disconnect();
       chart.dispose();
     };
-  }, [grupos, destacadoId, tema, total, mayoria, porAsignar]);
+  }, [grupos, destacadoId, tema, total, mayoria, etiqueta, porAsignar]);
 
   const ariaLabel = `Hemiciclo de ${total} escaños (mayoría ${mayoria}): ${grupos
     .map((g) => `${g.siglas} ${g.escanos}`)

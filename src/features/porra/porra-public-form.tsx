@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTema } from "@/components/theme/tema";
 import {
@@ -335,6 +336,12 @@ export function PorraPublicForm({
         <EstadoVacio titulo="Esta porra está cerrada">
           Ya no se aceptan nuevas participaciones.
         </EstadoVacio>
+        <Link
+          href={`/porras/${porraId}/clasificacion`}
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-ink px-4 text-sm font-medium text-plane hover:opacity-90"
+        >
+          Ver la clasificación
+        </Link>
       </div>
     );
   }
@@ -386,7 +393,14 @@ export function PorraPublicForm({
         <h1 className="text-2xl font-bold tracking-tight">{porra.nombre}</h1>
         <p className="text-sm text-ink-muted">
           Reparte los {formatNumero(porra.escanosTotales)} escaños del {porra.ambito}. Se cierra a
-          las {formatCierrePorra(porra.cierre)}.
+          las {formatCierrePorra(porra.cierre)}. Después podrás seguir aquí la{" "}
+          <Link
+            href={`/porras/${porraId}/clasificacion`}
+            className="font-medium text-ink underline underline-offset-2"
+          >
+            clasificación
+          </Link>
+          .
         </p>
       </header>
 

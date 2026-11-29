@@ -81,7 +81,7 @@ Hay dos formas de llevar `task/<ID>` a `dev`:
 3. Completa el checklist (CI verde, probado en `dev`, variables en Production, sin conflictos en Redis).
 4. Fusiona con **Create a merge commit** (nunca *squash*) y comprueba `/` y `/estado` en producción.
 
-El procedimiento completo y la política de congelación del 29N están en [release-y-rollback.md](release-y-rollback.md).
+El procedimiento completo y las reglas de la noche del 29N están en [release-y-rollback.md](release-y-rollback.md).
 
 ---
 
