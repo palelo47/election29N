@@ -47,6 +47,32 @@ function origenIngesta(env: Record<string, string | undefined>): OrigenDatos {
   return env.LIVE_INGEST_ORIGIN?.trim().toLowerCase() === "pc" ? "pc" : "vercel";
 }
 
+/** El token del desafío WAF se relee de Redis como mucho cada 30 s por instancia. */
+const WAF_TOKEN_MEMO_MS = 30_000;
+let wafTokenMemo: { at: number; valor: string | null } | null = null;
+
+export function clearWafTokenMemoForTest(): void {
+  wafTokenMemo = null;
+}
+
+/**
+ * Opciones del cliente oficial con la cookie `aws-waf-token` que el PC deja en Redis
+ * (`config:wafToken`), salvo que el llamador ya traiga una o la variable
+ * `OFFICIAL_API_WAF_TOKEN` esté definida.
+ */
+async function clienteConToken(
+  deps: LiveServiceDeps,
+  store: LiveStore,
+): Promise<OfficialClientOptions | undefined> {
+  if (deps.client?.wafToken !== undefined || !store.getWafToken) return deps.client;
+  const ahora = Date.now();
+  if (!wafTokenMemo || ahora - wafTokenMemo.at > WAF_TOKEN_MEMO_MS) {
+    const valor = await store.getWafToken().catch(() => null);
+    wafTokenMemo = { at: ahora, valor };
+  }
+  return wafTokenMemo.valor ? { ...deps.client, wafToken: wafTokenMemo.valor } : deps.client;
+}
+
 let cachedRawPartidos: { data: RawPartidosColorAgrup; fetchedAt: number } | null = null;
 
 export interface LiveServiceDeps {
@@ -142,7 +168,7 @@ export async function getEstadoEnDirecto(deps: LiveServiceDeps = {}): Promise<Es
   const storePollMs = await store.getPollMs();
 
   try {
-    const config = await fetchWebConfig(deps.client);
+    const config = await fetchWebConfig(await clienteConToken(deps, store));
     const pollMs = storePollMs ?? getConfiguredPollMs(env, config.polling.interval_MS);
     const meta = await store.getMeta();
 
@@ -195,9 +221,10 @@ export async function getResumenEnDirecto(
   const store = deps.store ?? getLiveStore(env);
 
   try {
+    const client = await clienteConToken(deps, store);
     const [rawScope, rawPartidos] = await Promise.all([
-      fetchResumenOficial(eleccion, deps.client),
-      getRawPartidosCached(deps.client),
+      fetchResumenOficial(eleccion, client),
+      getRawPartidosCached(client),
     ]);
 
     const resumen = normalizarResumenRaw(rawScope, rawPartidos, eleccion);
@@ -271,9 +298,10 @@ export async function getDetalleAmbito(
   const store = deps.store ?? getLiveStore(env);
 
   try {
+    const client = await clienteConToken(deps, store);
     const [rawScope, rawPartidos] = await Promise.all([
-      fetchDetalleAmbitoOficial(scopeId, eleccion, deps.client),
-      getRawPartidosCached(deps.client),
+      fetchDetalleAmbitoOficial(scopeId, eleccion, client),
+      getRawPartidosCached(client),
     ]);
 
     const convocatoriaActual = rawScope.scope.convocatoria || "11-26";

@@ -9,7 +9,12 @@ export interface LiveStore {
   getMeta(): Promise<LiveMeta | null>;
   setMeta(meta: LiveMeta): Promise<void>;
   getPollMs(): Promise<number | null>;
+  /** Cookie `aws-waf-token` vigente para la API oficial (la escribe `scripts/waf-proxy.mjs`). */
+  getWafToken?(): Promise<string | null>;
 }
+
+/** Clave de Redis con el token del desafío AWS WAF de la web oficial. */
+export const CLAVE_WAF_TOKEN = "config:wafToken";
 
 /**
  * Almacén en memoria para desarrollo local sin credenciales de Redis (ver ADR 0005).
@@ -50,6 +55,16 @@ export class MemoryLiveStore implements LiveStore {
 
   setPollMsForTest(pollMs: number | null): void {
     this.pollMs = pollMs;
+  }
+
+  private wafToken: string | null = null;
+
+  async getWafToken(): Promise<string | null> {
+    return this.wafToken;
+  }
+
+  setWafTokenForTest(token: string | null): void {
+    this.wafToken = token;
   }
 }
 
@@ -147,6 +162,11 @@ class UpstashRestLiveStore implements LiveStore {
     if (!raw) return null;
     const n = Number(raw);
     return Number.isFinite(n) && n >= 1_000 ? n : null;
+  }
+
+  async getWafToken(): Promise<string | null> {
+    const raw = await this.command<string>(["GET", CLAVE_WAF_TOKEN]);
+    return raw?.trim() || null;
   }
 }
 

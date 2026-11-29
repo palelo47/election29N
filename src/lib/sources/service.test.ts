@@ -3,6 +3,7 @@ import path from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
 import {
   clearCatalogCacheForTest,
+  clearWafTokenMemoForTest,
   DATO_FRESCO_MS,
   esDatoFresco,
   getEstadoEnDirecto,
@@ -48,6 +49,36 @@ async function envejecer(store: MemoryLiveStore, ms: number): Promise<void> {
 describe("live ingestion service & error fallback", () => {
   beforeEach(() => {
     clearCatalogCacheForTest();
+    clearWafTokenMemoForTest();
+  });
+
+  it("desafío AWS WAF (202 vacío): error claro; con el token de Redis manda la cookie y lee bien", async () => {
+    const store = new MemoryLiveStore();
+    const env = { ELECTION_SIMULATION: "false", LIVE_RESPALDO_RTVE: "false" };
+    const cookies: Array<string | null> = [];
+    const wafFetch: typeof fetch = async (input, init) => {
+      const cookie = new Headers(init?.headers).get("Cookie");
+      cookies.push(cookie);
+      if (cookie !== "aws-waf-token=tok-123") {
+        return new Response(null, { status: 202, headers: { "x-amzn-waf-action": "challenge" } });
+      }
+      return okFetch(input, init);
+    };
+
+    await expect(
+      getResumenEnDirecto("congreso", { store, env, client: { fetchImpl: wafFetch } }),
+    ).rejects.toThrow("AWS WAF");
+
+    store.setWafTokenForTest("tok-123");
+    clearWafTokenMemoForTest();
+    const r = await getResumenEnDirecto("congreso", {
+      store,
+      env,
+      client: { fetchImpl: wafFetch },
+    });
+    expect(r.stale).toBe(false);
+    expect(r.circunscripciones).toHaveLength(52);
+    expect(cookies.at(-1)).toBe("aws-waf-token=tok-123");
   });
 
   it("sirve el último dato bueno con stale=true cuando la fuente oficial devuelve 403 o formato corrupto", async () => {
