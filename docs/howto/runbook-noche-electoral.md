@@ -80,6 +80,10 @@ Enlaces clave para tener abiertos en pestañas fijas:
 | **La fuente oficial cae (5xx / timeout) o cambia de formato** | `/estado` pasa a `degradado`, `stale: true` y aparecen logs `live.resumen.stale_fallback` | La app sirve automáticamente el **último dato bueno** guardado en Redis con aviso "Sin actualizar desde HH:MM". Revisar el mensaje de error en `/estado` y Vercel Logs; si es un corte temporal de Interior, esperar a que recupere sola. |
 | **CloudFront bloquea Vercel (HTTP 403)** | `error` contiene `HTTP 403` en todos los intentos desde Vercel | 1) Comprobar en el navegador que la web oficial funciona. 2) Si el **Plan B** no está ya corriendo (ver abajo), arrancarlo: con él, Vercel sirve los datos que escribe el PC como datos al día, sin redesplegar. 3) Probar otro User-Agent: variable `OFFICIAL_API_USER_AGENT` en Vercel y redesplegar. |
 | **La API oficial cae para todos (también desde el PC)** | `/estado` muestra «respaldo de RTVE» como origen | Automático: si nadie ha escrito en Redis en los últimos 2 min, el resumen del Congreso sale del `mapa.json` público de RTVE (España + 52 circunscripciones, sin municipios). No retrocede nunca a un dato menos escrutado que el guardado. Se apaga con `LIVE_RESPALDO_RTVE=false` en Vercel. |
+| **Desafío anti-bots de AWS WAF** (pasó a las 21:00 del 29N) | La API oficial responde `202` vacío con `x-amzn-waf-action: challenge`; `/estado` dice «desafío anti-bots (AWS WAF)» | Arrancar `scripts/waf-proxy.mjs` en el PC (ver Plan B): saca el `aws-waf-token` con Chromium y lo deja en Redis (`config:wafToken`); Vercel lo usa en ≤ 30 s sin redesplegar (vale desde sus IP). El Plan B lee a través del proxy. El desafío salta en los picos de tráfico y luego se quita solo. |
+| **Edge Requests > 60 % del límite mensual** | Panel Vercel Usage supera ~600 k Edge Requests | **En caliente, sin redesplegar:** en Upstash Redis fijar `SET config:pollMs 60000`. Los navegadores adoptan el nuevo intervalo de 60 s en el siguiente ciclo de `/api/live/estado` (duplica la capacidad a ~6.000 sesiones). |
+| **Edge Requests > 80 % del límite mensual** | Panel Vercel Usage supera ~800 k Edge Requests | En Upstash Redis fijar `SET config:pollMs 120000` (polling cada 2 min). Revisar que las respuestas de `/api/live/resumen` siguen siendo `HIT` en la CDN (`s-maxage=30`). |
+| **Fallo grave tras un cambio en `prod`** | Errores 500 generalizados o UI rota | Ejecutar **Instant Rollback** en Vercel (< 30 s): `election29n → Deployments → ⋯ → Instant Rollback` (o `vercel rollback --scope srmisco-s-projects`). Después aplicar `git revert -m 1` si hace falta (ver [release-y-rollback.md](release-y-rollback.md)). |
 
 ### Plan B: ingesta desde un PC (reserva activa)
 
@@ -90,14 +94,15 @@ Desde las 20:00 del 29N corre en el PC de la noche como **reserva activa**: lee 
 git worktree add --detach E:/e29n-wt/planb origin/prod
 cd E:/e29n-wt/planb; npm ci; Copy-Item -Recurse "E:/Election Night 28N/.vercel" .
 vercel env pull .env.plan-b.local --environment production --scope srmisco-s-projects
+# Proxy del desafío AWS WAF (deja el token en Redis para Vercel) y Plan B a través de él
+Start-Process node -ArgumentList "scripts/waf-proxy.mjs --port 3300 --env-file .env.plan-b.local --token-file $env:TEMP\waf-token.txt"
+$env:OFFICIAL_API_BASE_URL = "http://localhost:3300"
 # Arrancar (compila, levanta la app en :3200 y refresca cada 30 s; Ctrl+C para parar)
 node scripts/plan-b-ingesta.mjs --env-file .env.plan-b.local
 ```
 
 Cada línea del log dice el % escrutado; `⚠ STALE` significa que el PC tampoco llega a la fuente (entonces entra el respaldo de RTVE). Tras cada release a `prod`, actualizar el worktree (`git checkout --detach origin/prod`) y relanzar.
-| **Edge Requests > 60 % del límite mensual** | Panel Vercel Usage supera ~600 k Edge Requests | **En caliente, sin redesplegar:** en Upstash Redis fijar `SET config:pollMs 60000`. Los navegadores adoptan el nuevo intervalo de 60 s en el siguiente ciclo de `/api/live/estado` (duplica la capacidad a ~6.000 sesiones). |
-| **Edge Requests > 80 % del límite mensual** | Panel Vercel Usage supera ~800 k Edge Requests | En Upstash Redis fijar `SET config:pollMs 120000` (polling cada 2 min). Revisar que las respuestas de `/api/live/resumen` siguen siendo `HIT` en la CDN (`s-maxage=30`). |
-| **Fallo grave tras un cambio en `prod`** | Errores 500 generalizados o UI rota | Ejecutar **Instant Rollback** en Vercel (< 30 s): `election29n → Deployments → ⋯ → Instant Rollback` (o `vercel rollback --scope srmisco-s-projects`). Después aplicar `git revert -m 1` si hace falta (ver [release-y-rollback.md](release-y-rollback.md)). |
+
 
 ---
 

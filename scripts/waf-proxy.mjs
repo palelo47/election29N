@@ -13,7 +13,7 @@
  * lo usa para leer la API oficial él mismo. Con --token-file lo escribe también en un fichero.
  */
 import { createServer } from "node:http";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 
 const ORIGEN = "https://resultados.29neleccionesgenerales.es";
@@ -52,48 +52,71 @@ async function publicarToken(valor) {
 const hora = () => new Date().toLocaleTimeString("es-ES", { timeZone: "Europe/Madrid" });
 const log = (...a) => console.log(`[${hora()}] waf-proxy`, ...a);
 
-let token = null;
+// El token dura días: se reutiliza el último guardado en --token-file al arrancar.
+let token =
+  TOKEN_FILE && existsSync(TOKEN_FILE) ? readFileSync(TOKEN_FILE, "utf8").trim() || null : null;
 let tokenEn = 0;
 let renovando = null;
 
+/**
+ * Abre con Chromium una ruta de la API (y, si no basta, la portada): si el desafío está activo,
+ * el navegador lo resuelve y CloudFront deja la cookie. El desafío no es permanente (aparece en
+ * los picos de tráfico, como el de las 21:00): sin desafío no hay cookie y devuelve null.
+ */
 async function obtenerToken() {
   const browser = await chromium.launch();
   try {
     const ctx = await browser.newContext({ userAgent: UA, locale: "es-ES" });
     const page = await ctx.newPage();
-    await page.goto(`${ORIGEN}/`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-    for (let i = 0; i < 120; i += 1) {
-      const c = (await ctx.cookies()).find((x) => x.name === "aws-waf-token");
-      if (c) return c.value;
-      await page.waitForTimeout(500);
+    for (const url of [`${ORIGEN}/backend-difu/web/getConfig`, `${ORIGEN}/`]) {
+      await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60_000 });
+      for (let i = 0; i < 40; i += 1) {
+        const c = (await ctx.cookies()).find((x) => x.name === "aws-waf-token");
+        if (c) return c.value;
+        await page.waitForTimeout(500);
+      }
     }
-    throw new Error("Chromium no ha obtenido aws-waf-token en 60 s");
+    return null;
   } finally {
     await browser.close();
   }
 }
 
+/** Como mucho un intento con Chromium cada 20 s, aunque el desafío siga. */
+const MIN_ENTRE_INTENTOS_MS = 20_000;
+
 async function renovarToken(motivo) {
-  if (!renovando) {
+  if (!renovando && Date.now() - tokenEn >= MIN_ENTRE_INTENTOS_MS) {
     renovando = (async () => {
       const t0 = Date.now();
-      token = await obtenerToken();
       tokenEn = Date.now();
+      const nuevo = await obtenerToken();
+      if (!nuevo) {
+        log(`sin desafío activo: no hay token nuevo (${motivo}, ${Date.now() - t0} ms)`);
+        return;
+      }
+      token = nuevo;
       if (TOKEN_FILE) writeFileSync(TOKEN_FILE, token);
       await publicarToken(token).catch((e) =>
         log(`⚠ no se pudo dejar el token en Redis: ${e.message}`),
       );
       log(`token renovado (${motivo}) en ${Date.now() - t0} ms`);
-    })().finally(() => {
-      renovando = null;
-    });
+    })()
+      .catch((e) => log(`⚠ Chromium: ${e instanceof Error ? e.message : String(e)}`))
+      .finally(() => {
+        renovando = null;
+      });
   }
   return renovando;
 }
 
 async function pedir(ruta) {
   return fetch(`${ORIGEN}${ruta}`, {
-    headers: { "User-Agent": UA, Accept: "application/json", Cookie: `aws-waf-token=${token}` },
+    headers: {
+      "User-Agent": UA,
+      Accept: "application/json",
+      ...(token ? { Cookie: `aws-waf-token=${token}` } : {}),
+    },
     signal: AbortSignal.timeout(20_000),
   });
 }
@@ -107,7 +130,8 @@ createServer(async (req, res) => {
     return;
   }
   try {
-    if (!token || Date.now() - tokenEn > RENOVAR_MS) await renovarToken("caducidad");
+    // Renovación preventiva en segundo plano: no bloquea la petición.
+    if (token && Date.now() - tokenEn > RENOVAR_MS) void renovarToken("caducidad");
     let r = await pedir(ruta);
     if (desafio(r)) {
       await renovarToken("desafío");
